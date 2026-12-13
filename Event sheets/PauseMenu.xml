@@ -1,0 +1,684 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>PauseMenu</name>
+    <events>
+        <event-group description="" sid="940021815041665" title="Pause Menu">
+            <sub-events>
+                <event-block sid="629397494507715">
+                    <conditions>
+                        <condition id="-2" name="On start of layout" sid="793361496041310" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="17" name="Execute Javascript" sid="851202559973737" type="Browser">
+                            <param id="0" name="Javascript">&quot;(window.c2Pause=function(p){var W=window,AC=W.AudioContext||W.webkitAudioContext,S=W.AudioBufferSourceNode;if(!W.c2PauseInit&amp;&amp;AC&amp;&amp;S){W.c2PauseInit=1;var P=S.prototype,st=P.start,sp=P.stop,rs=AC.prototype.resume;W.c2Resume=rs;P.start=function(){if(W.c2Paused){if(this.context!==W.c2Ctx)return st.apply(this,arguments);try{var c=W.c2PCtx||(W.c2PCtx=new AC()),s=c.createBufferSource();s.buffer=this.buffer;s.playbackRate.value=this.playbackRate.value;s.connect(c.destination);s.start();}catch(e){}this.sfFake=1;return;}W.c2Ctx=this.context;return st.apply(this,arguments);};P.stop=function(){if(this.sfFake)return;return sp.apply(this,arguments);};AC.prototype.resume=function(){return W.c2Paused&amp;&amp;this===W.c2Ctx?Promise.resolve():rs.apply(this,arguments);};}W.c2Paused=p;var c=W.c2Ctx;if(c&amp;&amp;W.c2Resume){if(p)c.suspend();else W.c2Resume.call(c);}return 1;})(0)&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="750380468423332">
+                    <conditions>
+                        <condition id="0" name="On key pressed" sid="759081762356226" type="Keyboard">
+                            <param id="0" name="Key">27</param>
+                        </condition>
+                        <condition id="0" name="On key pressed" sid="945035443083883" type="Keyboard">
+                            <param id="0" name="Key">80</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="728438815596847">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="904108777976223" type="System">
+                                    <param id="0" name="Variable">GamePaused</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="396449610204780" type="System">
+                                    <param id="0" name="Variable">HP</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="722256666086881" type="Function">
+                                    <param id="0" name="Name">&quot;PauseOpen&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="681839137621496">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="780289706990510" type="System" />
+                                <condition id="-14" name="Compare variable" sid="719720001235100" type="System">
+                                    <param id="0" name="Variable">GamePaused</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="478983446506000" type="Function">
+                                    <param id="0" name="Name">&quot;PauseResume&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="613011948589411">
+                    <conditions>
+                        <condition id="0" name="On function" sid="409377962553067" type="Function">
+                            <param id="0" name="Name">&quot;PauseOpen&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="317309654808726" type="System">
+                            <param id="0" name="Variable">GamePaused</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="735474208014864" type="System">
+                            <param id="0" name="Variable">PauseTimeScale</param>
+                            <param id="1" name="Value">timescale</param>
+                        </action>
+                        <action id="-13" name="Set time scale" sid="790145466617380" type="System">
+                            <param id="0" name="Time scale">0</param>
+                        </action>
+                        <action id="17" name="Execute Javascript" sid="377473439919083" type="Browser">
+                            <param id="0" name="Javascript">&quot;c2Pause(1)&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="837819550213025" type="System">
+                            <param id="0" name="Variable">PauseUp</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="844905188635611" type="System">
+                            <param id="0" name="Variable">PauseDown</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="205483492210628" type="System">
+                            <param id="0" name="Variable">PauseConfirm</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="731993153529905" type="System">
+                            <param id="0" name="Object to create">ScreenFade</param>
+                            <param id="1" name="Layer">&quot;Touch&quot;</param>
+                            <param id="2" name="X">480</param>
+                            <param id="3" name="Y">270</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="495265487471750" type="ScreenFade">
+                            <param id="0" name="Width">642</param>
+                            <param id="1" name="Height">482</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="551796403352495" type="ScreenFade">
+                            <param id="0" name="Instance variable">ID</param>
+                            <param id="1" name="Value">-1</param>
+                        </action>
+                        <action id="-24" name="Move to top" sid="216788511133654" type="ScreenFade" />
+                        <action id="-28" name="Set effect parameter" sid="977788868055162" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="425370716868671" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">1</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="825674874355543" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">2</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-16" name="Set opacity" sid="643550631347426" type="ScreenFade">
+                            <param id="0" name="Opacity">60</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="705647461902535" type="Effects">
+                            <param id="0" name="Effect">&quot;GaussianBlurHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">6</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="128409632874395" type="Effects">
+                            <param id="0" name="Effect">&quot;GaussianBlurVertical&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">6</param>
+                        </action>
+                        <action id="0" name="Call function" sid="683116549872136" type="Function">
+                            <param id="0" name="Name">&quot;TextSelector&quot;</param>
+                            <param id="1" name="Parameter {n}">2</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="661018428154875" type="System">
+                            <param id="0" name="Object to create">DefaultFont</param>
+                            <param id="1" name="Layer">&quot;Loading&quot;</param>
+                            <param id="2" name="X">-1</param>
+                            <param id="3" name="Y">145</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="491198033412919" type="DefaultFont">
+                            <param id="0" name="Instance variable">ParentUID</param>
+                            <param id="1" name="Value">-1</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="379611461371635" type="DefaultFont">
+                            <param id="0" name="Width">640</param>
+                            <param id="1" name="Height">100</param>
+                        </action>
+                        <action id="0" name="Set text" sid="881584688793449" type="DefaultFont">
+                            <param id="0" name="Text">&quot;-[Game Paused]-&quot;</param>
+                        </action>
+                        <action id="2" name="Set scale" sid="654038413892828" type="DefaultFont">
+                            <param id="0" name="Scale">4</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="499668521053970" type="DefaultFont">
+                            <param id="0" name="Instance variable">Name</param>
+                            <param id="1" name="Value">&quot;Pause&quot;</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="416129735096724" type="DefaultFont">
+                            <param id="0" name="X">320-self.TextWidth*0.5</param>
+                        </action>
+                        <action id="-5" name="Set width" sid="202217566396509" type="DefaultFont">
+                            <param id="0" name="Width">self.TextWidth+1</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="158088752817595" type="DefaultFont">
+                            <param id="0" name="Effect">&quot;BetterOutline&quot;</param>
+                            <param id="1" name="Parameter index">4</param>
+                            <param id="2" name="Value">4</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="798684154944509" type="System">
+                            <param id="0" name="Object to create">DefaultFont</param>
+                            <param id="1" name="Layer">&quot;Loading&quot;</param>
+                            <param id="2" name="X">-1</param>
+                            <param id="3" name="Y">225</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="427667831714564" type="DefaultFont">
+                            <param id="0" name="Instance variable">ParentUID</param>
+                            <param id="1" name="Value">-1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="584602985235262" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="286692704687541" type="DefaultFont">
+                            <param id="0" name="Width">300</param>
+                            <param id="1" name="Height">100</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="675890831432009" type="DefaultFont">
+                            <param id="0" name="Instance variable">SelectID</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="0" name="Set text" sid="821791937441157" type="DefaultFont">
+                            <param id="0" name="Text">&quot;Continue&quot;</param>
+                        </action>
+                        <action id="2" name="Set scale" sid="707445972665164" type="DefaultFont">
+                            <param id="0" name="Scale">2</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="476620157639878" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_EndFunc</param>
+                            <param id="1" name="Value">&quot;PauseResume&quot;</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="193760188970263" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_Centered</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="570352566302062" type="DefaultFont">
+                            <param id="0" name="X">320-self.TextWidth*0.5</param>
+                        </action>
+                        <action id="-5" name="Set width" sid="385125209103691" type="DefaultFont">
+                            <param id="0" name="Width">self.TextWidth+1</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="449298928720975" type="System">
+                            <param id="0" name="Object to create">DefaultFont</param>
+                            <param id="1" name="Layer">&quot;Loading&quot;</param>
+                            <param id="2" name="X">-1</param>
+                            <param id="3" name="Y">261</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="705576306255374" type="DefaultFont">
+                            <param id="0" name="Instance variable">ParentUID</param>
+                            <param id="1" name="Value">-1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="147799224094112" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="462977584744261" type="DefaultFont">
+                            <param id="0" name="Width">300</param>
+                            <param id="1" name="Height">100</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="278432852852447" type="DefaultFont">
+                            <param id="0" name="Instance variable">SelectID</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="233975678203071" type="DefaultFont">
+                            <param id="0" name="Text">&quot;Menu&quot;</param>
+                        </action>
+                        <action id="2" name="Set scale" sid="408300137463522" type="DefaultFont">
+                            <param id="0" name="Scale">2</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="170848757400173" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_EndFunc</param>
+                            <param id="1" name="Value">&quot;PauseMainMenu&quot;</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="398678022211431" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_Centered</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="511434547307620" type="DefaultFont">
+                            <param id="0" name="X">320-self.TextWidth*0.5</param>
+                        </action>
+                        <action id="-5" name="Set width" sid="790392206726493" type="DefaultFont">
+                            <param id="0" name="Width">self.TextWidth+1</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="581116031089460" type="System">
+                            <param id="0" name="Object to create">DefaultFont</param>
+                            <param id="1" name="Layer">&quot;Loading&quot;</param>
+                            <param id="2" name="X">-1</param>
+                            <param id="3" name="Y">297</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="633605975433982" type="DefaultFont">
+                            <param id="0" name="Instance variable">ParentUID</param>
+                            <param id="1" name="Value">-1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="436564894253992" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="982881968398774" type="DefaultFont">
+                            <param id="0" name="Width">300</param>
+                            <param id="1" name="Height">100</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="818770390268694" type="DefaultFont">
+                            <param id="0" name="Instance variable">SelectID</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                        <action id="0" name="Set text" sid="986093679136502" type="DefaultFont">
+                            <param id="0" name="Text">&quot;Exit&quot;</param>
+                        </action>
+                        <action id="2" name="Set scale" sid="672207560740696" type="DefaultFont">
+                            <param id="0" name="Scale">2</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="756297546508993" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_EndFunc</param>
+                            <param id="1" name="Value">&quot;PauseExit&quot;</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="948521562835131" type="DefaultFont">
+                            <param id="0" name="Instance variable">Selector_Centered</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="797549179821164" type="DefaultFont">
+                            <param id="0" name="X">320-self.TextWidth*0.5</param>
+                        </action>
+                        <action id="-5" name="Set width" sid="428213933856988" type="DefaultFont">
+                            <param id="0" name="Width">self.TextWidth+1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="568278598220315">
+                    <conditions>
+                        <condition id="0" name="On function" sid="714958138716410" type="Function">
+                            <param id="0" name="Name">&quot;PauseResume&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="939146155399922" type="System">
+                            <param id="0" name="Variable">GamePaused</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="685144038280744" type="System">
+                            <param id="0" name="Variable">PauseEnd</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-13" name="Set time scale" sid="417772740413239" type="System">
+                            <param id="0" name="Time scale">PauseTimeScale</param>
+                        </action>
+                        <action id="17" name="Execute Javascript" sid="331061463984669" type="Browser">
+                            <param id="0" name="Javascript">&quot;c2Pause(0)&quot;</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="596208379915291" type="MenuSelector" />
+                        <action id="-28" name="Set effect parameter" sid="139813887426907" type="Effects">
+                            <param id="0" name="Effect">&quot;GaussianBlurHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="816319567396212" type="Effects">
+                            <param id="0" name="Effect">&quot;GaussianBlurVertical&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="457180318215992">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="667027939473092" type="ScreenFade">
+                                    <param id="0" name="Instance variable">ID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">-1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="530129245307650" type="ScreenFade" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="684546835336404">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="737738839047186" type="RPGText">
+                                    <param id="0" name="Instance variable">Name</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;Pause&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="623939805550554" type="RPGText" />
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="934690714984075">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="587629754205636" type="RPGText">
+                                    <param id="0" name="Instance variable">Selector_EndFunc</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;PauseResume&quot;</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="373599217276323" type="RPGText">
+                                    <param id="0" name="Instance variable">Selector_EndFunc</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;PauseMainMenu&quot;</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="917674583132852" type="RPGText">
+                                    <param id="0" name="Instance variable">Selector_EndFunc</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;PauseExit&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="751720753481255" type="RPGText" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="776862860319551">
+                    <conditions>
+                        <condition id="0" name="On function" sid="671288383311977" type="Function">
+                            <param id="0" name="Name">&quot;PauseMainMenu&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="640834272427734" type="Function">
+                            <param id="0" name="Name">&quot;TLStop&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                        <action id="33" name="Stop all" sid="480232923347160" type="Audio" />
+                        <action id="-12" name="Set group active" sid="324948409249050" type="System">
+                            <param id="0" name="Group name">&quot;Detect&quot;</param>
+                            <param id="1" name="State">0</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="947999829057746" type="System">
+                            <param id="0" name="Layout">MainMenu</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="475571334200884">
+                    <conditions>
+                        <condition id="0" name="On function" sid="177354732378171" type="Function">
+                            <param id="0" name="Name">&quot;PauseExit&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="14" name="Close application" sid="742326891678639" type="C2EX" />
+                    </actions>
+                </event-block>
+                <event-block sid="184043456151058">
+                    <conditions>
+                        <condition id="-3" name="On end of layout" sid="512942079904177" type="System" />
+                        <condition id="-14" name="Compare variable" sid="193955242830302" type="System">
+                            <param id="0" name="Variable">GamePaused</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="623655003917022" type="System">
+                            <param id="0" name="Variable">GamePaused</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-13" name="Set time scale" sid="347082445295767" type="System">
+                            <param id="0" name="Time scale">PauseTimeScale</param>
+                        </action>
+                        <action id="17" name="Execute Javascript" sid="880275989686132" type="Browser">
+                            <param id="0" name="Javascript">&quot;c2Pause(0)&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="349386345528308">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="977313356771965" type="System">
+                            <param id="0" name="Variable">PauseEnd</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="966704423963812" type="VPad">
+                            <param id="0" name="Instance variable">LastUp</param>
+                            <param id="1" name="Value">VPad.Up</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="851287639677906" type="VPad">
+                            <param id="0" name="Instance variable">LastDown</param>
+                            <param id="1" name="Value">VPad.Down</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="799111836616476" type="VPad">
+                            <param id="0" name="Instance variable">LastLeft</param>
+                            <param id="1" name="Value">VPad.Left</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="317219536117110" type="VPad">
+                            <param id="0" name="Instance variable">LastRight</param>
+                            <param id="1" name="Value">VPad.Right</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="546601362155011" type="VPad">
+                            <param id="0" name="Instance variable">LastConfirm</param>
+                            <param id="1" name="Value">VPad.Confirm</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="475844690976491" type="VPad">
+                            <param id="0" name="Instance variable">LastCancel</param>
+                            <param id="1" name="Value">VPad.Cancel</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="834992789955212" type="System">
+                            <param id="0" name="Variable">PauseEnd</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="394649003764657">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="611320577722868" type="System">
+                            <param id="0" name="Variable">GamePaused</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="199972739909943" type="System">
+                            <param id="0" name="Variable">PauseLastUp</param>
+                            <param id="1" name="Value">PauseUp</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="819793467233695" type="System">
+                            <param id="0" name="Variable">PauseLastDown</param>
+                            <param id="1" name="Value">PauseDown</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="826215274982683" type="System">
+                            <param id="0" name="Variable">PauseLastConfirm</param>
+                            <param id="1" name="Value">PauseConfirm</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="945294892523842" type="System">
+                            <param id="0" name="Variable">PauseUp</param>
+                            <param id="1" name="Value">VPad.Up</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="585145508683524" type="System">
+                            <param id="0" name="Variable">PauseDown</param>
+                            <param id="1" name="Value">VPad.Down</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="597648121615306" type="System">
+                            <param id="0" name="Variable">PauseConfirm</param>
+                            <param id="1" name="Value">VPad.Confirm</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="974868729722470" type="VPad">
+                            <param id="0" name="Instance variable">Up</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="348853769967529" type="VPad">
+                            <param id="0" name="Instance variable">Down</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="354469788243253" type="VPad">
+                            <param id="0" name="Instance variable">Left</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="338708717397888" type="VPad">
+                            <param id="0" name="Instance variable">Right</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="747889671573012" type="VPad">
+                            <param id="0" name="Instance variable">Confirm</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="283934662012282" type="VPad">
+                            <param id="0" name="Instance variable">Cancel</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="135324858033409" type="VPad">
+                            <param id="0" name="Instance variable">LastUp</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="406114262774822" type="VPad">
+                            <param id="0" name="Instance variable">LastDown</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="779382395193181" type="VPad">
+                            <param id="0" name="Instance variable">LastLeft</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="507873672354371" type="VPad">
+                            <param id="0" name="Instance variable">LastRight</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="847885853343146" type="VPad">
+                            <param id="0" name="Instance variable">LastConfirm</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="633102837133885" type="VPad">
+                            <param id="0" name="Instance variable">LastCancel</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-3" name="Set position" sid="191882618870769" type="MenuSelector">
+                            <param id="0" name="X">320</param>
+                            <param id="1" name="Y">240</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="615866769068546">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="544452302662965" type="System">
+                                    <param id="0" name="Variable">PauseDown</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="545924272447959" type="System">
+                                    <param id="0" name="Variable">PauseLastDown</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="822755028599689" type="MenuSelector">
+                                    <param id="0" name="Instance variable">SelectingID</param>
+                                    <param id="1" name="Value">(MenuSelector.SelectingID + 1) % (MenuSelector.MaxSelectID + 1)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="599165974394933" type="MenuSelector">
+                                    <param id="0" name="Instance variable">NowSelecting</param>
+                                    <param id="1" name="Value">MenuSelector.SelectingID</param>
+                                </action>
+                                <action id="0" name="Play" sid="901194072836188" type="Audio">
+                                    <param id="0" name="Audio file">MenuCursor</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="733416497879031">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="709951052317521" type="System">
+                                    <param id="0" name="Variable">PauseUp</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="590273538386977" type="System">
+                                    <param id="0" name="Variable">PauseLastUp</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="714735942883952" type="MenuSelector">
+                                    <param id="0" name="Instance variable">SelectingID</param>
+                                    <param id="1" name="Value">(MenuSelector.SelectingID + MenuSelector.MaxSelectID) % (MenuSelector.MaxSelectID + 1)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="296708657878793" type="MenuSelector">
+                                    <param id="0" name="Instance variable">NowSelecting</param>
+                                    <param id="1" name="Value">MenuSelector.SelectingID</param>
+                                </action>
+                                <action id="0" name="Play" sid="942918292704916" type="Audio">
+                                    <param id="0" name="Audio file">MenuCursor</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="837431716185809">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="883638578669536" type="System">
+                                    <param id="0" name="Variable">PauseConfirm</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="984805741823565" type="System">
+                                    <param id="0" name="Variable">PauseLastConfirm</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="223674393074887">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="226411575793136" type="RPGText">
+                                            <param id="0" name="Instance variable">Selector</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="418164281137533" type="RPGText">
+                                            <param id="0" name="Instance variable">SelectID</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">MenuSelector.SelectingID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-13" name="Set boolean" sid="949638414358202" type="RPGText">
+                                            <param id="0" name="Instance variable">Selector</param>
+                                            <param id="1" name="Value">0</param>
+                                        </action>
+                                        <action id="6" name="Stop" sid="796374976342044" type="Audio">
+                                            <param id="0" name="Tag">&quot;SMC&quot;</param>
+                                        </action>
+                                        <action id="0" name="Play" sid="846656986451070" type="Audio">
+                                            <param id="0" name="Audio file">MenuSelect</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">0</param>
+                                            <param id="1" name="Tag (optional)">&quot;SMC&quot;</param>
+                                        </action>
+                                        <action id="0" name="Call function" sid="830895635920125" type="Function">
+                                            <param id="0" name="Name">RPGText.Selector_EndFunc</param>
+                                            <param id="1" name="Parameter {n}"></param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

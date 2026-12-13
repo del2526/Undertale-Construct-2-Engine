@@ -3,7 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>WindowManager</name>
     <events>
-        <variable constant="0" name="BorderFunction" sid="250040617696178" static="0" type="number">1</variable>
+        <variable constant="0" name="BorderType" sid="250040617696178" static="0" type="number">1</variable>
         <variable constant="0" name="BorderMode" sid="540306306628632" static="0" type="number">0</variable>
         <variable constant="0" name="BorderMem" sid="728238905146586" static="0" type="number">0</variable>
         <variable comment="画面幅" constant="1" name="GAME_WIDTH" sid="724181049558458" static="0" type="number">640</variable>
@@ -48,54 +48,31 @@
                     <param id="0" name="Key">32</param>
                 </condition>
             </conditions>
-            <actions>
-                <action id="-9" name="Set value" sid="554362833384887" type="System">
-                    <param id="0" name="Variable">BorderMode</param>
-                    <param id="1" name="Value">1 - BorderMode</param>
-                </action>
-            </actions>
+            <actions />
             <sub-events>
                 <event-block sid="711134126907515">
                     <conditions>
                         <condition id="-14" name="Compare variable" sid="693791141947481" type="System">
-                            <param id="0" name="Variable">BorderFunction</param>
+                            <param id="0" name="Variable">BorderMode</param>
                             <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">0</param>
+                            <param id="2" name="Value">BORDER_STATE_DISABLE</param>
                         </condition>
                     </conditions>
                     <actions>
                         <action id="0" name="Call function" sid="993883782321666" type="Function">
                             <param id="0" name="Name">&quot;BorderStateChange&quot;</param>
-                            <param id="1" name="Parameter {n}">BORDER_STATE_DISABLE</param>
+                            <param id="1" name="Parameter {n}">BorderType</param>
                         </action>
                     </actions>
                 </event-block>
                 <event-block sid="661005485207619">
                     <conditions>
-                        <condition id="-14" name="Compare variable" sid="234941739063670" type="System">
-                            <param id="0" name="Variable">BorderFunction</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">1</param>
-                        </condition>
+                        <condition id="-22" name="Else" sid="990019019433113" type="System" />
                     </conditions>
                     <actions>
                         <action id="0" name="Call function" sid="372241160883629" type="Function">
                             <param id="0" name="Name">&quot;BorderStateChange&quot;</param>
-                            <param id="1" name="Parameter {n}">BORDER_STATE_ENABLE_DYNAMIC</param>
-                        </action>
-                    </actions>
-                </event-block>
-                <event-block sid="782810457363342">
-                    <conditions>
-                        <condition id="-1" name="Every tick" sid="727317705316368" type="System" />
-                    </conditions>
-                    <actions>
-                        <action id="-16" name="Wait" sid="305071015294699" type="System">
-                            <param id="0" name="Seconds">0</param>
-                        </action>
-                        <action id="-9" name="Set value" sid="875055718206818" type="System">
-                            <param id="0" name="Variable">BorderFunction</param>
-                            <param id="1" name="Value">1 - BorderMode</param>
+                            <param id="1" name="Parameter {n}">BORDER_STATE_DISABLE</param>
                         </action>
                     </actions>
                 </event-block>
@@ -298,6 +275,8 @@
                             <param id="0" name="Variable">BorderMode</param>
                             <param id="1" name="Value">Function.Param(0)</param>
                         </action>
+                        <action id="-9" name="Destroy" sid="485787635020924" type="Border" />
+                        <action id="-9" name="Destroy" sid="550588465882419" type="BorderMask" />
                     </actions>
                     <sub-events>
                         <event-block sid="166809169640412">
@@ -309,8 +288,6 @@
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-9" name="Destroy" sid="485787635020924" type="Border" />
-                                <action id="-9" name="Destroy" sid="550588465882419" type="BorderMask" />
                                 <action id="-28" name="Set canvas size" sid="270485922886441" type="System">
                                     <param id="0" name="Width">GAME_WIDTH</param>
                                     <param id="1" name="Height">GAME_HEIGHT</param>
@@ -407,7 +384,11 @@
                         </event-block>
                         <event-block sid="623600662730384">
                             <conditions>
-                                <condition id="-1" name="Every tick" sid="946455015195985" type="System" />
+                                <condition id="-8" name="Compare two values" sid="946455015195985" type="System">
+                                    <param id="0" name="First value">Player.Count</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">0</param>
+                                </condition>
                             </conditions>
                             <actions>
                                 <action id="-7" name="Scroll to position" sid="698088379187298" type="System">
@@ -519,5 +500,313 @@
                 </action>
             </actions>
         </event-block>
+        <comment>FadeScreen - fades the screen in various modes&#x0A;Param0 - 0 for pure white, 1 for pure black&#x0A;Param1 - time duration for fade in&#x0A;Param2 - time duration for fade out&#x0A;Param3 - time to fade&#x0A;&#x0A;If both fade-out and fade-in are set, Param3 will be the time between the end of the first fade and the start of the next fade.</comment>
+        <event-block sid="905983767042902">
+            <conditions>
+                <condition id="0" name="On function" sid="943503026879748" type="Function">
+                    <param id="0" name="Name">&quot;FadeScreen&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="893535745625443" type="System">
+                    <param id="0" name="Object to create">ScreenFade</param>
+                    <param id="1" name="Layer">&quot;Touch&quot;</param>
+                    <param id="2" name="X">480</param>
+                    <param id="3" name="Y">270</param>
+                </action>
+                <action id="-7" name="Set size" sid="934695002856338" type="ScreenFade">
+                    <param id="0" name="Width">642</param>
+                    <param id="1" name="Height">482</param>
+                </action>
+                <action behavior="Fade" id="2" name="Set fade-in time" sid="586658015956018" type="ScreenFade">
+                    <param id="0" name="Fade-in time">Function.Param(1)</param>
+                </action>
+                <action behavior="Fade" id="4" name="Set fade-out time" sid="917362034443271" type="ScreenFade">
+                    <param id="0" name="Fade-out time">Function.Param(2)</param>
+                </action>
+                <action behavior="Fade" id="3" name="Set wait time" sid="516583987632431" type="ScreenFade">
+                    <param id="0" name="Wait time">Function.Param(3)</param>
+                </action>
+                <action behavior="Fade" id="1" name="Start fade" sid="262697519192931" type="ScreenFade" />
+                <action id="-24" name="Move to top" sid="733565034295271" type="ScreenFade" />
+            </actions>
+            <sub-events>
+                <event-block any="1" sid="596590472492601">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="119090534110963" type="System">
+                            <param id="0" name="First value">int(Function.Param(0))</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="173290203849985" type="System">
+                            <param id="0" name="First value">int(Function.Param(0))</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-28" name="Set effect parameter" sid="923870513616693" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">(int(Function.Param(0))) = 0 ? 100 : 0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="862748792854417" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">1</param>
+                            <param id="2" name="Value">(int(Function.Param(0))) = 0 ? 100 : 0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="774598399003456" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">2</param>
+                            <param id="2" name="Value">(int(Function.Param(0))) = 0 ? 100 : 0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="513520120268468">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="168849875068443" type="System" />
+                <condition id="-14" name="Compare variable" sid="510035052100098" type="System">
+                    <param id="0" name="Variable">FadeInNext</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="353110792177352" type="Function">
+                    <param id="0" name="Name">&quot;FadeScreen&quot;</param>
+                    <param id="1" name="Parameter {n}">1{###}0{###}FadeInNext</param>
+                </action>
+                <action id="-9" name="Set value" sid="788781230696852" type="System">
+                    <param id="0" name="Variable">FadeInNext</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-group description="" sid="900840744945990" title="SystemSettingsData">
+            <sub-events>
+                <event-block sid="900998330054667">
+                    <conditions>
+                        <condition id="0" name="On function" sid="560581548503142" type="Function">
+                            <param id="0" name="Name">&quot;SaveSettings&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="3" name="Clear" sid="926847849043596" type="SettingsDict" />
+                        <action id="0" name="Add key" sid="434388954901914" type="SettingsDict">
+                            <param id="0" name="Key">&quot;Setting_MaxFPS&quot;</param>
+                            <param id="1" name="Value">Setting_MaxFPS</param>
+                        </action>
+                        <action id="0" name="Add key" sid="415989206238128" type="SettingsDict">
+                            <param id="0" name="Key">&quot;Setting_Language&quot;</param>
+                            <param id="1" name="Value">Setting_Language</param>
+                        </action>
+                        <action id="0" name="Add key" sid="981750421739326" type="SettingsDict">
+                            <param id="0" name="Key">&quot;Setting_Border&quot;</param>
+                            <param id="1" name="Value">Setting_Border</param>
+                        </action>
+                        <action id="0" name="Add key" sid="459926191766398" type="SettingsDict">
+                            <param id="0" name="Key">&quot;Setting_FPSDisplay&quot;</param>
+                            <param id="1" name="Value">Setting_FPSDisplay</param>
+                        </action>
+                        <action id="0" name="Add key" sid="939484392707250" type="SettingsDict">
+                            <param id="0" name="Key">&quot;Setting_EnableShaders&quot;</param>
+                            <param id="1" name="Value">Setting_EnableShaders</param>
+                        </action>
+                        <action id="18" name="Write file" sid="183025696959056" type="C2EX">
+                            <param id="0" name="File name">&quot;settings.json&quot;</param>
+                            <param id="1" name="Text">SettingsDict.AsJSON</param>
+                            <param id="2" name="Tag">&quot;Settings&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="529860067472186">
+                    <conditions>
+                        <condition id="0" name="On function" sid="250592529725255" type="Function">
+                            <param id="0" name="Name">&quot;LoadSettings&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="19" name="Read file" sid="205976207985472" type="C2EX">
+                            <param id="0" name="File name">&quot;settings.json&quot;</param>
+                            <param id="1" name="Tag">&quot;Settings&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="605897438993309">
+                    <conditions>
+                        <condition id="4" name="On file read" sid="936259516216764" type="C2EX">
+                            <param id="0" name="Tag">&quot;Settings&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="748155318723184">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="692821557063518" type="System">
+                                    <param id="0" name="First value">C2EX.FileExists</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">1</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="551818093479934" type="System">
+                                    <param id="0" name="First value">C2EX.FileContent</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Second value">&quot;&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Load" sid="503324682626817" type="SettingsDict">
+                                    <param id="0" name="JSON">C2EX.FileContent</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="731699628316766">
+                                    <conditions>
+                                        <condition id="3" name="Has key" sid="439148845772896" type="SettingsDict">
+                                            <param id="0" name="Key">&quot;Setting_MaxFPS&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="899430141703820" type="System">
+                                            <param id="0" name="Variable">Setting_MaxFPS</param>
+                                            <param id="1" name="Value">SettingsDict.Get(&quot;Setting_MaxFPS&quot;)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="323720726626806">
+                                    <conditions>
+                                        <condition id="3" name="Has key" sid="786167236224930" type="SettingsDict">
+                                            <param id="0" name="Key">&quot;Setting_Language&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="688204755122971" type="System">
+                                            <param id="0" name="Variable">Setting_Language</param>
+                                            <param id="1" name="Value">SettingsDict.Get(&quot;Setting_Language&quot;)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="946365464217770">
+                                    <conditions>
+                                        <condition id="3" name="Has key" sid="510944030523819" type="SettingsDict">
+                                            <param id="0" name="Key">&quot;Setting_Border&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="319438283525272" type="System">
+                                            <param id="0" name="Variable">Setting_Border</param>
+                                            <param id="1" name="Value">SettingsDict.Get(&quot;Setting_Border&quot;)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="510924812819388">
+                                    <conditions>
+                                        <condition id="3" name="Has key" sid="379887706344874" type="SettingsDict">
+                                            <param id="0" name="Key">&quot;Setting_FPSDisplay&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="954102439461873" type="System">
+                                            <param id="0" name="Variable">Setting_FPSDisplay</param>
+                                            <param id="1" name="Value">SettingsDict.Get(&quot;Setting_FPSDisplay&quot;)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="701668156083839">
+                                    <conditions>
+                                        <condition id="3" name="Has key" sid="678200494745710" type="SettingsDict">
+                                            <param id="0" name="Key">&quot;Setting_EnableShaders&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="444619786778529" type="System">
+                                            <param id="0" name="Variable">Setting_EnableShaders</param>
+                                            <param id="1" name="Value">SettingsDict.Get(&quot;Setting_EnableShaders&quot;)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="534595632747796">
+                                    <conditions>
+                                        <condition id="-1" name="Every tick" sid="490315510326340" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="409157842133167" type="Function">
+                                            <param id="0" name="Name">&quot;ApplySettings&quot;</param>
+                                            <param id="1" name="Parameter {n}"></param>
+                                        </action>
+                                        <action id="6" name="Set max FPS" sid="798802123320722" type="C2EX">
+                                            <param id="0" name="Max FPS">Setting_MaxFPS = 0 ? 0 : Setting_MaxFPS = 1 ? 60 : 30</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="667301551167275">
+                            <conditions>
+                                <condition id="-1" name="Every tick" sid="866302582842860" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="699830644806400" type="Function">
+                                    <param id="0" name="Name">&quot;LoadComplete&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="839130538404190">
+                    <conditions>
+                        <condition id="7" name="On file error" sid="169053531232246" type="C2EX">
+                            <param id="0" name="Tag">&quot;Settings&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="14" name="Log" sid="467801450968546" type="Browser">
+                            <param id="0" name="Type">2</param>
+                            <param id="1" name="Message">&quot;File: &quot; &amp; C2EX.FileError</param>
+                        </action>
+                        <action id="0" name="Call function" sid="488975668689164" type="Function">
+                            <param id="0" name="Name">&quot;LoadComplete&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="285910664538731">
+                    <conditions>
+                        <condition id="0" name="On function" sid="495107848333259" type="Function">
+                            <param id="0" name="Name">&quot;ApplySettings&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="528486618182681" type="Function">
+                            <param id="0" name="Name">&quot;BorderStateChange&quot;</param>
+                            <param id="1" name="Parameter {n}">Setting_Border</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="959665776016495" type="System">
+                            <param id="0" name="Variable">Language</param>
+                            <param id="1" name="Value">Setting_Language</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="532001617712607">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="906781901937347" type="System">
+                                    <param id="0" name="Variable">Setting_Border</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">BORDER_STATE_DISABLE</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="466933190504678" type="System">
+                                    <param id="0" name="Variable">BorderType</param>
+                                    <param id="1" name="Value">Setting_Border</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
     </events>
 </c2eventsheet>

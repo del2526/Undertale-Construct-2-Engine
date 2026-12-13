@@ -3,44 +3,59 @@
 0,HeartMode,8,,,,,,,,,,,,
 0,TLPause
 
-1,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+1,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-0.25,BlueSpear,0,400
-0.25,BlueSpear,1,400
-0.25,BlueSpear,2,400
-0.25,BlueSpear,3,400
+0.25,BlueSpear,0,1.6667
+0.25,BlueSpear,1,1.6667
+0.25,BlueSpear,2,1.6667
+0.25,BlueSpear,3,1.6667
 
-2,EndAttack
+
+1,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+0.25,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+0.25,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+0.25,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+0.25,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+0.25,YellowSpear,2,1.6667
+0.25,YellowSpear,0,1.6667
+
+
+3,EndAttack

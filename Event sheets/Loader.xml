@@ -3,6 +3,68 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Loader</name>
     <events>
+        <event-block sid="875108120557905">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="672125045190208" type="System" />
+            </conditions>
+            <actions>
+                <action id="17" name="Execute Javascript" sid="811442701294019" type="Browser">
+                    <param id="0" name="Javascript">&quot;(function(){var W=window,S=W.AudioBufferSourceNode;if(!S||W.c2StopFade)return 1;W.c2StopFade=1;var P=S.prototype,cn=AudioNode.prototype.connect,dc=AudioNode.prototype.disconnect,sp=P.stop;P.connect=function(){if(W.c2FadeNext&amp;&amp;!this.sfGain){W.c2FadeNext=0;this.sfGain=this.context.createGain();cn.call(this,this.sfGain);}return this.sfGain?cn.apply(this.sfGain,arguments):cn.apply(this,arguments);};P.disconnect=function(){return this.sfGain?dc.apply(this.sfGain,arguments):dc.apply(this,arguments);};P.stop=function(w){var g=this.sfGain,t=this.context.currentTime;if(this.sfStop)return;if(!g||w&gt;t)return sp.apply(this,arguments);this.sfStop=1;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+0.005);sp.call(this,t+0.005);}catch(e){sp.apply(this,arguments);}};return 1;})()&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="134802649769644">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="971052494809302" type="System" />
+                <condition id="-8" name="Compare two values" sid="614764572792799" type="System">
+                    <param id="0" name="First value">renderer</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">&quot;canvas2d&quot;</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="965179801546716" type="System">
+                    <param id="0" name="First value">LayoutName</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Second value">&quot;NoWebGL&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Go to layout" sid="313076522878937" type="System">
+                    <param id="0" name="Layout">NoWebGL</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="421945563431075">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="398742366577641" type="System" />
+                <condition id="-8" name="Compare two values" sid="638346549946067" type="System">
+                    <param id="0" name="First value">LayoutName</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">&quot;NoWebGL&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="620870243508494" type="System">
+                    <param id="0" name="Object to create">DefaultFont</param>
+                    <param id="1" name="Layer">&quot;Loading&quot;</param>
+                    <param id="2" name="X">20</param>
+                    <param id="3" name="Y">40</param>
+                </action>
+                <action id="-10" name="Set value" sid="633009173265582" type="DefaultFont">
+                    <param id="0" name="Instance variable">ParentUID</param>
+                    <param id="1" name="Value">-1</param>
+                </action>
+                <action id="-7" name="Set size" sid="335730929696117" type="DefaultFont">
+                    <param id="0" name="Width">WindowWidth - 40</param>
+                    <param id="1" name="Height">200</param>
+                </action>
+                <action id="2" name="Set scale" sid="716199579110797" type="DefaultFont">
+                    <param id="0" name="Scale">2</param>
+                </action>
+                <action id="0" name="Set text" sid="450618870921240" type="DefaultFont">
+                    <param id="0" name="Text">&quot;WebGL is not available.&quot; &amp; newline &amp; &quot;This game requires WebGL.&quot; &amp; newline &amp; newline &amp; &quot;Please turn on hardware acceleration&quot; &amp; newline &amp; &quot;in your browser settings.&quot;</param>
+                </action>
+            </actions>
+        </event-block>
         <event-group description="" sid="5235824354903566" title="FileLoader">
             <sub-events>
                 <variable comment="読み取り位置" constant="0" name="FileIndex" sid="8842408703534389" static="1" type="number">0</variable>
@@ -16,14 +78,27 @@
                         <condition id="4" name="Is empty" sid="228970133821694" type="AttackList" />
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="100560821295154" type="Function">
-                            <param id="0" name="Name">&quot;FileLoader&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
                         <action id="11" name="Load" sid="279250040723081" type="Array">
                             <param id="0" name="JSON">&quot;{&quot;&quot;c2array&quot;&quot;:true,&quot;&quot;size&quot;&quot;:[2,20,1],&quot;&quot;data&quot;&quot;:[[[0],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20]],[[&quot;&quot;　&quot;&quot;],[&quot;&quot;｜′|&quot;&quot;],[&quot;&quot;：；！ｉｌ!i:;,l.&quot;&quot;],[&quot;&quot;．・´‘’［］`&apos;1]}&quot;&quot;],[&quot;&quot;，｀¨‐）〔〕｛｝″()[{&quot;&quot;],[&quot;&quot;゛゜（〉「」【】１I&lt;=&quot;&quot;],[&quot;&quot;、＾ヽゝ“〈『°\&quot;&quot;rt5-&quot;&quot;],[&quot;&quot;。〃”』↓Ｉ#$Paq2Rb3ScsDTd%EUu&amp;6FfGg8HXh9*Jjz+KkL\\M&gt;N^~/?Oo&quot;&quot;],[&quot;&quot;ゞ∥‥§↑0@pQBC4eVv7WxYyZ&quot;&quot;],[&quot;&quot;ヾ《＝＜ｎｐｑｒｔｕぅョAn_&quot;&quot;],[&quot;&quot;〆》≠＞￥＄￠〒ｇｈｊｋｏｓｖｘｚュヮwm&quot;&quot;],[&quot;&quot;月肖〇…－∴♂♀＆＊５ＥＬｅｙぃィォットドャリヵ≒&quot;&quot;],[&quot;&quot;日目良？±×＃→♪２３６９ＦＨＪＰＲＳＵＶｂｄｆｍぇくしじりゥヶ&quot;&quot;],[&quot;&quot;口旨自貞々＋÷￡％※７８ＢＤＫＭＮＴＸＺａｃぁぉきさっゃゅゎァェノヒビヨレロワ&quot;&quot;],[&quot;&quot;胃引貝角巨巾己甲申川曽男中白冒由了呂∞←４ＣＧＹいぎこざもょらるコシジソゾタハピミメモラルヲン⑤⑨⑲&quot;&quot;],[&quot;&quot;医一印因員円園凹乙開閣弓旧臼凶曲斤隅串兄幻向高克困山氏史司四寺叱爵商臣人図西則田刀当同凸内南肉閥鼻丙閉万勇用両臨労＿ー―≦≧℃＠ＡＯＱＷｗあぐけそてとどにまろゐゑオゴサセゼダツナニフヘベペホユヰヱ④⑥⑧⑪⑫⑬⑮⑰⑱⑳&quot;&quot;],[&quot;&quot;哀握嵐囲維茨咽唄畝疫閲沿宴遠往押殴翁虞俺家嫁暇靴箇画回皆階蓋該概垣柿覚楽喝渇割株刈刊缶肝換管監緩憾簡韓鑑岩頑企伎危岐祈紀軌既起飢鬼規揮技宜偽疑儀犠喫客脚虐丘朽去拒虚許距御京況恐胸教郷境矯響仰暁凝局近筋僅禁錦襟区偶屈掘窟熊訓勲薫刑径型啓携詣稽警芸桁欠肩剣軒険嫌献遣憲謙玄弦現源厳枯個誇鼓顧五互呉悟碁誤工后更効侯恒荒香貢控梗慌港硬絞項鉱綱稿衡講乞号拷豪告刻国駒頃昆痕紺魂佐沙唆差詐鎖砕宰栽最債催塞載埼在剤崎削柵策錯冊刷刹拶撮皿桟惨賛私刺姉肢姿指施脂詞歯嗣詩飼雌賜諮示耳似侍磁璽鹿軸疾執湿嫉芝舎赦煮遮蛇尺借釈寂守狩寿授儒収十旬准所叙匠抄招唱紹鐘丈場色植身真親仁世制省逝醒斥占践潜鮮善阻組送造即促捉多打滞態代卓諾濁但炭団断値致注庁町釣嘲懲沈朕賃帝程艇笛冬討透陶棟動徳届豚難二燃波伯拍泊剥半阪畔般斑晩比扉罷避美匹猫不富侮武服幅聞兵陛弊別蔑片辺邦奉忙坊防剖帽牧没毎枕抹慢魅民霧門闇油悠余陽瘍浴利履僚輪隣暦恋廉炉賂朗和枠腕￣仝～◯０うえおせぞただちぢでへぺむゆをイエカキギクグスズチテヌパブボポマヤ①③⑦⑩⑭⑯&quot;&quot;],[&quot;&quot;亜挨愛曖悪圧扱宛安案暗以衣依委威為畏尉異移萎偉椅彙意違慰遺緯域育壱逸芋姻院淫陰飲隠韻右宇羽雨鬱浦運雲永泳英映栄営詠影鋭衛易益液駅悦越謁延炎怨媛援煙猿鉛塩演縁艶汚王央応旺欧桜奥横岡屋億憶臆卸音恩温穏下化火加可仮何花佳価果河苛科架夏荷華菓貨渦過禍寡歌稼課蚊牙瓦我芽賀雅餓介灰会快戒改怪拐悔海界械絵塊楷解潰壊懐諧外劾害崖涯街慨骸各拡革格核殻郭較隔確獲嚇穫学岳額顎掛潟括活葛滑褐轄且釜鎌干甘汗完官冠巻看陥乾勘患貫寒喚堪敢棺款間閑勧寛幹感漢慣関歓還館環観艦丸含岸玩眼顔願机気希忌汽奇季記帰基寄亀喜幾期棋貴棄毀旗器畿輝機騎欺義戯擬議菊吉詰却逆九久及休吸求究泣急級糾宮救球給嗅窮牛居拠挙魚漁共叫狂享供協峡挟狭恭脅強橋鏡競驚業極玉均金菌勤琴緊謹銀句苦駆具惧愚空遇繰君軍郡群形系茎係契計恵掲渓経蛍敬景軽傾継慶憬憩鶏迎鯨隙劇撃激穴血決結傑潔犬件見券建研県倹兼拳健圏堅検絹権賢鍵繭顕験懸元言限原舷減戸古呼固股虎孤弧故庫湖雇錮午後娯語護公勾孔功巧広交光好江考行坑孝抗攻幸拘肯厚洪皇紅郊候校耕航降康黄喉溝構酵興鋼購合剛傲谷黒穀酷獄骨込今恨根婚混墾懇左査砂座挫才再災妻采彩採済祭斎細菜裁歳際材財罪作昨索酢搾咲札殺察擦雑三参蚕産傘散算酸残斬暫士子支止仕市矢死糸至伺志使始枝祉思師恣紙視紫試資誌摯字次児事治持時滋慈辞餌式識七失室漆質実写社車者射捨斜謝邪酌若弱手主朱取首殊珠酒腫種趣受呪需樹囚州舟秀周宗拾秋臭修袖終羞習週就衆集愁酬醜蹴襲汁充住柔重従渋銃獣縦叔祝宿淑粛縮塾熟出述術俊春瞬巡盾殉純循順準潤遵処初書庶暑署緒諸女如助序徐除小升少召床尚承昇松沼昭宵将消症祥称笑渉章訟勝掌晶焼焦硝粧詔証象傷奨照詳彰障憧衝賞償礁上冗条状乗城浄剰常情畳蒸縄壌嬢錠譲醸拭食殖飾触嘱織職辱尻心伸芯辛侵信津神唇娠振浸針深紳進森診寝慎新審震薪刃尽迅甚陣尋腎須水吹垂炊帥粋衰推酔遂睡穂随髄枢崇数据裾寸瀬是井正生成声姓征性青斉政星牲凄清盛婿晴勢聖誠精製誓静請整税夕石赤昔析席脊隻惜戚責跡積績籍切折拙窃接設雪摂節説舌絶千仙先宣専泉浅洗染扇栓旋船戦煎羨腺詮箋銭線遷選薦繊全前然禅漸膳繕狙祖租素措粗疎訴塑遡礎双壮早争走奏相荘草倉捜挿桑巣掃曹爽窓創喪痩葬装僧想層総遭槽踪操燥霜騒藻像増憎蔵贈臓束足息速側測俗族属賊続卒率存村孫尊損遜他汰妥唾堕惰駄太対体耐待怠胎退帯泰堆袋逮替貸隊戴大台第題滝宅択沢拓託濯達脱奪棚誰丹旦担単胆探淡短嘆端綻誕鍛段弾暖談壇地池知恥遅痴稚置緻竹畜逐蓄築秩窒茶着嫡仲虫沖宙忠抽昼柱衷酎鋳駐著貯丁弔兆長挑帳張彫眺頂鳥朝貼超腸跳徴潮澄調聴直勅捗珍陳鎮追椎墜通痛塚漬坪爪鶴低呈廷弟定底抵邸亭訂庭逓停偵堤提締諦泥的摘滴適敵溺迭哲鉄徹撤天典店点展添転填伝殿電斗吐妬徒途都渡塗賭土奴努度怒灯投豆東到逃倒凍唐島桃党悼盗塔搭湯痘登答等筒統稲踏糖頭謄藤闘騰洞胴堂童道働銅導瞳峠匿特得督篤毒独読栃突屯頓貪鈍曇丼那奈梨謎鍋軟尼弐匂虹入乳任妊忍認寧熱年念捻粘悩納能脳農濃把派破覇馬婆罵拝杯背肺俳配排敗廃輩売倍梅培陪媒買賠迫舶博薄麦漠縛爆箱箸畑肌八鉢発髪伐抜罰反氾犯帆汎伴判坂板版班販飯搬煩頒範繁藩番蛮盤皮妃否批彼披肥非卑飛疲秘被悲費碑尾眉備微膝肘必泌筆姫百氷表俵票評漂標苗秒病描品浜貧賓頻敏瓶夫父付布扶府怖阜附訃負赴浮婦符普腐敷膚賦譜部舞封風伏副復福腹複覆払沸仏物粉紛雰噴墳憤奮分文平併並柄塀幣蔽餅米壁璧癖返変偏遍編弁便勉歩保哺捕補舗母募墓慕暮簿方包芳宝抱放法泡胞俸倣峰砲崩訪報蜂豊飽褒縫亡乏妨忘房肪某紡望傍棒貿貌暴膨謀頬北木朴睦僕墨撲勃堀本奔翻凡盆麻摩磨魔妹枚昧埋幕膜又末満漫未味岬密蜜脈妙眠矛務無夢娘名命明迷冥盟銘鳴滅免面綿麺茂模毛妄盲耗猛網黙紋問冶夜野弥厄役約訳薬躍喩愉諭輸癒唯友有幽郵湧猶裕遊雄誘憂融優与予誉預幼羊妖洋要容庸揚揺葉溶腰様踊窯養擁謡曜抑沃欲翌翼拉裸羅来雷頼絡落酪辣乱卵覧濫藍欄吏里理痢裏璃離陸立律慄略柳流留竜粒隆硫侶旅虜慮料涼猟陵量領寮療瞭糧力緑林厘倫瑠涙累塁類令礼冷励戻例鈴零霊隷齢麗歴列劣烈裂連練錬路露老弄郎浪廊楼漏籠六録麓論話賄脇惑湾／＼かごすつづのべほぼみめやよれんアウガケゲヂネバプムヴ②&quot;&quot;],[&quot;&quot;位吟杉尿がげずなねはひびぴふぶぽわザヅデ─&quot;&quot;],[&quot;&quot;ぜぬばぱぷ━&quot;&quot;]]]}&quot;</param>
                         </action>
                     </actions>
+                    <sub-events>
+                        <event-block sid="554441957127136">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="582494574899357" type="System">
+                                    <param id="0" name="First value">renderer</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">&quot;webgl&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="452873041869621" type="Function">
+                                    <param id="0" name="Name">&quot;FileLoader&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
                 <event-block sid="3323177073111975">
                     <conditions>
@@ -121,10 +196,6 @@
                                         </action>
                                         <action id="-5" name="Set width" sid="421871979615313" type="DefaultFont">
                                             <param id="0" name="Width">640-20</param>
-                                        </action>
-                                        <action id="14" name="Log" sid="383088276909819" type="Browser">
-                                            <param id="0" name="Type">0</param>
-                                            <param id="1" name="Message">2</param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -328,12 +399,12 @@
                                         <condition id="-1" name="Every tick" sid="364195642334337" type="System" />
                                     </conditions>
                                     <actions>
-                                        <action id="5" name="Push" sid="472462912369029" type="ItemLoader">
+                                        <action id="5" name="Push" sid="472462912369029" type="BattleData_Loading">
                                             <param id="0" name="Where">0</param>
-                                            <param id="1" name="Value">&quot;ItemData&quot;</param>
+                                            <param id="1" name="Value">&quot;game&quot;</param>
                                             <param id="2" name="Axis">0</param>
                                         </action>
-                                        <action id="10" name="Set New Array" sid="422393485090925" type="ItemDB">
+                                        <action id="10" name="Set New Array" sid="422393485090925" type="BattleData">
                                             <param id="0" name="Reference point">0</param>
                                             <param id="1" name="Key {n}"></param>
                                         </action>
@@ -452,7 +523,7 @@
                             <actions>
                                 <action id="-9" name="Set value" sid="788022509232424" type="System">
                                     <param id="0" name="Variable">FileTargetCount</param>
-                                    <param id="1" name="Value">ItemLoader.Width</param>
+                                    <param id="1" name="Value">BattleData_Loading.Width</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -538,7 +609,7 @@
                             <actions>
                                 <action id="0" name="Request URL" sid="867518614319053" type="AJAX">
                                     <param id="0" name="Tag">&quot;FileLoader&quot;</param>
-                                    <param id="1" name="URL">ItemLoader.At(FileIndex) &amp; &quot;.json&quot;</param>
+                                    <param id="1" name="URL">BattleData_Loading.At(FileIndex) &amp; &quot;.json&quot;</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -583,7 +654,7 @@
                             </conditions>
                             <actions>
                                 <action id="0" name="Call function" sid="623186467798940" type="Function">
-                                    <param id="0" name="Name">&quot;LoadFinished&quot;</param>
+                                    <param id="0" name="Name">&quot;LoadSettings&quot;</param>
                                     <param id="1" name="Parameter {n}"></param>
                                 </action>
                                 <action id="-9" name="Destroy" sid="160170272153760" type="SystemLoading" />
@@ -601,21 +672,36 @@
                                         <action id="-9" name="Destroy" sid="430844813316560" type="DefaultFont" />
                                     </actions>
                                 </event-block>
-                                <event-block sid="266905837816662">
-                                    <conditions>
-                                        <condition id="-8" name="Compare two values" sid="977965697998974" type="System">
-                                            <param id="0" name="First value">LayoutName</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Second value">&quot;Loader&quot;</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-2" name="Go to layout" sid="317886437944481" type="System">
-                                            <param id="0" name="Layout">MainMenu</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
                             </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="330511668535470">
+                    <conditions>
+                        <condition id="0" name="On function" sid="201798349015189" type="Function">
+                            <param id="0" name="Name">&quot;LoadComplete&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="874534867444560" type="Function">
+                            <param id="0" name="Name">&quot;LoadFinished&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="266905837816662">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="977965697998974" type="System">
+                                    <param id="0" name="First value">LayoutName</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">&quot;Loader&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-2" name="Go to layout" sid="317886437944481" type="System">
+                                    <param id="0" name="Layout">MainMenu</param>
+                                </action>
+                            </actions>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -690,7 +776,7 @@
                                     </conditions>
                                     <actions>
                                         <action id="0" name="Set text" sid="908978927985073" type="DefaultFont">
-                                            <param id="0" name="Text">&quot;Now loading... (&quot; &amp; ItemLoader.At(FileIndex) &amp; &quot;.json)&quot; </param>
+                                            <param id="0" name="Text">&quot;Now loading... (&quot; &amp; BattleData_Loading.At(FileIndex) &amp; &quot;.json)&quot; </param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -818,7 +904,7 @@
                                     </conditions>
                                     <actions>
                                         <action id="0" name="Set text" sid="550519358039504" type="DefaultFont">
-                                            <param id="0" name="Text">&quot;ERROR (&quot; &amp; ItemLoader.At(FileIndex) &amp; &quot;.json)&quot; </param>
+                                            <param id="0" name="Text">&quot;ERROR (&quot; &amp; BattleData_Loading.At(FileIndex) &amp; &quot;.json)&quot; </param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -916,8 +1002,8 @@
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="60" name="LoadJSON" sid="193752311975304" type="ItemDB">
-                                    <param id="0" name="JSON">AJAX.LastData</param>
+                                <action id="60" name="LoadJSON" sid="193752311975304" type="BattleData">
+                                    <param id="0" name="JSON">RegexReplace(AJAX.LastData, &quot;^[ \t]*//.*$&quot;, &quot;gm&quot;, &quot;&quot;)</param>
                                     <param id="1" name="Reference point">0</param>
                                     <param id="2" name="Key {n}"></param>
                                 </action>
@@ -1043,7 +1129,7 @@
                                                     </conditions>
                                                     <actions>
                                                         <action id="0" name="Set text" sid="279404017712786" type="DefaultFont">
-                                                            <param id="0" name="Text">&quot;Loaded (&quot; &amp; ItemLoader.At(FileIndex-1) &amp; &quot;.json)&quot; </param>
+                                                            <param id="0" name="Text">&quot;Loaded (&quot; &amp; BattleData_Loading.At(FileIndex-1) &amp; &quot;.json)&quot; </param>
                                                         </action>
                                                     </actions>
                                                 </event-block>

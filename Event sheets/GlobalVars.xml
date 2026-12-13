@@ -32,20 +32,18 @@
         <variable comment="PlayerState" constant="0" name="PlayerEXP" sid="398192686957118" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="PlayerATK" sid="219925368850728" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="PlayerDEF" sid="653892939448585" static="0" type="number">0</variable>
-        <variable comment="PlayerState" constant="0" name="OLD_______PlayerATK_Set" sid="596841397349010" static="0" type="number">0</variable>
-        <variable comment="PlayerState" constant="0" name="Weapon" sid="931651505964256" static="0" type="text">testMultiTarget</variable>
-        <variable comment="PlayerState" constant="0" name="Armor" sid="106428682516547" static="0" type="text">bandage</variable>
+        <variable comment="PlayerState" constant="0" name="Weapon" sid="931651505964256" static="0" type="number">0</variable>
+        <variable comment="PlayerState" constant="0" name="Armor" sid="106428682516547" static="0" type="number">0</variable>
+        <variable comment="ChangeWeaponAnimation" constant="0" name="SetWeapon" sid="500989683559250" static="0" type="text"></variable>
         <variable comment="PlayerState" constant="0" name="Gold" sid="489475780142649" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="KillCount" sid="423855095977849" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="PlayerMaxHaveItems" sid="186730540826903" static="0" type="number">8</variable>
         <comment>PlayerState - Temp</comment>
         <variable comment="KR Timer" constant="0" name="KR_T" sid="8948293770944489" static="0" type="number">0</variable>
-        <variable constant="0" name="KH" sid="257646989237401" static="0" type="number">1</variable>
-        <variable constant="0" name="OLD_______PlayerATK" sid="317314229945632" static="0" type="number">0</variable>
-        <variable constant="0" name="OLD_______PlayerATK_EX" sid="224630508966363" static="0" type="number">0</variable>
-        <variable constant="0" name="OLD_______PlayerATK_Fluctuation" sid="618628135060857" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="PlayerBattleATK" sid="239188439479560" static="0" type="number">0</variable>
         <variable comment="PlayerState" constant="0" name="PlayerBattleDEF" sid="629130977997177" static="0" type="number">0</variable>
+        <variable constant="0" name="AttackDamage" sid="530691917112208" static="0" type="number">0</variable>
+        <variable constant="0" name="KRBonus" sid="232661517303686" static="0" type="number">0</variable>
         <comment>Settings</comment>
         <variable comment="GameLang" constant="0" name="Language" sid="461926979968182" static="0" type="number">0</variable>
         <comment>BattleInit</comment>
@@ -59,12 +57,13 @@
         <variable comment="Y-coordinate of the soul at the time of death" constant="0" name="DeathY" sid="686598465130050" static="0" type="number">0</variable>
         <comment>EnemyState</comment>
         <variable constant="0" name="EnemyName" sid="110173307771624" static="0" type="text"></variable>
+        <variable constant="0" name="EnemyKey" sid="641703020369430" static="0" type="text"></variable>
         <variable constant="0" name="EnemyHP" sid="784520234939499" static="0" type="number">0</variable>
         <variable constant="0" name="EnemyHpMax" sid="177153659459238" static="0" type="number">0</variable>
         <variable constant="0" name="EnemyMode" sid="676489504758198" static="0" type="number">0</variable>
         <variable constant="0" name="EnemyHPBar" sid="873270491877737" static="0" type="number">0</variable>
-        <variable constant="0" name="EnemyATK" sid="788210725480695" static="0" type="number">0</variable>
         <variable constant="0" name="EnemyDEF" sid="594421519797206" static="0" type="number">0</variable>
+        <variable constant="0" name="BarCrit" sid="760477768254685" static="0" type="number">0</variable>
         <comment>CombatZone</comment>
         <variable constant="0" name="Ctop" sid="937510207174890" static="0" type="number">0</variable>
         <variable constant="0" name="Ctop2" sid="496792738917818" static="0" type="number">0</variable>
@@ -93,5 +92,25 @@
         <variable constant="0" name="MainColor_B_Hex" sid="825279503179024" static="0" type="text">FF</variable>
         <comment>ItemKRSystem&#x0D;&#x0A;0 = Original&#x0D;&#x0A;1 = Diff&#x0D;&#x0A;2 = Clear if max (Legacy Systen)</comment>
         <variable comment="アイテム使用時のKRの挙動を変更" constant="0" name="ItemKRSystem" sid="906562210497022" static="0" type="number">0</variable>
+        <comment>ItemMenuMode&#x0D;&#x0A;0 = Auto (JA: Scroll, EN: Page)&#x0D;&#x0A;1 = Page&#x0D;&#x0A;2 = Scroll</comment>
+        <variable comment="アイテム欄の表示方式" constant="0" name="ItemMenuMode" sid="254428554378239" static="0" type="number">0</variable>
+        <comment>EnemyShakeMode&#x0D;&#x0A;0 = Smooth&#x0D;&#x0A;1 = Type A (Left-Right)&#x0D;&#x0A;2 = Type B (Right only)</comment>
+        <variable comment="敵がダメージを受けたときの揺れ方" constant="0" name="EnemyShakeMode" sid="758474237926225" static="0" type="number">0</variable>
+        <variable constant="0" name="GamePaused" sid="547233690186302" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseEnd" sid="195972866595844" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseTimeScale" sid="959133630541832" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseUp" sid="732546165976369" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseDown" sid="540985092855484" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseConfirm" sid="709547211602532" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseLastUp" sid="202492540376964" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseLastDown" sid="198295294343683" static="0" type="number">0</variable>
+        <variable constant="0" name="PauseLastConfirm" sid="432536128274537" static="0" type="number">0</variable>
+        <variable constant="0" name="AttackSync" sid="336416349259980" static="0" type="number">0</variable>
+        <variable constant="0" name="Sync_BX" sid="114883911701135" static="0" type="number">0</variable>
+        <variable constant="0" name="Sync_BY" sid="284372679338634" static="0" type="number">0</variable>
+        <variable constant="0" name="Sync_BA" sid="908436930277238" static="0" type="number">0</variable>
+        <variable constant="0" name="Sync_HX" sid="976432264940802" static="0" type="number">0</variable>
+        <variable constant="0" name="Sync_HY" sid="307961866661677" static="0" type="number">0</variable>
+        <variable constant="0" name="FadeInNext" sid="180628849206936" static="0" type="number">0</variable>
     </events>
 </c2eventsheet>

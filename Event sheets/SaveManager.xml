@@ -31,7 +31,6 @@
         </event-block>
         <event-group description="" sid="987157841988646" title="SystemSaveData">
             <sub-events>
-                <variable constant="0" name="SaveDataName" sid="193962585406306" static="1" type="text"></variable>
                 <event-block sid="254531340988386">
                     <conditions>
                         <condition id="0" name="On function" sid="699202400332745" type="Function">
@@ -48,21 +47,18 @@
                             <param id="0" name="Name">&quot;SaveUserData&quot;</param>
                             <param id="1" name="Parameter {n}"></param>
                         </action>
-                        <action id="0" name="Set item" sid="407782692427749" type="LocalStorage">
-                            <param id="0" name="Key">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
-                            <param id="1" name="Value">SaveDataDict.AsJSON</param>
-                        </action>
-                        <action id="-9" name="Set value" sid="924218765955572" type="System">
-                            <param id="0" name="Variable">SaveDataName</param>
-                            <param id="1" name="Value">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
+                        <action id="18" name="Write file" sid="294510804343487" type="C2EX">
+                            <param id="0" name="File name">&quot;save.json&quot;</param>
+                            <param id="1" name="Text">SaveDataDict.AsJSON</param>
+                            <param id="2" name="Tag">&quot;SaveData&quot;</param>
                         </action>
                     </actions>
                 </event-block>
                 <comment>セーブ完了時 OnSaveComplete をトリガー</comment>
                 <event-block sid="958948040034727">
                     <conditions>
-                        <condition id="0" name="On item set" sid="597829323363136" type="LocalStorage">
-                            <param id="0" name="Key">SaveDataName</param>
+                        <condition id="5" name="On file written" sid="750941123565232" type="C2EX">
+                            <param id="0" name="Tag">&quot;SaveData&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
@@ -94,6 +90,10 @@
                         <action id="0" name="Add key" sid="882386555852027" type="SaveDataDict">
                             <param id="0" name="Key">&quot;Sys_LV&quot;</param>
                             <param id="1" name="Value">LV</param>
+                        </action>
+                        <action id="0" name="Add key" sid="744748618960611" type="SaveDataDict">
+                            <param id="0" name="Key">&quot;Sys_EXP&quot;</param>
+                            <param id="1" name="Value">PlayerEXP</param>
                         </action>
                         <action id="0" name="Add key" sid="354666502126896" type="SaveDataDict">
                             <param id="0" name="Key">&quot;Sys_Gold&quot;</param>
@@ -138,10 +138,6 @@
                         <action id="0" name="Add key" sid="693475922552299" type="SaveDataDict">
                             <param id="0" name="Key">&quot;Sys_PhoneCount&quot;</param>
                             <param id="1" name="Value">Phones.Width</param>
-                        </action>
-                        <action id="0" name="Add key" sid="556361959335017" type="SaveDataDict">
-                            <param id="0" name="Key">&quot;Sys_Armor&quot;</param>
-                            <param id="1" name="Value">Armor</param>
                         </action>
                     </actions>
                     <sub-events>
@@ -241,29 +237,27 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-9" name="Set value" sid="652332734431000" type="System">
-                            <param id="0" name="Variable">SaveDataName</param>
-                            <param id="1" name="Value">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
-                        </action>
-                        <action id="1" name="Get item" sid="116178679367010" type="LocalStorage">
-                            <param id="0" name="Key">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
+                        <action id="19" name="Read file" sid="476833539582633" type="C2EX">
+                            <param id="0" name="File name">&quot;save.json&quot;</param>
+                            <param id="1" name="Tag">&quot;LoadData&quot;</param>
                         </action>
                     </actions>
                 </event-block>
                 <comment>ロード完了時 OnLoadComplete をトリガー&#x0D;&#x0A;第一引数にはデータがあれば1 なければ0が返される</comment>
                 <event-block sid="938227957516573">
                     <conditions>
-                        <condition id="1" name="On item get" sid="113651897957161" type="LocalStorage">
-                            <param id="0" name="Key">SaveDataName</param>
+                        <condition id="4" name="On file read" sid="374970101820212" type="C2EX">
+                            <param id="0" name="Tag">&quot;LoadData&quot;</param>
                         </condition>
                     </conditions>
                     <actions />
                     <sub-events>
                         <event-block sid="201699342343524">
                             <conditions>
-                                <condition id="12" name="Compare value" sid="805857980483149" type="LocalStorage">
-                                    <param id="0" name="Comparison">0</param>
-                                    <param id="1" name="Value">&quot;&quot;</param>
+                                <condition id="-8" name="Compare two values" sid="555447927848005" type="System">
+                                    <param id="0" name="First value">(C2EX.FileExists = 0) | (C2EX.FileContent = &quot;&quot;)</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">1</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -279,7 +273,7 @@
                             </conditions>
                             <actions>
                                 <action id="4" name="Load" sid="455045593877135" type="SaveDataDict">
-                                    <param id="0" name="JSON">LocalStorage.ItemValue</param>
+                                    <param id="0" name="JSON">C2EX.FileContent</param>
                                 </action>
                                 <action id="0" name="Call function" sid="349121895526075" type="Function">
                                     <param id="0" name="Name">&quot;LoadSystemData&quot;</param>
@@ -288,10 +282,6 @@
                                 <action id="0" name="Call function" sid="191897569197384" type="Function">
                                     <param id="0" name="Name">&quot;LoadUserData&quot;</param>
                                     <param id="1" name="Parameter {n}"></param>
-                                </action>
-                                <action id="-9" name="Set value" sid="956276573060821" type="System">
-                                    <param id="0" name="Variable">SaveDataName</param>
-                                    <param id="1" name="Value">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
                                 </action>
                                 <action id="0" name="Call function" sid="123352641289030" type="Function">
                                     <param id="0" name="Name">&quot;OnDataLoadComplete&quot;</param>
@@ -323,6 +313,10 @@
                         <action id="-9" name="Set value" sid="139742795132858" type="System">
                             <param id="0" name="Variable">LV</param>
                             <param id="1" name="Value">SaveDataDict.Get(&quot;Sys_LV&quot;)</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="425352104092479" type="System">
+                            <param id="0" name="Variable">PlayerEXP</param>
+                            <param id="1" name="Value">SaveDataDict.Get(&quot;Sys_EXP&quot;)</param>
                         </action>
                         <action id="-9" name="Set value" sid="118233427306417" type="System">
                             <param id="0" name="Variable">Gold</param>
@@ -517,14 +511,33 @@
                         </event-block>
                     </sub-events>
                 </event-block>
-                <event-block sid="826461713042528">
+                <event-block sid="300592550304934">
                     <conditions>
-                        <condition id="5" name="On error" sid="125310695265985" type="LocalStorage" />
+                        <condition id="7" name="On file error" sid="155241213008579" type="C2EX">
+                            <param id="0" name="Tag">&quot;SaveData&quot;</param>
+                        </condition>
                     </conditions>
                     <actions>
-                        <action id="14" name="Log" sid="595994775158858" type="Browser">
+                        <action id="14" name="Log" sid="317230271106105" type="Browser">
                             <param id="0" name="Type">2</param>
-                            <param id="1" name="Message">&quot;LocalStorage: &quot; &amp; LocalStorage.ErrorMessage</param>
+                            <param id="1" name="Message">&quot;File: &quot; &amp; C2EX.FileError</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="929641128836087">
+                    <conditions>
+                        <condition id="7" name="On file error" sid="604916114113014" type="C2EX">
+                            <param id="0" name="Tag">&quot;LoadData&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="14" name="Log" sid="979738445665916" type="Browser">
+                            <param id="0" name="Type">2</param>
+                            <param id="1" name="Message">&quot;File: &quot; &amp; C2EX.FileError</param>
+                        </action>
+                        <action id="0" name="Call function" sid="656351222294775" type="Function">
+                            <param id="0" name="Name">&quot;OnDataLoadComplete&quot;</param>
+                            <param id="1" name="Parameter {n}">0</param>
                         </action>
                     </actions>
                 </event-block>

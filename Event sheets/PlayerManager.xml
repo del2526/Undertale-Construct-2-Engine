@@ -13,15 +13,15 @@
             <actions>
                 <action id="-9" name="Set value" sid="148654796652285" type="System">
                     <param id="0" name="Variable">PlayerName</param>
-                    <param id="1" name="Value">&quot;Player&quot;</param>
+                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, &quot;Player&quot;, &quot;NewGame&quot;, &quot;Name&quot;)</param>
                 </action>
                 <action id="-9" name="Set value" sid="582851388878656" type="System">
                     <param id="0" name="Variable">PlayerEXP</param>
-                    <param id="1" name="Value">50000</param>
+                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;NewGame&quot;, &quot;EXP&quot;)</param>
                 </action>
                 <action id="-9" name="Set value" sid="765290870069243" type="System">
                     <param id="0" name="Variable">Gold</param>
-                    <param id="1" name="Value">0</param>
+                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;NewGame&quot;, &quot;Gold&quot;)</param>
                 </action>
                 <action id="-9" name="Set value" sid="633457750081987" type="System">
                     <param id="0" name="Variable">KillCount</param>
@@ -29,11 +29,11 @@
                 </action>
                 <action id="-9" name="Set value" sid="735364428034474" type="System">
                     <param id="0" name="Variable">Weapon</param>
-                    <param id="1" name="Value">&quot;stick&quot;</param>
+                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;NewGame&quot;, &quot;Weapon&quot;)</param>
                 </action>
                 <action id="-9" name="Set value" sid="625367537938196" type="System">
                     <param id="0" name="Variable">Armor</param>
-                    <param id="1" name="Value">&quot;bandage&quot;</param>
+                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;NewGame&quot;, &quot;Armor&quot;)</param>
                 </action>
                 <action id="0" name="Call function" sid="570032897825348" type="Function">
                     <param id="0" name="Name">&quot;PlayerLVCheck&quot;</param>
@@ -47,57 +47,9 @@
                     <param id="0" name="Name">&quot;ItemClear&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
-                <action id="0" name="Call function" sid="716269842302096" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;pie&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="506208395409581" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;snowpiece&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="801454607098652" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;noodles&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="991949261564960" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;steak&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="865429306807624" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;lhero&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="123242147800247" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;realknife&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="200246159847415" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;rocket&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="540765268554144" type="Function">
-                    <param id="0" name="Name">&quot;ItemAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;punchcard&quot;</param>
-                </action>
                 <action id="0" name="Call function" sid="693775688630791" type="Function">
                     <param id="0" name="Name">&quot;PhoneClear&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
-                </action>
-                <action id="0" name="Call function" sid="790366660287452" type="Function">
-                    <param id="0" name="Name">&quot;PhoneAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;toriel&quot;</param>
-                </action>
-                <action disabled="1" id="0" name="Call function" sid="335029738677135" type="Function">
-                    <param id="0" name="Name">&quot;PhoneAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;test1&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="868796500857379" type="Function">
-                    <param id="0" name="Name">&quot;PhoneAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;box1&quot;</param>
-                </action>
-                <action id="0" name="Call function" sid="287215919151881" type="Function">
-                    <param id="0" name="Name">&quot;PhoneAdd&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;box2&quot;</param>
                 </action>
                 <action id="0" name="Call function" sid="213271058219694" type="Function">
                     <param id="0" name="Name">&quot;DBoxClear&quot;</param>
@@ -107,15 +59,83 @@
                     <param id="0" name="Name">&quot;DBoxClear&quot;</param>
                     <param id="1" name="Parameter {n}">1</param>
                 </action>
-                <action id="0" name="Call function" sid="903353948262348" type="Function">
-                    <param id="0" name="Name">&quot;DBoxAddItem&quot;</param>
-                    <param id="1" name="Parameter {n}">0{###}&quot;toughglove&quot;</param>
-                </action>
                 <action id="-9" name="Set value" sid="425960626809204" type="System">
                     <param id="0" name="Variable">HP</param>
                     <param id="1" name="Value">MaxHP</param>
                 </action>
             </actions>
+            <sub-events>
+                <event-block sid="698396284880403">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="832828108254086" type="System">
+                            <param id="0" name="First value">BattleData.Size(0, &quot;NewGame&quot;, &quot;Items&quot;)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-10" name="For" sid="667923813367263" type="System">
+                            <param id="0" name="Name">&quot;&quot;</param>
+                            <param id="1" name="Start index">0</param>
+                            <param id="2" name="End index">BattleData.Size(0, &quot;NewGame&quot;, &quot;Items&quot;) - 1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="198454736357520" type="Function">
+                            <param id="0" name="Name">&quot;ItemAdd&quot;</param>
+                            <param id="1" name="Parameter {n}">BattleData.Value(0, &quot;NewGame&quot;, &quot;Items&quot;, loopindex)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="366589445466923">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="692093537422539" type="System">
+                            <param id="0" name="First value">BattleData.Size(0, &quot;NewGame&quot;, &quot;Phones&quot;)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-10" name="For" sid="366807071985725" type="System">
+                            <param id="0" name="Name">&quot;&quot;</param>
+                            <param id="1" name="Start index">0</param>
+                            <param id="2" name="End index">BattleData.Size(0, &quot;NewGame&quot;, &quot;Phones&quot;) - 1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="193629226071455" type="Function">
+                            <param id="0" name="Name">&quot;PhoneAdd&quot;</param>
+                            <param id="1" name="Parameter {n}">BattleData.Value(0, &quot;NewGame&quot;, &quot;Phones&quot;, loopindex)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="444336049986928">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="128946853442324" type="System">
+                            <param id="0" name="First value">BattleData.Size(0, &quot;NewGame&quot;, &quot;Boxes&quot;)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-10" name="For" sid="935352594468170" type="System">
+                            <param id="0" name="Name">&quot;i&quot;</param>
+                            <param id="1" name="Start index">0</param>
+                            <param id="2" name="End index">BattleData.Size(0, &quot;NewGame&quot;, &quot;Boxes&quot;) - 1</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="975810772320809" type="System">
+                            <param id="0" name="First value">BattleData.Size(0, &quot;NewGame&quot;, &quot;Boxes&quot;, loopindex(&quot;i&quot;))</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-10" name="For" sid="889235244228887" type="System">
+                            <param id="0" name="Name">&quot;j&quot;</param>
+                            <param id="1" name="Start index">0</param>
+                            <param id="2" name="End index">BattleData.Size(0, &quot;NewGame&quot;, &quot;Boxes&quot;, loopindex(&quot;i&quot;)) - 1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="765246934657066" type="Function">
+                            <param id="0" name="Name">&quot;DBoxAddItem&quot;</param>
+                            <param id="1" name="Parameter {n}">loopindex(&quot;i&quot;){###}BattleData.Value(0, &quot;NewGame&quot;, &quot;Boxes&quot;, loopindex(&quot;i&quot;), loopindex(&quot;j&quot;))</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
         <event-block sid="365736661893607">
             <conditions>
@@ -702,34 +722,38 @@
                             <param id="0" name="Instance variable">TargetY</param>
                             <param id="1" name="Value">BORDER_LEFTTOP_Y + TargetY - (scrolly - GAME_HEIGHT / 2)</param>
                         </action>
-                        <action id="-10" name="Set value" sid="871897685989579" type="ScreenFader">
-                            <param id="0" name="Instance variable">Process</param>
-                            <param id="1" name="Value">Self.Duration</param>
+                        <action id="-9" name="Destroy" sid="596912968432726" type="ScreenFade" />
+                        <action id="-3" name="Create object" sid="702420534693768" type="System">
+                            <param id="0" name="Object to create">ScreenFade</param>
+                            <param id="1" name="Layer">&quot;Fader&quot;</param>
+                            <param id="2" name="X">BORDER_LEFTTOP_X + GAME_WIDTH / 2</param>
+                            <param id="3" name="Y">BORDER_LEFTTOP_Y + GAME_HEIGHT / 2</param>
                         </action>
-                        <action id="-16" name="Set opacity" sid="158161763937905" type="ScreenFader">
-                            <param id="0" name="Opacity">100</param>
+                        <action id="-7" name="Set size" sid="393662396947551" type="ScreenFade">
+                            <param id="0" name="Width">642</param>
+                            <param id="1" name="Height">482</param>
                         </action>
+                        <action id="-28" name="Set effect parameter" sid="152379606139956" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="389218585927271" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">1</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-28" name="Set effect parameter" sid="655304583192980" type="ScreenFade">
+                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                            <param id="1" name="Parameter index">2</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="-25" name="Move to bottom" sid="391209602201572" type="ScreenFade" />
                         <action disabled="1" id="0" name="Play" sid="635568045667886" type="Audio">
                             <param id="0" name="Audio file">Flash</param>
                             <param id="2" name="Loop">0</param>
                             <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                        </action>
-                        <action id="14" name="Log" sid="603107480352645" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">CreateX</param>
-                        </action>
-                        <action id="14" name="Log" sid="805732374289874" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">CreateY</param>
-                        </action>
-                        <action id="14" name="Log" sid="215268002800587" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">TargetX</param>
-                        </action>
-                        <action id="14" name="Log" sid="213874069857927" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">TargetY</param>
                         </action>
                     </actions>
                     <sub-events>
@@ -1061,7 +1085,7 @@
             </conditions>
             <actions>
                 <action id="1" name="Set return value" sid="933156481432135" type="Function">
-                    <param id="0" name="Value">(PlayerDEF + 10) + Function.Call(&quot;PlayerGetWeaponDEF&quot;) + PlayerBattleDEF</param>
+                    <param id="0" name="Value">(PlayerDEF + 10) + Function.Call(&quot;PlayerGetArmorDEF&quot;) + PlayerBattleDEF</param>
                 </action>
             </actions>
         </event-block>
@@ -1081,22 +1105,22 @@
                     <actions>
                         <action id="-9" name="Set value" sid="590106632048460" type="System">
                             <param id="0" name="Variable">TotalEquipATK</param>
-                            <param id="1" name="Value">ItemDB.Value(0, Weapon, &quot;Action&quot;, &quot;ATK&quot;)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; Weapon, &quot;atk&quot;)</param>
                         </action>
                     </actions>
                 </event-block>
                 <comment>武器に攻撃力上昇効果が付いている場合</comment>
                 <event-block sid="474804469206564">
                     <conditions>
-                        <condition id="60" inverted="1" name="Is undefined" sid="538730156587104" type="ItemDB">
+                        <condition id="60" inverted="1" name="Is undefined" sid="538730156587104" type="BattleData">
                             <param id="0" name="Reference point">0</param>
-                            <param id="1" name="Key {n}">Armor{###}&quot;Action&quot;{###}&quot;ATK&quot;</param>
+                            <param id="1" name="Key {n}">&quot;Items&quot;{###}&quot;item&quot; &amp; Armor{###}&quot;atk&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
                         <action id="-10" name="Add to" sid="219730086095137" type="System">
                             <param id="0" name="Variable">TotalEquipATK</param>
-                            <param id="1" name="Value">ItemDB.Value(0, Armor, &quot;Action&quot;, &quot;ATK&quot;)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; Armor, &quot;atk&quot;)</param>
                         </action>
                     </actions>
                 </event-block>
@@ -1128,22 +1152,22 @@
                     <actions>
                         <action id="-9" name="Set value" sid="390716419535121" type="System">
                             <param id="0" name="Variable">TotalEquipDEF</param>
-                            <param id="1" name="Value">ItemDB.Value(0, Armor, &quot;Action&quot;, &quot;DEF&quot;)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; Armor, &quot;def&quot;)</param>
                         </action>
                     </actions>
                 </event-block>
                 <comment>防具に防御値上昇効果が付いている場合</comment>
                 <event-block sid="791042759400470">
                     <conditions>
-                        <condition id="60" inverted="1" name="Is undefined" sid="557999987062318" type="ItemDB">
+                        <condition id="60" inverted="1" name="Is undefined" sid="557999987062318" type="BattleData">
                             <param id="0" name="Reference point">0</param>
-                            <param id="1" name="Key {n}">Weapon{###}&quot;Action&quot;{###}&quot;DEF&quot;</param>
+                            <param id="1" name="Key {n}">&quot;Items&quot;{###}&quot;item&quot; &amp; Weapon{###}&quot;def&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
                         <action id="-10" name="Add to" sid="528626942530688" type="System">
                             <param id="0" name="Variable">TotalEquipDEF</param>
-                            <param id="1" name="Value">ItemDB.Value(0, Weapon, &quot;Action&quot;, &quot;DEF&quot;)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; Weapon, &quot;def&quot;)</param>
                         </action>
                     </actions>
                 </event-block>

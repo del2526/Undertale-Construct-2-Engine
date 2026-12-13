@@ -172,6 +172,11 @@
                         <VY>0</VY>
                         <VT>0</VT>
                         <VDIR>0</VDIR>
+                        <LineID>0</LineID>
+                        <ADX>0</ADX>
+                        <ADY>0</ADY>
+                        <AlignX>0</AlignX>
+                        <AlignY>0</AlignY>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CustomMovement">
@@ -210,7 +215,7 @@
                             </parameters>
                         </effect-instance>
                     </effect-instances>
-                    <blend-mode>0</blend-mode>
+                    <blend-mode>9</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>681</x>

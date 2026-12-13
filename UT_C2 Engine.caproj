@@ -2,7 +2,7 @@
 <c2project>
     <name>UT_C2 Engine</name>
     <description>Created by DEL and NatuMikqn (based on jcw87)</description>
-    <version>10.01</version>
+    <version>0.3</version>
     <author>DEL</author>
     <author-email>none</author-email>
     <author-website>https://discord.gg/VsWG44Sj6x</author-website>
@@ -16,6 +16,7 @@
         <plugin author="Scirra" id="Browser" version="1">Browser</plugin>
         <plugin author="You" id="C2Extender" version="3">Construct 2 Extender</plugin>
         <plugin author="Scirra" id="Dictionary" version="1">Dictionary</plugin>
+        <plugin author="UT_C2 Engine" id="DustDrawer" version="1">Dust Drawer</plugin>
         <plugin author="Scirra" id="Function" version="1">Function</plugin>
         <plugin author="Toby R" id="Globals" version="1">Globals</plugin>
         <plugin author="Yann Granjon" id="JSON" version="1">JSON</plugin>
@@ -52,6 +53,7 @@
         <effect author="Scirra" id="hsladjustmask">Adjust HSL Mask</effect>
         <effect author="Mikal" id="mikal_rainbowshimmer">Rainbow Shimmer</effect>
         <effect author="R0J0hound" id="outline">Outline</effect>
+        <effect author="UT_C2 Engine" id="roundbox">Round Box</effect>
         <effect author="Jan Raap a.k.a. oppenheimer" id="separatechannel">RGBA channel separation</effect>
         <effect author="Somebody" id="shift">Shift</effect>
         <effect author="Somebody" id="skend">Skend</effect>
@@ -157,6 +159,9 @@
                     <instance-variable name="ScaleBeatEnable" sid="834935538627068" type="number" />
                     <instance-variable name="ScaleBeatSpd" sid="788239520267702" type="number" />
                     <instance-variable name="Glow_EndValue" sid="511848815834495" type="number" />
+                    <instance-variable name="FX_RGB" sid="745121280155380" type="number" />
+                    <instance-variable name="FX_Shift" sid="172873574235422" type="number" />
+                    <instance-variable name="FX_Glow" sid="731469538277708" type="number" />
                 </instance-variables>
             </object-type>
             <object-type name="Browser" sid="4029960250195912">
@@ -179,6 +184,7 @@
                     <instance-variables>
                         <instance-variable name="ID" sid="872282179597076" type="number" />
                         <instance-variable name="InfoText" sid="423005341697346" type="number" />
+                        <instance-variable name="BoxID" sid="591436685038778" type="number" />
                     </instance-variables>
                     <effects>
                         <effect-type name="Tint">
@@ -186,6 +192,9 @@
                         </effect-type>
                         <effect-type name="BetterOutline">
                             <effect id="betteroutline" />
+                        </effect-type>
+                        <effect-type name="RoundBox">
+                            <effect id="roundbox" />
                         </effect-type>
                     </effects>
                     <animation-folder>
@@ -245,6 +254,35 @@
                         <instance-variable name="SetR" sid="550795982955886" type="number" />
                         <instance-variable name="SetT" sid="466007410526964" type="number" />
                         <instance-variable name="SetB" sid="535251066284126" type="number" />
+                        <instance-variable name="Mode" sid="971068349823962" type="number" />
+                        <instance-variable name="Spin" sid="650168884498152" type="number" />
+                        <instance-variable name="P_X" sid="462957606964804" type="number" />
+                        <instance-variable name="P_Y" sid="939408877540187" type="number" />
+                        <instance-variable name="P_A" sid="167595360085809" type="number" />
+                        <instance-variable name="P_L" sid="278426192324245" type="number" />
+                        <instance-variable name="P_T" sid="391480782999698" type="number" />
+                        <instance-variable name="P_R" sid="968889838699907" type="number" />
+                        <instance-variable name="P_B" sid="419017633647387" type="number" />
+                        <instance-variable name="P_Set" sid="946775716152656" type="number" />
+                        <instance-variable name="C_X" sid="546053327609784" type="number" />
+                        <instance-variable name="C_Y" sid="898157400471269" type="number" />
+                        <instance-variable name="C_A" sid="795837361749461" type="number" />
+                        <instance-variable name="C_L" sid="498752602838797" type="number" />
+                        <instance-variable name="C_T" sid="149401129247380" type="number" />
+                        <instance-variable name="C_R" sid="244890787759423" type="number" />
+                        <instance-variable name="C_B" sid="552316474062591" type="number" />
+                        <instance-variable name="AngEnd" sid="182090922984301" type="string" />
+                        <instance-variable name="AngFinish" sid="507849811165329" type="number" />
+                        <instance-variable name="AngLog" sid="113484340559274" type="number" />
+                        <instance-variable name="K_C" sid="176381363309679" type="number" />
+                        <instance-variable name="K_S" sid="796471930694755" type="number" />
+                        <instance-variable name="K_X" sid="328259839341760" type="number" />
+                        <instance-variable name="K_Y" sid="900993117847914" type="number" />
+                        <instance-variable name="K_A1" sid="832288512417045" type="number" />
+                        <instance-variable name="K_A2" sid="325423657373620" type="number" />
+                        <instance-variable name="K_B1" sid="599361195829519" type="number" />
+                        <instance-variable name="K_B2" sid="907476483455722" type="number" />
+                        <instance-variable name="Shape" sid="731381052821756" type="number" />
                     </instance-variables>
                     <behaviors>
                         <behavior-type name="Tw_up" sid="441961735662792">
@@ -279,7 +317,13 @@
                     <plugin id="Sprite" />
                     <instance-variables>
                         <instance-variable name="ID" sid="902566633801710" type="number" />
+                        <instance-variable name="BoxID" sid="148981487872408" type="number" />
                     </instance-variables>
+                    <effects>
+                        <effect-type name="RoundBox">
+                            <effect id="roundbox" />
+                        </effect-type>
+                    </effects>
                     <animation-folder>
                         <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="670570157605113" speed="5">
                             <frame duration="1" hotspotX="0.5" hotspotY="1" />
@@ -289,38 +333,79 @@
             </object-folder>
             <object-folder name="Attacks">
                 <object-folder name="Weapons">
-                    <object-type name="BalletShoes" sid="428605299771182">
+                    <object-type name="Zkey" sid="598864543297111">
                         <plugin id="Sprite" />
+                        <instance-variables>
+                            <instance-variable name="Punches" sid="686647628485717" type="number" />
+                            <instance-variable name="PunchTime" sid="187190455826183" type="number" />
+                            <instance-variable name="MaxPunches" sid="308007183409994" type="number" />
+                            <instance-variable name="MaxPunchTime" sid="212760205912815" type="number" />
+                            <instance-variable name="PunchedCount" sid="512149019454512" type="number" />
+                            <instance-variable name="LastPress" sid="802507608125979" type="number" />
+                        </instance-variables>
+                        <animation-folder>
+                            <animation framecount="1" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="684542488709643" speed="5">
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                            </animation>
+                        </animation-folder>
+                    </object-type>
+                    <object-type name="Weapons" sid="996463191051280">
+                        <plugin id="Sprite" />
+                        <instance-variables>
+                            <instance-variable name="Kind" sid="433195602595125" type="string" />
+                            <instance-variable name="T" sid="483981946186842" type="number" />
+                            <instance-variable name="Siner" sid="487409752430424" type="number" />
+                            <instance-variable name="Size" sid="301167155491548" type="number" />
+                            <instance-variable name="Form" sid="824414612693647" type="number" />
+                            <instance-variable name="Ang" sid="769031835666422" type="number" />
+                            <instance-variable name="Spd" sid="356586486848714" type="number" />
+                            <instance-variable name="Dir" sid="457877507671703" type="number" />
+                            <instance-variable name="X0" sid="317605334228179" type="number" />
+                            <instance-variable name="Y0" sid="762354394732763" type="number" />
+                            <instance-variable name="Crit" sid="724884630587193" type="number" />
+                        </instance-variables>
                         <effects>
                             <effect-type name="Tint">
                                 <effect id="tint" />
                             </effect-type>
                         </effects>
                         <animation-folder>
-                            <animation framecount="7" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="992903359354239" speed="15">
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                            <animation framecount="1" loop="0" name="Book" pingpong="0" repeatcount="1" repeatto="0" sid="832618466442635" speed="5">
+                                <frame duration="1" hotspotX="0.488889" hotspotY="0.5" />
                             </animation>
-                            <animation framecount="7" loop="0" name="C" pingpong="0" repeatcount="1" repeatto="0" sid="392920541746714" speed="15">
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                            <animation framecount="2" loop="1" name="Impact" pingpong="0" repeatcount="1" repeatto="0" sid="502059021718065" speed="30">
+                                <frame duration="1" hotspotX="0.488889" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.488889" hotspotY="0.5" />
                             </animation>
-                        </animation-folder>
-                    </object-type>
-                    <object-type name="Punch" sid="837154409160780">
-                        <plugin id="Sprite" />
-                        <animation-folder>
-                            <animation framecount="6" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="495051379817351" speed="12">
+                            <animation framecount="2" loop="1" name="Stab" pingpong="0" repeatcount="1" repeatto="0" sid="153981315051640" speed="15">
+                                <frame duration="1" hotspotX="0.477273" hotspotY="0.47619" />
+                                <frame duration="1" hotspotX="0.477273" hotspotY="0.47619" />
+                            </animation>
+                            <animation framecount="1" loop="0" name="Remnant" pingpong="0" repeatcount="1" repeatto="0" sid="409536459219463" speed="5">
+                                <frame duration="1" hotspotX="0.482759" hotspotY="0.5" />
+                            </animation>
+                            <animation framecount="1" loop="0" name="PanStar" pingpong="0" repeatcount="1" repeatto="0" sid="761474971059606" speed="5">
+                                <frame duration="1" hotspotX="0.47619" hotspotY="0.47619" />
+                            </animation>
+                            <animation framecount="6" loop="0" name="Strike" pingpong="0" repeatcount="1" repeatto="0" sid="942583768887371" speed="10">
+                                <frame duration="1" hotspotX="-0.75" hotspotY="5.5" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_0.png">
+                                    <collision-poly>
+                                        <point x="0.433333" y="0.125" />
+                                        <point x="0.7" y="0.125" />
+                                        <point x="0.433333" y="0.446429" />
+                                        <point x="0.433333" y="0.553572" />
+                                        <point x="0.433333" y="0.339285" />
+                                        <point x="0.166667" y="0.767857" />
+                                        <point x="0.166667" y="0.446429" />
+                                    </collision-poly>
+                                </frame>
+                                <frame duration="1" hotspotX="-0.5" hotspotY="1.36364" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_1.png" />
+                                <frame duration="1" hotspotX="0" hotspotY="0.428571" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_2.png" />
+                                <frame duration="1" hotspotX="0" hotspotY="0.15625" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_3.png" />
+                                <frame duration="1" hotspotX="0" hotspotY="-0.75" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_4.png" />
+                                <frame duration="1" hotspotX="-0.142857" hotspotY="-4" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_5.png" />
+                            </animation>
+                            <animation framecount="6" loop="0" name="Punch" pingpong="0" repeatcount="1" repeatto="0" sid="495051379817351" speed="15">
                                 <frame duration="1" hotspotX="0.5" hotspotY="0.649351" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_0.png">
                                     <collision-poly>
                                         <point x="0.435333" y="0.271713" />
@@ -369,7 +454,7 @@
                                 </frame>
                                 <frame duration="1" hotspotX="0.5" hotspotY="0.649351" />
                             </animation>
-                            <animation framecount="5" loop="0" name="Light" pingpong="0" repeatcount="1" repeatto="0" sid="784581798825712" speed="12">
+                            <animation framecount="5" loop="0" name="PunchLight" pingpong="0" repeatcount="1" repeatto="0" sid="784581798825712" speed="15">
                                 <frame duration="1" hotspotX="0.5" hotspotY="0.649351" original-source="D:\Users\keiichi\Downloads\aaaa1111.png">
                                     <collision-poly>
                                         <point x="0.435333" y="0.271713" />
@@ -417,41 +502,22 @@
                                     </collision-poly>
                                 </frame>
                             </animation>
-                        </animation-folder>
-                    </object-type>
-                    <object-type name="Strike" sid="1284677255483501">
-                        <plugin id="Sprite" />
-                        <animation-folder>
-                            <animation framecount="6" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="942583768887371" speed="10">
-                                <frame duration="1" hotspotX="-0.75" hotspotY="5.5" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_0.png">
-                                    <collision-poly>
-                                        <point x="0.433333" y="0.125" />
-                                        <point x="0.7" y="0.125" />
-                                        <point x="0.433333" y="0.446429" />
-                                        <point x="0.433333" y="0.553572" />
-                                        <point x="0.433333" y="0.339285" />
-                                        <point x="0.166667" y="0.767857" />
-                                        <point x="0.166667" y="0.446429" />
-                                    </collision-poly>
-                                </frame>
-                                <frame duration="1" hotspotX="-0.5" hotspotY="1.36364" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_1.png" />
-                                <frame duration="1" hotspotX="0" hotspotY="0.428571" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_2.png" />
-                                <frame duration="1" hotspotX="0" hotspotY="0.15625" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_3.png" />
-                                <frame duration="1" hotspotX="0" hotspotY="-0.75" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_4.png" />
-                                <frame duration="1" hotspotX="-0.142857" hotspotY="-4" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_strike_5.png" />
+                            <animation framecount="7" loop="0" name="Ballet" pingpong="0" repeatcount="1" repeatto="0" sid="992903359354239" speed="15">
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                             </animation>
-                        </animation-folder>
-                    </object-type>
-                    <object-type name="Zkey" sid="598864543297111">
-                        <plugin id="Sprite" />
-                        <instance-variables>
-                            <instance-variable name="Punches" sid="686647628485717" type="number" />
-                            <instance-variable name="PunchTime" sid="187190455826183" type="number" />
-                            <instance-variable name="MaxPunches" sid="308007183409994" type="number" />
-                            <instance-variable name="MaxPunchTime" sid="212760205912815" type="number" />
-                        </instance-variables>
-                        <animation-folder>
-                            <animation framecount="1" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="684542488709643" speed="5">
+                            <animation framecount="7" loop="0" name="BalletC" pingpong="0" repeatcount="1" repeatto="0" sid="392920541746714" speed="15">
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                                <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                                 <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                             </animation>
                         </animation-folder>
@@ -498,23 +564,17 @@
                     <instance-variables>
                         <instance-variable name="Direction" sid="6124536967285148" type="number" />
                         <instance-variable name="Speed" sid="907460979592005" type="number" />
-                        <instance-variable name="Order" sid="935768246753698" type="number" />
-                        <instance-variable name="Status" sid="652175673215324" type="number" />
+                        <instance-variable name="ID" sid="935768246753698" type="number" />
+                        <instance-variable name="Hit" sid="829579591680449" type="number" />
                     </instance-variables>
                     <animation-folder>
                         <animation framecount="2" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="6300494068884098" speed="30">
                             <frame duration="3" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_targetchoice_0.png" />
                             <frame duration="2" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Jcw87\Documents\Undertale Rip\Sprites\spr_targetchoice_1.png" />
                         </animation>
-                        <animation framecount="1" loop="1" name="Blue" pingpong="0" repeatcount="1" repeatto="0" sid="816100607313448" speed="30">
-                            <frame duration="3" hotspotX="0.5" hotspotY="0.5" />
-                        </animation>
-                        <animation framecount="3" loop="1" name="Cri" pingpong="0" repeatcount="0" repeatto="0" sid="661391768605556" speed="30">
+                        <animation framecount="3" loop="1" name="Fade" pingpong="0" repeatcount="1" repeatto="0" sid="496307081891505" speed="30">
                             <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                            <frame duration="3" hotspotX="0.5" hotspotY="0.5" />
                             <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                        </animation>
-                        <animation framecount="1" loop="1" name="Failed" pingpong="0" repeatcount="0" repeatto="0" sid="589033840183734" speed="30">
                             <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                         </animation>
                     </animation-folder>
@@ -668,6 +728,12 @@
                         </effect-type>
                         <effect-type name="Shift">
                             <effect id="shift" />
+                        </effect-type>
+                        <effect-type name="GaussianBlurHorizontal">
+                            <effect id="gaussianblurhorizontal" />
+                        </effect-type>
+                        <effect-type name="GaussianBlurVertical">
+                            <effect id="gaussianblurvertical" />
                         </effect-type>
                     </effects>
                     <animation-folder>
@@ -1063,6 +1129,43 @@
                     </animation>
                 </animation-folder>
             </object-type>
+            <object-type name="DustBody" sid="322555325655833">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Data" sid="812773971357874" type="string" />
+                    <instance-variable name="Mode" sid="573685408437464" type="number" />
+                    <instance-variable name="Line" sid="559440488501583" type="number" />
+                    <instance-variable name="Acc" sid="833116211412847" type="number" />
+                    <instance-variable name="MaskUID" sid="517554930409676" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Sans" pingpong="0" repeatcount="1" repeatto="0" sid="533481015327365" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="E:\Downloads\dusity.png">
+                            <collision-poly>
+                                <point x="0.203704" y="0.150685" />
+                                <point x="0.5" y="0.0136986" />
+                                <point x="0.796296" y="0.150685" />
+                                <point x="1" y="0.493151" />
+                                <point x="0.925926" y="0.945205" />
+                                <point x="0.5" y="0.890411" />
+                                <point x="0.166667" y="0.876712" />
+                                <point x="0.0185185" y="0.493151" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DustMask" sid="910831150579287">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="344265699019895" speed="0">
+                        <frame duration="1" hotspotX="0" hotspotY="0" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DustParticles" sid="807275680216276">
+                <plugin id="DustDrawer" />
+            </object-type>
         </object-folder>
         <object-folder name="Attacks">
             <object-folder name="Sans">
@@ -1144,8 +1247,21 @@
                             <instance-variable name="BS_Speed" sid="307723147007814" type="number" />
                             <instance-variable name="BS_Lengh" sid="397551237147997" type="number" />
                             <instance-variable name="BS_UID" sid="662058125577711" type="number" />
+                            <instance-variable name="BS_Angle" sid="912705862700508" type="number" />
+                            <instance-variable name="Sync" sid="726860445662546" type="number" />
+                            <instance-variable name="SyncInit" sid="190838591548147" type="number" />
+                            <instance-variable name="SyncUX" sid="421422225717397" type="number" />
+                            <instance-variable name="SyncUY" sid="188644266363163" type="number" />
+                            <instance-variable name="SyncUA" sid="620940280311670" type="number" />
+                            <instance-variable name="SyncSX" sid="754475764368682" type="number" />
+                            <instance-variable name="SyncSY" sid="761383149821776" type="number" />
+                            <instance-variable name="SyncSA" sid="438569870657735" type="number" />
+                            <instance-variable name="SyncCX" sid="965425948746180" type="number" />
+                            <instance-variable name="SyncCY" sid="448432036340894" type="number" />
                             <instance-variable name="BS_OffsetXAdd" sid="864344084782103" type="number" />
                             <instance-variable name="BS_OffsetYAdd" sid="805623199377325" type="number" />
+                            <instance-variable name="BS_OriginX" sid="483399902734717" type="number" />
+                            <instance-variable name="BS_OriginY" sid="325783728529826" type="number" />
                         </instance-variables>
                         <behaviors>
                             <behavior-type name="CustomMovement" sid="137539144997429">
@@ -1163,6 +1279,7 @@
                             <instance-variable name="Direction" sid="804657217703196" type="number" />
                             <instance-variable name="SetUID" sid="359890532136516" type="number" />
                             <instance-variable name="Lengh" sid="483931744936830" type="number" />
+                            <instance-variable name="SpanW" sid="193491852957595" type="number" />
                         </instance-variables>
                         <animation-folder>
                             <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="575362990791404" speed="5">
@@ -1190,6 +1307,12 @@
                             <instance-variable name="OffsetXAdd" sid="642643578550785" type="number" />
                             <instance-variable name="OffsetYAdd" sid="791362693058249" type="number" />
                             <instance-variable name="ShakeEnable" sid="710210891508321" type="number" />
+                            <instance-variable name="Scatter" sid="120916940225394" type="number" />
+                            <instance-variable name="RandSeed" sid="342454055309166" type="number" />
+                            <instance-variable name="SpanN" sid="711215727032048" type="number" />
+                            <instance-variable name="SpanOff" sid="543195015592363" type="number" />
+                            <instance-variable name="SpanA" sid="364888399964998" type="number" />
+                            <instance-variable name="SpanB" sid="924781673356511" type="number" />
                             <instance-variable name="ShakeT" sid="604596445128466" type="number" />
                             <instance-variable name="RandomValueX" sid="365878335712864" type="number" />
                             <instance-variable name="RandomValueY" sid="478526741580665" type="number" />
@@ -1548,15 +1671,19 @@
                 </object-type>
                 <object-type name="JP_SansFontBig" sid="354240358643761">
                     <plugin id="Spritefont2" />
-                    <texture original-source="D:\Users\keiichi\Downloads\DefaultFont.png" />
+                    <texture original-source="E:\Downloads\HappyRuika-07 (1).png" />
                 </object-type>
                 <object-type name="JP_SansFont" sid="945060523152424">
                     <plugin id="Spritefont2" />
-                    <texture original-source="D:\Users\keiichi\Downloads\DefaultFont.png" />
+                    <texture original-source="E:\Downloads\HappyRuika-07.png" />
                 </object-type>
                 <object-type name="JP_EnemyFont" sid="178909166479784">
                     <plugin id="Spritefont2" />
                     <texture original-source="D:\Users\keiichi\Downloads\DefaultFont.png" />
+                </object-type>
+                <object-type name="JP_PapyrusFontBig" sid="849362043489310">
+                    <plugin id="Spritefont2" />
+                    <texture original-source="JP_PapyrusFontBig.png" />
                 </object-type>
                 <object-type name="JP_BattleFont" sid="224747732584977">
                     <plugin id="Spritefont2" />
@@ -1650,6 +1777,16 @@
                     <instance-variable comment="Tag" name="Tag" sid="953159904837685" type="string" />
                     <instance-variable comment="テキストスペース幅" name="TextSpacing" sid="130544173206446" type="number" />
                     <instance-variable comment="単一 - MenuItem専用 (非推奨)" name="Instance" sid="965134850838079" type="boolean" />
+                    <instance-variable name="Align" sid="998701881499269" type="number" />
+                    <instance-variable name="AlignMode" sid="151695676211364" type="number" />
+                    <instance-variable name="Direction" sid="957366358541795" type="number" />
+                    <instance-variable name="LineAlign" sid="250888933047870" type="number" />
+                    <instance-variable name="LineDir" sid="769627337313189" type="number" />
+                    <instance-variable name="LineStart" sid="968076183813527" type="boolean" />
+                    <instance-variable name="LineID" sid="287573931586319" type="number" />
+                    <instance-variable name="LineCount" sid="221585222449741" type="number" />
+                    <instance-variable name="LineShifts" sid="156233312450032" type="string" />
+                    <instance-variable name="LinePrefix" sid="538028107081986" type="string" />
                     <instance-variable name="DialogueBoxUID" sid="122639986835058" type="number" />
                     <instance-variable comment="テキスト終了時、Confirmの押下判定をスキップする" name="SkipConfirm" sid="285934395663165" type="boolean" />
                 </instance-variables>
@@ -1699,10 +1836,10 @@
                 <object-type global="1" name="PlayerItems" sid="2840436798779952">
                     <plugin id="Arr" />
                 </object-type>
-                <object-type global="1" name="ItemDB" sid="485550983104044">
+                <object-type global="1" name="BattleData" sid="485550983104044">
                     <plugin id="JSON" />
                 </object-type>
-                <object-type global="1" name="ItemLoader" sid="281701806737400">
+                <object-type global="1" name="BattleData_Loading" sid="281701806737400">
                     <plugin id="Arr" />
                 </object-type>
             </object-folder>
@@ -1757,6 +1894,9 @@
                 <object-type global="1" name="SaveDataDict" sid="535877509261971">
                     <plugin id="Dictionary" />
                 </object-type>
+                <object-type global="1" name="SettingsDict" sid="999775687050766">
+                    <plugin id="Dictionary" />
+                </object-type>
             </object-folder>
             <object-folder name="Menu">
                 <object-type name="CMenu" sid="243741860582613">
@@ -1784,9 +1924,23 @@
                         <instance-variable name="Type" sid="624554693907331" type="number" />
                         <instance-variable name="FirstAction" sid="196034718364473" type="number" />
                         <instance-variable name="BuyText" sid="949728744691955" type="string" />
+                        <instance-variable name="NoWrap" sid="101865275417762" type="number" />
                     </instance-variables>
                     <animation-folder>
                         <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="155770205370032" speed="5">
+                            <frame duration="1" hotspotX="0" hotspotY="0" />
+                        </animation>
+                    </animation-folder>
+                </object-type>
+                <object-type name="ItemScrollMark" sid="244900143180360">
+                    <plugin id="Sprite" />
+                    <instance-variables>
+                        <instance-variable name="Index" sid="422247694915927" type="number" />
+                    </instance-variables>
+                    <animation-folder>
+                        <animation framecount="3" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="897402680225073" speed="0">
+                            <frame duration="1" hotspotX="0" hotspotY="0" />
+                            <frame duration="1" hotspotX="0" hotspotY="0" />
                             <frame duration="1" hotspotX="0" hotspotY="0" />
                         </animation>
                     </animation-folder>
@@ -1893,24 +2047,24 @@
             <object-type global="1" name="Date" sid="326994188151573">
                 <plugin id="Rex_Date" />
             </object-type>
-            <object-type global="1" name="ScreenFader" sid="550125513274275">
+            <object-type name="ScreenFade" sid="187170389004533">
                 <plugin id="Sprite" />
                 <instance-variables>
-                    <instance-variable comment="開始透明度" name="Start" sid="504187233173302" type="number" />
-                    <instance-variable comment="最終透明度" name="Target" sid="297833420447441" type="number" />
-                    <instance-variable name="ID" sid="551774740283154" type="number" />
-                    <instance-variable comment="終了時呼び出す関数" name="FuncCall" sid="972425976274879" type="string" />
-                    <instance-variable comment="秒数" name="Process" sid="180254367239973" type="number" />
-                    <instance-variable comment="フェード時間" name="Duration" sid="466564738646034" type="number" />
+                    <instance-variable name="ID" sid="827065516705553" type="number" />
                 </instance-variables>
+                <behaviors>
+                    <behavior-type name="Fade" sid="147671718007520">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
                 <effects>
                     <effect-type name="Tint">
                         <effect id="tint" />
                     </effect-type>
                 </effects>
                 <animation-folder>
-                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="152683349067018" speed="5">
-                        <frame duration="1" hotspotX="0" hotspotY="0" />
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="284416133021704" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -1946,7 +2100,7 @@
                             </collision-poly>
                         </frame>
                     </animation>
-                    <animation framecount="2" loop="0" name="Touched" pingpong="0" repeatcount="1" repeatto="0" sid="893579416150462" speed="15">
+                    <animation framecount="2" loop="0" name="Touched" pingpong="0" repeatcount="1" repeatto="0" sid="893579416150462" speed="7.5">
                         <frame duration="1" hotspotX="0.5" hotspotY="1.18">
                             <collision-poly>
                                 <point x="0.181818" y="0.495" />
@@ -1972,21 +2126,35 @@
                     <instance-variable name="Direction" sid="939148038593822" type="number" />
                     <instance-variable name="Speed" sid="750799715315181" type="number" />
                     <instance-variable name="len" sid="551531131814357" type="number" />
+                    <instance-variable name="Order" sid="913011931043627" type="number" />
+                    <instance-variable name="Kind" sid="163417545940729" type="number" />
+                    <instance-variable name="Phase" sid="623792334012171" type="number" />
+                    <instance-variable name="T" sid="693765957920799" type="number" />
+                    <instance-variable name="RemX" sid="333353393671929" type="number" />
+                    <instance-variable name="RemY" sid="247906786196824" type="number" />
                 </instance-variables>
                 <animation-folder>
-                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="457260763931199" speed="5">
-                        <frame duration="1" hotspotX="0.851852" hotspotY="0.533333">
-                            <image-point name="Origin2" x="0.592593" y="0.533333" />
-                            <collision-poly>
-                                <point x="0.518518" y="0.0690016" />
-                                <point x="0.696759" y="0.0690016" />
-                                <point x="0.965277" y="0.492832" />
-                                <point x="0.712963" y="0.933334" />
-                                <point x="0.525462" y="0.933334" />
-                                <point x="0.0312506" y="0.7875" />
-                                <point x="0.0324076" y="0.200001" />
-                            </collision-poly>
-                        </frame>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="457260763931199" speed="0">
+                        <frame duration="1" hotspotX="0.64" hotspotY="0.615385" />
+                        <frame duration="1" hotspotX="0.64" hotspotY="0.615385" />
+                    </animation>
+                    <animation framecount="2" loop="0" name="Left" pingpong="0" repeatcount="1" repeatto="0" sid="431457580414139" speed="0">
+                        <frame duration="1" hotspotX="0.44" hotspotY="0.615385" />
+                        <frame duration="1" hotspotX="0.44" hotspotY="0.615385" />
+                    </animation>
+                    <animation framecount="2" loop="0" name="Up" pingpong="0" repeatcount="1" repeatto="0" sid="132444887564637" speed="0">
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.44" />
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.44" />
+                    </animation>
+                    <animation framecount="2" loop="0" name="Down" pingpong="0" repeatcount="1" repeatto="0" sid="464762050880676" speed="0">
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.72" />
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.72" />
+                    </animation>
+                    <animation framecount="4" loop="0" name="Yellow" pingpong="0" repeatcount="1" repeatto="0" sid="828507554142686" speed="0">
+                        <frame duration="1" hotspotX="0.52" hotspotY="0.521739" />
+                        <frame duration="1" hotspotX="0.52" hotspotY="0.521739" />
+                        <frame duration="1" hotspotX="0.52" hotspotY="0.521739" />
+                        <frame duration="1" hotspotX="0.52" hotspotY="0.521739" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -2119,53 +2287,6 @@
                     </animation>
                 </animation-folder>
             </object-type>
-            <object-type name="RedShield" sid="644103022452377">
-                <plugin id="Sprite" />
-                <instance-variables>
-                    <instance-variable name="Time" sid="664485476748096" type="number" />
-                    <instance-variable name="Direciton" sid="962380173543676" type="number" />
-                    <instance-variable name="TargetDirection" sid="643867601761598" type="number" />
-                </instance-variables>
-                <effects>
-                    <effect-type name="Tint">
-                        <effect id="tint" />
-                    </effect-type>
-                </effects>
-                <animation-folder>
-                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="687838582859612" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="1.1" original-source="E:\各种合集\sans模拟器贴图\酷酷酷\Animations\MenuBoneLeft\Default\000.png">
-                            <collision-poly>
-                                <point x="0.159091" y="0.495" />
-                                <point x="0.159091" y="0.48" />
-                                <point x="0.840909" y="0.48" />
-                                <point x="0.840909" y="0.495" />
-                            </collision-poly>
-                        </frame>
-                    </animation>
-                </animation-folder>
-            </object-type>
-            <object-type name="RedSpear" sid="692152362560261">
-                <plugin id="Sprite" />
-                <instance-variables>
-                    <instance-variable name="Direction" sid="224079637324977" type="number" />
-                    <instance-variable name="Speed" sid="895530286466163" type="number" />
-                </instance-variables>
-                <animation-folder>
-                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="620159937564010" speed="5">
-                        <frame duration="1" hotspotX="0.851852" hotspotY="0.533333">
-                            <image-point name="Origin2" x="0.592593" y="0.533333" />
-                            <collision-poly>
-                                <point x="0.0416659" y="0.797917" />
-                                <point x="0.0335646" y="0.197918" />
-                                <point x="0.696759" y="0.0729177" />
-                                <point x="0.957175" y="0.48229" />
-                                <point x="0.699075" y="0.920834" />
-                                <point x="0.518518" y="0.929165" />
-                            </collision-poly>
-                        </frame>
-                    </animation>
-                </animation-folder>
-            </object-type>
             <object-type name="PlayerHitbox" sid="728293317807613">
                 <plugin id="Sprite" />
                 <animation-folder>
@@ -2194,7 +2315,7 @@
                 <plugin id="Sprite" />
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="569539389195321" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                        <frame duration="1" hotspotX="0.508197" hotspotY="0.508197" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -2246,17 +2367,6 @@
                         <frame duration="1" hotspotX="0" hotspotY="0" />
                     </animation>
                 </animation-folder>
-            </object-type>
-            <object-type global="1" name="FaderManager" sid="210301959621152">
-                <plugin id="Globals" />
-                <instance-variables>
-                    <instance-variable comment="秒数" name="Speed" sid="123925068572255" type="number" />
-                    <instance-variable name="Start" sid="864742276594171" type="number" />
-                    <instance-variable comment="フェードの最終値" name="Target" sid="817816029738751" type="number" />
-                    <instance-variable comment="開始からの進捗度(0~1)" name="Process" sid="826654698845642" type="number" />
-                    <instance-variable name="TargetUID" sid="518837061779487" type="number" />
-                    <instance-variable name="FuncCall" sid="826105297411940" type="string" />
-                </instance-variables>
             </object-type>
         </object-folder>
         <object-folder name="Area">
@@ -3003,14 +3113,6 @@
                 </instance-variables>
             </object-type>
         </object-folder>
-        <object-type name="Sprite" sid="170839278545380">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="505432437503257" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
     </object-folder>
     <families>
         <family name="RPGText" plugin-id="Spritefont2" sid="8627438680975019">
@@ -3068,6 +3170,7 @@
                 <instance-variable name="Karma" sid="1305040970412396" type="number" />
                 <instance-variable name="Color" sid="320232571925007" type="number" />
                 <instance-variable name="ID" sid="473455659573398" type="number" />
+                <instance-variable name="TintKey" sid="621725060651650" type="string" />
             </instance-variables>
             <effects>
                 <effect-type name="Tint">
@@ -3084,7 +3187,6 @@
                 <member>Platform</member>
                 <member>PlatformL</member>
                 <member>PlatformR</member>
-                <member>RedSpear</member>
                 <member>Slash</member>
                 <member>SlashWarn</member>
             </members>
@@ -3093,6 +3195,7 @@
                 <instance-variable name="Damage" sid="545364048227198" type="number" />
                 <instance-variable name="Karma" sid="591845526518774" type="number" />
                 <instance-variable name="ID" sid="677347731390699" type="number" />
+                <instance-variable name="TintKey" sid="101601605178777" type="string" />
             </instance-variables>
             <effects>
                 <effect-type name="Tint">
@@ -3115,6 +3218,7 @@
                 <member>JP_DefaultFont</member>
                 <member>JP_EnemyFont</member>
                 <member>JP_PapyrusFont</member>
+                <member>JP_PapyrusFontBig</member>
                 <member>JP_SansFont</member>
                 <member>JP_SansFontBig</member>
                 <member>PapyrusFont</member>
@@ -3156,6 +3260,11 @@
                 <instance-variable name="VY" sid="964861543561003" type="number" />
                 <instance-variable name="VT" sid="713335210812612" type="number" />
                 <instance-variable name="VDIR" sid="724545205767406" type="number" />
+                <instance-variable name="LineID" sid="126819896375798" type="number" />
+                <instance-variable name="ADX" sid="183679724349526" type="number" />
+                <instance-variable name="ADY" sid="713168684623598" type="number" />
+                <instance-variable name="AlignX" sid="416582731191028" type="number" />
+                <instance-variable name="AlignY" sid="544902639432308" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="CustomMovement" sid="299549322538910">
@@ -3177,12 +3286,42 @@
                 <instance-variable name="Damage" sid="203424337651133" type="number" />
                 <instance-variable name="Karma" sid="986971557709113" type="number" />
                 <instance-variable name="ID" sid="696350841139004" type="number" />
+                <instance-variable name="TintKey" sid="700263239198643" type="string" />
             </instance-variables>
             <effects>
                 <effect-type name="Tint">
                     <effect id="tint" />
                 </effect-type>
             </effects>
+        </family>
+        <family name="SyncSprite" plugin-id="Sprite" sid="537025328316748">
+            <members>
+                <member>BlueSpear</member>
+                <member>BoneBParticle</member>
+                <member>GasterBlast1</member>
+                <member>GasterBlast2</member>
+                <member>GasterBlaster</member>
+                <member>Platform</member>
+                <member>PlatformL</member>
+                <member>PlatformR</member>
+                <member>Slash</member>
+                <member>SlashWarn</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Sync" sid="267601736362797" type="number" />
+                <instance-variable name="SyncInit" sid="767794391895836" type="number" />
+                <instance-variable name="SyncUX" sid="990928952125231" type="number" />
+                <instance-variable name="SyncUY" sid="331487599681361" type="number" />
+                <instance-variable name="SyncUA" sid="235139388080069" type="number" />
+                <instance-variable name="SyncSX" sid="338182411312901" type="number" />
+                <instance-variable name="SyncSY" sid="472188615461815" type="number" />
+                <instance-variable name="SyncSA" sid="268956297681149" type="number" />
+                <instance-variable name="SyncCX" sid="950635121595027" type="number" />
+                <instance-variable name="SyncCY" sid="544259728715075" type="number" />
+                <instance-variable name="SyncWP" sid="112686193361005" type="number" />
+                <instance-variable name="SyncWPX" sid="125055170699602" type="number" />
+                <instance-variable name="SyncWPY" sid="130814485459204" type="number" />
+            </instance-variables>
         </family>
         <family name="AreaInteractionEvents" plugin-id="Sprite" sid="911168493244690">
             <members>
@@ -3221,6 +3360,7 @@
         <layout>Objects_Area.xml</layout>
         <layout>Loader.xml</layout>
         <layout>SingleAttack.xml</layout>
+        <layout>NoWebGL.xml</layout>
     </layout-folder>
     <event-folder>
         <event-folder name="Battle">
@@ -3228,6 +3368,7 @@
                 <event-sheet>BattleEnemy.xml</event-sheet>
             </event-folder>
             <event-sheet>BattleSystem.xml</event-sheet>
+            <event-sheet>PauseMenu.xml</event-sheet>
             <event-sheet>GameOver.xml</event-sheet>
             <event-sheet>BattleCommon.xml</event-sheet>
         </event-folder>
@@ -3245,7 +3386,6 @@
                 <event-sheet>TypeWriterManager.xml</event-sheet>
                 <event-sheet>MenusManager.xml</event-sheet>
                 <event-sheet>TimelineManager.xml</event-sheet>
-                <event-sheet>FaderManager.xml</event-sheet>
                 <event-sheet>PhoneManager.xml</event-sheet>
             </event-folder>
             <event-sheet>Others.xml</event-sheet>
@@ -3380,6 +3520,10 @@
         <file name="Pan.ogg" />
         <file name="Tin.ogg" />
         <file name="TargetHit.ogg" />
+        <file name="Victor.ogg" />
+        <file name="BookSpin.ogg" />
+        <file name="GunShot.ogg" />
+        <file name="FryPan.ogg" />
         <file name="Saber.ogg" />
         <file name="Phone.ogg" />
         <file name="PunchCard.ogg" />
@@ -3434,7 +3578,7 @@
             <file name="en_us.json" />
             <file name="ja_jp.json" />
         </file-folder>
-        <file name="ItemData.json" />
+        <file name="game.json" />
         <file name="PhoneData.json" />
         <file name="pre_cz.json" />
     </files-folder>

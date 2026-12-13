@@ -146,7 +146,6 @@
                                 </action>
                             </actions>
                             <sub-events>
-                                <variable constant="0" name="CameraAreaSize" sid="988547320322897" static="0" type="number">0</variable>
                                 <event-block sid="408350708853532">
                                     <conditions>
                                         <condition id="-11" name="For Each" sid="581473831548364" type="System">
@@ -212,12 +211,6 @@
                         </event-block>
                     </sub-events>
                 </event-block>
-                <event-block sid="353707646497526">
-                    <conditions>
-                        <condition id="-1" name="Every tick" sid="943965404992142" type="System" />
-                    </conditions>
-                    <actions />
-                </event-block>
             </sub-events>
         </event-group>
         <comment>NPCレイヤー</comment>
@@ -242,12 +235,6 @@
                     </actions>
                 </event-block>
             </sub-events>
-        </event-block>
-        <event-block sid="940858402902011">
-            <conditions>
-                <condition id="-1" name="Every tick" sid="112492904641197" type="System" />
-            </conditions>
-            <actions />
         </event-block>
         <include>Engine After</include>
     </events>

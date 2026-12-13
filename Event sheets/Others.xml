@@ -19,10 +19,6 @@
                 <action id="-2" name="Go to layout" sid="947760686281982" type="System">
                     <param id="0" name="Layout">MainMenu</param>
                 </action>
-                <action id="0" name="Call function" sid="397060701871245" type="Function">
-                    <param id="0" name="Name">&quot;SetPlayerStats&quot;</param>
-                    <param id="1" name="Parameter {n}"></param>
-                </action>
             </actions>
         </event-block>
         <event-group description="私用関数群" sid="387549027605966" title="TextPutter2">
@@ -805,155 +801,6 @@
                             <param id="1" name="Parameter {n}"></param>
                         </action>
                     </actions>
-                    <sub-events>
-                        <event-block sid="101779715100540">
-                            <conditions>
-                                <condition id="-14" name="Compare variable" sid="315516333415159" type="System">
-                                    <param id="0" name="Variable">DebugMode</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">0</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-16" name="Wait" sid="341266597341018" type="System">
-                                    <param id="0" name="Seconds">0</param>
-                                </action>
-                                <action id="-9" name="Set value" sid="275412993597554" type="System">
-                                    <param id="0" name="Variable">DebugMode</param>
-                                    <param id="1" name="Value">1</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="725827860312970" type="Debug">
-                                    <param id="0" name="Instance variable">EnabledDebug</param>
-                                    <param id="1" name="Value">1</param>
-                                </action>
-                            </actions>
-                            <sub-events>
-                                <event-block sid="687853320746040">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="542232246740387" type="System">
-                                            <param id="0" name="Variable">BorderMode</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">0</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Call function" sid="191472205012372" type="Function">
-                                            <param id="0" name="Name">&quot;DEBUGTEXT&quot;</param>
-                                            <param id="1" name="Parameter {n}">160{###}32{###}&quot;Debug4&quot;{###}1{###}0{###}&quot;FPS : &quot; &amp; fps &amp;newline &amp; &quot;OBJ : &quot; &amp; objectcount &amp; newline &amp; &quot;LX　 : &quot; &amp; round(scrollx*100)/100&amp;newline &amp; &quot;LY　 : &quot;&amp; round(scrolly*100)/100 &amp; newline &amp; &quot;LS　 : &quot; &amp; round(LayoutScale*10000)/10000 &amp; newline &amp; &quot;SA　 : &quot; &amp; round(ScreenAngle*100)/100 &amp; newline &amp; &quot;HX     : &quot; &amp; round(PlayerHeart.X*10)/10 &amp; newline &amp; &quot;HY     : &quot; &amp; round(PlayerHeart.Y*10)/10 &amp; newline &amp; &quot;CPU : &quot;&amp; round(cpuutilisation * 100) &amp; &quot;%&quot; &amp; newline &amp; &quot;RAM : &quot; &amp; round(C2EX.RAMUsage*10)/10 &amp; newline &amp; &quot;VRAM : &quot; &amp; round(C2EX.VRAMUsage*100)/100{###}0{###}0{###}150{###}225</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="521728816915256">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="917369559986393" type="System">
-                                            <param id="0" name="Variable">BorderMode</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">1</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Call function" sid="839045512787239" type="Function">
-                                            <param id="0" name="Name">&quot;DEBUGTEXT&quot;</param>
-                                            <param id="1" name="Parameter {n}">2{###}2{###}&quot;Debug4&quot;{###}1{###}0{###}&quot;FPS : &quot; &amp; fps &amp;newline &amp; &quot;OBJ : &quot; &amp; objectcount &amp; newline &amp; &quot;LX　 : &quot; &amp; round(scrollx*100)/100&amp;newline &amp; &quot;LY　 : &quot;&amp; round(scrolly*100)/100 &amp; newline &amp; &quot;LS　 : &quot; &amp; round(LayoutScale*10000)/10000 &amp; newline &amp; &quot;SA　 : &quot; &amp; round(ScreenAngle*100)/100 &amp; newline &amp; &quot;HX     : &quot; &amp; round(PlayerHeart.X*10)/10 &amp; newline &amp; &quot;HY     : &quot; &amp; round(PlayerHeart.Y*10)/10 &amp; newline &amp; &quot;CPU : &quot;&amp; round(cpuutilisation * 100) &amp; &quot;%&quot; &amp; newline &amp; &quot;RAM : &quot; &amp; round(C2EX.RAMUsage*10)/10 &amp; newline &amp; &quot;VRAM : &quot; &amp; round(C2EX.VRAMUsage*100)/100{###}0{###}0{###}150{###}225</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="131974428830615">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="688045385352370" type="Debug">
-                                            <param id="0" name="Instance variable">CurrentLayout</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">&quot;Battle&quot;</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Call function" sid="218274212060979" type="Function">
-                                            <param id="0" name="Name">&quot;DEBUGTEXT&quot;</param>
-                                            <param id="1" name="Parameter {n}">520{###}390{###}&quot;Debug2&quot;{###}1.75{###}120{###}&quot;DEBUG&quot;{###}1{###}0{###}150{###}50</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <event-block sid="248597162012836">
-                                            <conditions>
-                                                <condition id="-14" name="Compare variable" sid="678290541708906" type="System">
-                                                    <param id="0" name="Variable">BorderMode</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">0</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="0" name="Call function" sid="254808030339414" type="Function">
-                                                    <param id="0" name="Name">&quot;DEBUGTEXT&quot;</param>
-                                                    <param id="1" name="Parameter {n}">160{###}32{###}&quot;Debug3&quot;{###}1{###}0{###}&quot;&quot;{###}0{###}1{###}638{###}90</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="614388569756447">
-                                            <conditions>
-                                                <condition id="-14" name="Compare variable" sid="537083234373860" type="System">
-                                                    <param id="0" name="Variable">BorderMode</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">1</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="0" name="Call function" sid="746256208334579" type="Function">
-                                                    <param id="0" name="Name">&quot;DEBUGTEXT&quot;</param>
-                                                    <param id="1" name="Parameter {n}">0{###}2{###}&quot;Debug3&quot;{###}1{###}0{###}&quot;&quot;{###}0{###}1{###}958{###}90</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
-                            </sub-events>
-                        </event-block>
-                        <event-block sid="186326300285700">
-                            <conditions>
-                                <condition id="-14" name="Compare variable" sid="292833562860525" type="System">
-                                    <param id="0" name="Variable">DebugMode</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">1</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-16" name="Wait" sid="340335575842334" type="System">
-                                    <param id="0" name="Seconds">0</param>
-                                </action>
-                                <action id="-9" name="Set value" sid="974274067903486" type="System">
-                                    <param id="0" name="Variable">DebugMode</param>
-                                    <param id="1" name="Value">0</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="658212157030387" type="Debug">
-                                    <param id="0" name="Instance variable">EnabledDebug</param>
-                                    <param id="1" name="Value">0</param>
-                                </action>
-                            </actions>
-                            <sub-events>
-                                <event-block any="1" sid="360852940213298">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="605460570351168" type="EnemyFont">
-                                            <param id="0" name="Instance variable">Name</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">&quot;Debug2&quot;</param>
-                                        </condition>
-                                        <condition id="-7" name="Compare instance variable" sid="314425195285190" type="EnemyFont">
-                                            <param id="0" name="Instance variable">Name</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">&quot;Debug3&quot;</param>
-                                        </condition>
-                                        <condition id="-7" name="Compare instance variable" sid="857338387484414" type="EnemyFont">
-                                            <param id="0" name="Instance variable">Name</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">&quot;Debug4&quot;</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Destroy" sid="107417383213764" type="EnemyFont" />
-                                    </actions>
-                                </event-block>
-                            </sub-events>
-                        </event-block>
-                    </sub-events>
                 </event-block>
                 <event-block sid="508222970648538">
                     <conditions>
@@ -1004,8 +851,8 @@
                                     <conditions>
                                         <condition id="-14" name="Compare variable" sid="330230126044041" type="System">
                                             <param id="0" name="Variable">BorderMode</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">1</param>
+                                            <param id="1" name="Comparison">1</param>
+                                            <param id="2" name="Value">0</param>
                                         </condition>
                                     </conditions>
                                     <actions>
@@ -1049,8 +896,8 @@
                                             <conditions>
                                                 <condition id="-14" name="Compare variable" sid="217509073545407" type="System">
                                                     <param id="0" name="Variable">BorderMode</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">1</param>
+                                                    <param id="1" name="Comparison">1</param>
+                                                    <param id="2" name="Value">0</param>
                                                 </condition>
                                             </conditions>
                                             <actions>

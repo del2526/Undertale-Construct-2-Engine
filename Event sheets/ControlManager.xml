@@ -71,13 +71,6 @@
                     <param id="0" name="Instance variable">LastMenu</param>
                     <param id="1" name="Value">VPad.Menu</param>
                 </action>
-            </actions>
-        </event-block>
-        <event-block sid="228006481710660">
-            <conditions>
-                <condition id="-1" name="Every tick" sid="152170481074047" type="System" />
-            </conditions>
-            <actions>
                 <action id="-10" name="Set value" sid="485459616506480" type="VPad">
                     <param id="0" name="Instance variable">Up</param>
                     <param id="1" name="Value">0</param>

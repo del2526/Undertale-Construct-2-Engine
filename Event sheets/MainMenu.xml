@@ -98,13 +98,7 @@
                             <param id="1" name="Parameter index">2</param>
                             <param id="2" name="Value">30</param>
                         </action>
-                        <action id="0" name="Call function" sid="533879612802889" type="Function">
-                            <param id="0" name="Name">&quot;FadeStop&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-16" name="Set opacity" sid="944957355333963" type="ScreenFader">
-                            <param id="0" name="Opacity">0</param>
-                        </action>
+                        <action id="-9" name="Destroy" sid="277399939913677" type="ScreenFade" />
                         <action id="-10" name="Set value" sid="339038281123263" type="Debug">
                             <param id="0" name="Instance variable">CurrentLayout</param>
                             <param id="1" name="Value">&quot;Other&quot;</param>
@@ -149,9 +143,9 @@
                                 <condition id="-22" name="Else" sid="362463652305615" type="System" />
                             </conditions>
                             <actions>
-                                <action id="0" name="Call function" sid="317299631178924" type="Function">
+                                <action id="0" name="Call function" sid="388480362370291" type="Function">
                                     <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                                    <param id="1" name="Parameter {n}">100{###}0{###}0.3</param>
+                                    <param id="1" name="Parameter {n}">1{###}0{###}0.3</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -175,9 +169,9 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="450849323497580" type="Function">
+                        <action id="0" name="Call function" sid="456021390925457" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">0{###}100{###}0.25</param>
+                            <param id="1" name="Parameter {n}">1{###}0.25{###}0{###}1</param>
                         </action>
                         <action id="-16" name="Wait" sid="362628640861637" type="System">
                             <param id="0" name="Seconds">0.3</param>
@@ -207,16 +201,12 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="674555540299352" type="Function">
+                        <action id="0" name="Call function" sid="745500757548468" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">0{###}100{###}0.25</param>
+                            <param id="1" name="Parameter {n}">1{###}0.25{###}0{###}1</param>
                         </action>
                         <action id="-16" name="Wait" sid="658231700546903" type="System">
                             <param id="0" name="Seconds">0.3</param>
-                        </action>
-                        <action id="0" name="Call function" sid="268480041117971" type="Function">
-                            <param id="0" name="Name">&quot;FadeStop&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
                         </action>
                         <action id="0" name="Call function" sid="713513729947695" type="Function">
                             <param id="0" name="Name">&quot;LoadData&quot;</param>
@@ -231,9 +221,7 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-16" name="Set opacity" sid="690140650665773" type="ScreenFader">
-                            <param id="0" name="Opacity">0</param>
-                        </action>
+                        <action id="-9" name="Destroy" sid="740353531321632" type="ScreenFade" />
                     </actions>
                     <sub-events>
                         <comment>セーブデータがない場合</comment>
@@ -270,9 +258,9 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="422509128889491" type="Function">
+                        <action id="0" name="Call function" sid="959854806354031" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">0{###}100{###}0.25</param>
+                            <param id="1" name="Parameter {n}">1{###}0.25{###}0{###}1</param>
                         </action>
                         <action id="-16" name="Wait" sid="401024997057658" type="System">
                             <param id="0" name="Seconds">0.3</param>
@@ -295,8 +283,22 @@
                             <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
-                        <action id="2" name="Remove item" sid="879990188254229" type="LocalStorage">
-                            <param id="0" name="Key">&quot;SaveData&quot; &amp; Area_SystemVars.SaveSlot</param>
+                        <action id="20" name="Delete file" sid="558620753937141" type="C2EX">
+                            <param id="0" name="File name">&quot;save.json&quot;</param>
+                            <param id="1" name="Tag">&quot;DeleteSave&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="826033037223947">
+                    <conditions>
+                        <condition id="7" name="On file error" sid="834003517990677" type="C2EX">
+                            <param id="0" name="Tag">&quot;DeleteSave&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="14" name="Log" sid="734142407348340" type="Browser">
+                            <param id="0" name="Type">2</param>
+                            <param id="1" name="Message">&quot;File: &quot; &amp; C2EX.FileError</param>
                         </action>
                     </actions>
                 </event-block>
@@ -307,9 +309,9 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="554685363687828" type="Function">
+                        <action id="0" name="Call function" sid="893629412210759" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">0{###}100{###}0.25</param>
+                            <param id="1" name="Parameter {n}">1{###}0.25{###}0{###}1</param>
                         </action>
                         <action id="-16" name="Wait" sid="857660555590066" type="System">
                             <param id="0" name="Seconds">0.3</param>

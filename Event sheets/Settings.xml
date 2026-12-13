@@ -18,6 +18,10 @@
                         <condition id="-2" name="On start of layout" sid="607406823718782" type="System" />
                     </conditions>
                     <actions>
+                        <action id="-9" name="Set value" sid="851508925590745" type="System">
+                            <param id="0" name="Variable">Setting_Border</param>
+                            <param id="1" name="Value">BorderMode</param>
+                        </action>
                         <action id="-9" name="Set value" sid="235007514107334" type="System">
                             <param id="0" name="Variable">DrawY</param>
                             <param id="1" name="Value">150</param>
@@ -26,9 +30,9 @@
                             <param id="0" name="Variable">Count</param>
                             <param id="1" name="Value">0</param>
                         </action>
-                        <action id="0" name="Call function" sid="560035752804793" type="Function">
+                        <action id="0" name="Call function" sid="494525024644583" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">100{###}0{###}0.3</param>
+                            <param id="1" name="Parameter {n}">1{###}0{###}0.3</param>
                         </action>
                         <action id="-3" name="Create object" sid="246485122151815" type="System">
                             <param id="0" name="Object to create">EnemyFont</param>
@@ -210,15 +214,19 @@
                                 <condition id="-1" name="Every tick" sid="616407246422201" type="System" />
                             </conditions>
                             <actions>
-                                <action id="0" name="Call function" sid="147861757571290" type="Function">
+                                <action id="0" name="Call function" sid="240206204586130" type="Function">
                                     <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                                    <param id="1" name="Parameter {n}">0{###}100{###}0.25</param>
+                                    <param id="1" name="Parameter {n}">1{###}0.25{###}0{###}1</param>
                                 </action>
                                 <action id="-16" name="Wait" sid="655486826315613" type="System">
                                     <param id="0" name="Seconds">0.3</param>
                                 </action>
                                 <action id="0" name="Call function" sid="583071422091767" type="Function">
                                     <param id="0" name="Name">&quot;ApplySettings&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="0" name="Call function" sid="569994562604738" type="Function">
+                                    <param id="0" name="Name">&quot;SaveSettings&quot;</param>
                                     <param id="1" name="Parameter {n}"></param>
                                 </action>
                                 <action id="-12" name="Set group active" sid="396967104403022" type="System">
@@ -228,27 +236,10 @@
                                 <action id="-2" name="Go to layout" sid="108127460338267" type="System">
                                     <param id="0" name="Layout">MainMenu</param>
                                 </action>
-                                <action id="-9" name="Destroy" sid="846688537009965" type="ScreenFader" />
+                                <action id="-9" name="Destroy" sid="867902792358160" type="ScreenFade" />
                             </actions>
                         </event-block>
                     </sub-events>
-                </event-block>
-                <event-block sid="285910664538731">
-                    <conditions>
-                        <condition id="0" name="On function" sid="495107848333259" type="Function">
-                            <param id="0" name="Name">&quot;ApplySettings&quot;</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="0" name="Call function" sid="528486618182681" type="Function">
-                            <param id="0" name="Name">Setting_Border = 0 ? &quot;BorderDisable&quot; : Setting_Border = 1 ? &quot;AdvBorderEnable&quot; : &quot;BorderEnable&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-9" name="Set value" sid="959665776016495" type="System">
-                            <param id="0" name="Variable">Language</param>
-                            <param id="1" name="Value">Setting_Language</param>
-                        </action>
-                    </actions>
                 </event-block>
                 <event-group description="" sid="437121292090382" title="Setting_System">
                     <sub-events>

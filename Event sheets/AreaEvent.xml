@@ -130,6 +130,19 @@
                 </event-block>
             </sub-events>
         </event-block>
+        <event-block sid="576101817550684">
+            <conditions>
+                <condition id="0" name="On function" sid="490904038308055" type="Function">
+                    <param id="0" name="Name">&quot;LoadFinished&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="905186156220008" type="Function">
+                    <param id="0" name="Name">&quot;PlayerInitStatus&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
         <event-block any="1" sid="563688177433869">
             <conditions>
                 <condition id="0" name="On function" sid="218948605116136" type="Function">
@@ -220,9 +233,10 @@
                                             <param id="0" name="X">Area_SystemVars.ReturnScrollX</param>
                                             <param id="1" name="Y">Area_SystemVars.ReturnScrollY</param>
                                         </action>
-                                        <action id="0" name="Call function" sid="100313188705594" type="Function">
+                                        <action id="-9" name="Destroy" sid="540587303520118" type="ScreenFade" />
+                                        <action id="0" name="Call function" sid="350694731412738" type="Function">
                                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                                            <param id="1" name="Parameter {n}">100{###}0{###}0.2</param>
+                                            <param id="1" name="Parameter {n}">1{###}0{###}0.2</param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -1344,7 +1358,7 @@
                     </conditions>
                     <actions>
                         <action id="1" name="Set return value" sid="460421719349402" type="Function">
-                            <param id="0" name="Value">&quot;{item.stick.use}&quot;</param>
+                            <param id="0" name="Value">&quot;{item.item12.use}&quot;</param>
                         </action>
                     </actions>
                 </event-block>
@@ -1360,7 +1374,6 @@
                         </action>
                         <action id="-9" name="Destroy" sid="242388847341450" type="DefaultFont" />
                         <action id="-9" name="Destroy" sid="112337288761853" type="JP_DefaultFont" />
-                        <action id="-9" name="Destroy" sid="518632815918646" type="StatFont" />
                         <action id="-9" name="Destroy" sid="909977463506053" type="DialogueBox" />
                         <action id="-3" name="Create object" sid="624741232644574" type="System">
                             <param id="0" name="Object to create">PunchCard</param>
@@ -1372,6 +1385,25 @@
                             <param id="0" name="Scale">2</param>
                         </action>
                     </actions>
+                    <sub-events>
+                        <event-block sid="125074456093172">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="482507755219202" type="StatFont">
+                                    <param id="0" name="Instance variable">Name</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;FpsDisplay&quot;</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="198328624078002" type="StatFont">
+                                    <param id="0" name="Instance variable">Name</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;DropFps&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="518632815918646" type="StatFont" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
                 <event-block sid="437395092384004">
                     <conditions>
@@ -1531,10 +1563,6 @@
                             <param id="0" name="Instance variable">PlayerMove</param>
                             <param id="1" name="Value">0</param>
                         </action>
-                        <action id="0" name="Call function" sid="456170452208435" type="Function">
-                            <param id="0" name="Name">&quot;PlayerAnimationReset&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
                     </actions>
                     <sub-events>
                         <variable constant="0" name="DialogueBoxUID" sid="581899013956331" static="0" type="number">0</variable>
@@ -1657,10 +1685,6 @@
                                 <action id="-10" name="Set value" sid="909182347934648" type="TypeWriter">
                                     <param id="0" name="Instance variable">DialogueBoxUID</param>
                                     <param id="1" name="Value">DialogueBoxUID</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="624227947975276" type="TypeWriter">
-                                    <param id="0" name="Instance variable">Func</param>
-                                    <param id="1" name="Value">&quot;EndSansText&quot;</param>
                                 </action>
                                 <action id="-10" name="Set value" sid="244478472548925" type="TypeWriter">
                                     <param id="0" name="Instance variable">Scale</param>
@@ -1902,7 +1926,7 @@
                                 </action>
                                 <action id="0" name="Call function" sid="988724256171996" type="Function">
                                     <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
-                                    <param id="1" name="Parameter {n}">(Language = 0 ? 134 : 220)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 180 : 170) + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Area_SystemVars.BeforeSaveRoomName{###}2{###}&quot;SaveDialogArea&quot;</param>
+                                    <param id="1" name="Parameter {n}">(Language = 0 ? 134 : 220)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 180 : 170) + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Area_SystemVars.BeforeSaveRoomName = &quot;&quot; ? &quot;&quot; : Function.Call(&quot;GetRoomName&quot;, Area_SystemVars.BeforeSaveRoomName){###}2{###}&quot;SaveDialogArea&quot;</param>
                                 </action>
                                 <action id="-13" name="Set boolean" sid="517672101439854" type="Menu_Vars">
                                     <param id="0" name="Instance variable">NextConfirmSound</param>
@@ -2018,7 +2042,7 @@
                                 </action>
                                 <action id="-10" name="Set value" sid="386075681918027" type="Area_SystemVars">
                                     <param id="0" name="Instance variable">BeforeSaveRoomName</param>
-                                    <param id="1" name="Value">Function.Call(&quot;GetRoomName&quot;, LayoutName)</param>
+                                    <param id="1" name="Value">LayoutName</param>
                                 </action>
                                 <action id="-10" name="Set value" sid="638487523242346" type="Area_SystemVars">
                                     <param id="0" name="Instance variable">BeforeSavePlayTime</param>
@@ -2363,11 +2387,11 @@
                                                         </action>
                                                         <action id="0" name="Call function" sid="582204616330538" type="Function">
                                                             <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
-                                                            <param id="1" name="Parameter {n}">(Language = 0 ? 210:208)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 332:316)+ BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Function.Call(&quot;GetL10NText&quot;, &quot;area.player.cmenu.stat.wpn&quot;, Language)&amp; Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, Weapon, &quot;Name&quot;, &quot;OverWorld&quot;)){###}2{###}&quot;MenuDialogStatText&quot;</param>
+                                                            <param id="1" name="Parameter {n}">(Language = 0 ? 210:208)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 332:316)+ BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Function.Call(&quot;GetL10NText&quot;, &quot;area.player.cmenu.stat.wpn&quot;, Language)&amp; Function.Call(&quot;GetL10NText&quot;, &quot;item.item&quot; &amp; Weapon &amp; &quot;.lname&quot;, Language){###}2{###}&quot;MenuDialogStatText&quot;</param>
                                                         </action>
                                                         <action id="0" name="Call function" sid="319600252864914" type="Function">
                                                             <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
-                                                            <param id="1" name="Parameter {n}">(Language = 0 ? 210:206)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 364:352) + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Function.Call(&quot;GetL10NText&quot;, &quot;area.player.cmenu.stat.amr&quot;, Language) &amp; Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, Armor, &quot;Name&quot;, &quot;OverWorld&quot;)){###}2{###}&quot;MenuDialogStatText&quot;</param>
+                                                            <param id="1" name="Parameter {n}">(Language = 0 ? 210:206)+ BORDER_LEFTTOP_X{###}(Language = 0 ? 364:352) + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}Function.Call(&quot;GetL10NText&quot;, &quot;area.player.cmenu.stat.amr&quot;, Language) &amp; Function.Call(&quot;GetL10NText&quot;, &quot;item.item&quot; &amp; Armor &amp; &quot;.lname&quot;, Language){###}2{###}&quot;MenuDialogStatText&quot;</param>
                                                         </action>
                                                         <action id="0" name="Call function" sid="815429111874885" type="Function">
                                                             <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
@@ -2388,7 +2412,7 @@
                                                                 </action>
                                                                 <action id="-9" name="Set value" sid="589713431227332" type="System">
                                                                     <param id="0" name="Variable">TotalEquipDEF</param>
-                                                                    <param id="1" name="Value">Function.Call(&quot;PlayerGetWeaponDEF&quot;)</param>
+                                                                    <param id="1" name="Value">Function.Call(&quot;PlayerGetArmorDEF&quot;)</param>
                                                                 </action>
                                                             </actions>
                                                             <sub-events>
@@ -2409,23 +2433,23 @@
                                                                 </event-block>
                                                             </sub-events>
                                                         </event-block>
+                                                        <comment>KillCountが20より大きければKillCountを表示</comment>
+                                                        <event-block sid="455744754870952">
+                                                            <conditions>
+                                                                <condition id="-14" name="Compare variable" sid="763286093559001" type="System">
+                                                                    <param id="0" name="Variable">KillCount</param>
+                                                                    <param id="1" name="Comparison">4</param>
+                                                                    <param id="2" name="Value">20</param>
+                                                                </condition>
+                                                            </conditions>
+                                                            <actions>
+                                                                <action id="0" name="Call function" sid="138292924898668" type="Function">
+                                                                    <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
+                                                                    <param id="1" name="Parameter {n}">378 + BORDER_LEFTTOP_X{###}404 + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}&quot;KILLS: &quot; &amp; KillCount{###}2{###}&quot;MenuDialogStatText&quot;</param>
+                                                                </action>
+                                                            </actions>
+                                                        </event-block>
                                                     </sub-events>
-                                                </event-block>
-                                                <comment>KillCountが20より大きければKillCountを表示</comment>
-                                                <event-block sid="455744754870952">
-                                                    <conditions>
-                                                        <condition id="-14" name="Compare variable" sid="763286093559001" type="System">
-                                                            <param id="0" name="Variable">KillCount</param>
-                                                            <param id="1" name="Comparison">4</param>
-                                                            <param id="2" name="Value">20</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions>
-                                                        <action id="0" name="Call function" sid="138292924898668" type="Function">
-                                                            <param id="0" name="Name">&quot;TextPutDefault&quot;</param>
-                                                            <param id="1" name="Parameter {n}">378 + BORDER_LEFTTOP_X{###}404 + BORDER_LEFTTOP_Y{###}&quot;DialogueBox&quot;{###}&quot;KILLS: &quot; &amp; KillCount{###}2{###}&quot;MenuDialogStatText&quot;</param>
-                                                        </action>
-                                                    </actions>
                                                 </event-block>
                                                 <comment>CELL</comment>
                                                 <event-block sid="220210434857198">
@@ -2749,11 +2773,11 @@
                                                                 </action>
                                                                 <action id="-9" name="Set value" sid="771042970051741" type="System">
                                                                     <param id="0" name="Variable">ItemName</param>
-                                                                    <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, ItemTag, &quot;Name&quot;, &quot;OverWorld&quot;), Language)</param>
+                                                                    <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, &quot;item.item&quot; &amp; ItemTag &amp; &quot;.lname&quot;, Language)</param>
                                                                 </action>
                                                                 <action id="-9" name="Set value" sid="341826732560663" type="System">
                                                                     <param id="0" name="Variable">ItemType</param>
-                                                                    <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, ItemTag, &quot;Type&quot;), Language)</param>
+                                                                    <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, &quot;item&quot; &amp; ItemTag, &quot;weapon&quot;) = &quot;&quot; ? &quot;Heal&quot; : &quot;Weapon&quot;, &quot;Items&quot;, &quot;item&quot; &amp; ItemTag, &quot;type&quot;)</param>
                                                                 </action>
                                                             </actions>
                                                         </event-block>
@@ -2769,7 +2793,7 @@
                                                             <actions>
                                                                 <action id="-9" name="Set value" sid="568481982444623" type="System">
                                                                     <param id="0" name="Variable">ReturnMessage</param>
-                                                                    <param id="1" name="Value">Function.Call(&quot;ItemUse&quot;, ItemSlot, &quot;OverWorld&quot;)</param>
+                                                                    <param id="1" name="Value">Function.Call(&quot;ItemUse&quot;, ItemSlot)</param>
                                                                 </action>
                                                             </actions>
                                                             <sub-events>
@@ -2824,7 +2848,7 @@
                                                                     <actions>
                                                                         <action id="0" name="Call function" sid="529204079318316" type="Function">
                                                                             <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                            <param id="1" name="Parameter {n}">&quot;{&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Desc&quot;) &amp; &quot; `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;Point&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
+                                                                            <param id="1" name="Parameter {n}">&quot;{item.item&quot; &amp; ItemTag &amp; &quot;.desc `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; ItemTag, &quot;hp&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
                                                                         </action>
                                                                     </actions>
                                                                 </event-block>
@@ -2839,7 +2863,7 @@
                                                                     <actions>
                                                                         <action id="0" name="Call function" sid="393201370693023" type="Function">
                                                                             <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                            <param id="1" name="Parameter {n}">&quot;{&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Desc&quot;) &amp; &quot; `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;ATK&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
+                                                                            <param id="1" name="Parameter {n}">&quot;{item.item&quot; &amp; ItemTag &amp; &quot;.desc `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; ItemTag, &quot;atk&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
                                                                         </action>
                                                                     </actions>
                                                                 </event-block>
@@ -2854,7 +2878,7 @@
                                                                     <actions>
                                                                         <action id="0" name="Call function" sid="104083558373588" type="Function">
                                                                             <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                            <param id="1" name="Parameter {n}">&quot;{&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Desc&quot;) &amp; &quot; `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;DEF&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
+                                                                            <param id="1" name="Parameter {n}">&quot;{item.item&quot; &amp; ItemTag &amp; &quot;.desc `&quot; &amp; ItemName &amp; &quot;` `&quot; &amp; Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, &quot;item&quot; &amp; ItemTag, &quot;def&quot;) &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
                                                                         </action>
                                                                     </actions>
                                                                 </event-block>
@@ -2870,7 +2894,7 @@
                                                                     <actions>
                                                                         <action id="0" name="Call function" sid="720029764076619" type="Function">
                                                                             <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                            <param id="1" name="Parameter {n}">&quot;{&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Desc&quot;) &amp; &quot; `&quot; &amp; ItemName &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
+                                                                            <param id="1" name="Parameter {n}">&quot;{item.item&quot; &amp; ItemTag &amp; &quot;.desc `&quot; &amp; ItemName &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
                                                                         </action>
                                                                     </actions>
                                                                 </event-block>
@@ -2907,9 +2931,10 @@
                                                                 <variable constant="0" name="ItemDescRandomChoose" sid="659616093540112" static="0" type="number">0</variable>
                                                                 <event-block sid="194887718850333">
                                                                     <conditions>
-                                                                        <condition id="60" name="Is undefined" sid="936325852139286" type="ItemDB">
-                                                                            <param id="0" name="Reference point">0</param>
-                                                                            <param id="1" name="Key {n}">ItemTag{###}&quot;Message&quot;{###}&quot;Drop&quot;</param>
+                                                                        <condition id="-8" name="Compare two values" sid="146940539735935" type="System">
+                                                                            <param id="0" name="First value">Function.Call(&quot;GetL10NText&quot;, &quot;item.item&quot; &amp; ItemTag &amp; &quot;.drop&quot;, Language)</param>
+                                                                            <param id="1" name="Comparison">0</param>
+                                                                            <param id="2" name="Second value">&quot;item.item&quot; &amp; ItemTag &amp; &quot;.drop&quot;</param>
                                                                         </condition>
                                                                     </conditions>
                                                                     <actions>
@@ -2933,10 +2958,6 @@
                                                                                 </condition>
                                                                             </conditions>
                                                                             <actions>
-                                                                                <action id="0" name="Call function" sid="750607307997354" type="Function">
-                                                                                    <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                                    <param id="1" name="Parameter {n}">Function.Call(&quot;GetL10NText&quot;, &quot;area.player.item.drop.special.&quot; &amp; ItemDescRandomChoose, Language, ItemName){###}&quot;CloseMenuDialog&quot;</param>
-                                                                                </action>
                                                                                 <action id="0" name="Call function" sid="941658843864763" type="Function">
                                                                                     <param id="0" name="Name">&quot;Dialogue&quot;</param>
                                                                                     <param id="1" name="Parameter {n}">&quot;{area.player.item.drop.special.&quot; &amp; ItemDescRandomChoose &amp; &quot; `&quot; &amp; ItemName &amp; &quot;`}&quot;{###}&quot;CloseMenuDialog&quot;</param>
@@ -2963,7 +2984,7 @@
                                                                     <actions>
                                                                         <action id="0" name="Call function" sid="605112286554870" type="Function">
                                                                             <param id="0" name="Name">&quot;Dialogue&quot;</param>
-                                                                            <param id="1" name="Parameter {n}">&quot;{&quot; &amp; ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Drop&quot;) &amp; &quot;}&quot;{###}&quot;CloseMenuDialog&quot;</param>
+                                                                            <param id="1" name="Parameter {n}">&quot;{item.item&quot; &amp; ItemTag &amp; &quot;.drop}&quot;{###}&quot;CloseMenuDialog&quot;</param>
                                                                         </action>
                                                                     </actions>
                                                                 </event-block>
@@ -3503,10 +3524,6 @@
                         <action id="-9" name="Set value" sid="550164891470099" type="System">
                             <param id="0" name="Variable">AreaCustomMenuItem</param>
                             <param id="1" name="Value">1</param>
-                        </action>
-                        <action id="0" name="Call function" sid="770900877723309" type="Function">
-                            <param id="0" name="Name">&quot;DialogStepReset&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
                         </action>
                         <action id="-15" name="Set visible" sid="406668390619961" type="AreaHeart">
                             <param id="0" name="Visibility">1</param>
@@ -4480,7 +4497,6 @@
                         <action id="-9" name="Destroy" sid="556238864589056" type="DefaultFont" />
                         <action id="-9" name="Destroy" sid="137969223581756" type="JP_DefaultFont" />
                         <action id="-9" name="Destroy" sid="192087185642186" type="JP_BattleFont" />
-                        <action id="-9" name="Destroy" sid="480850973107371" type="StatFont" />
                         <action id="-9" name="Destroy" sid="609496546118158" type="DialogueBox" />
                         <action id="0" name="Call function" sid="157202362520269" type="Function">
                             <param id="0" name="Name">&quot;MenuStackReset&quot;</param>
@@ -4499,6 +4515,25 @@
                             <param id="1" name="Value">1</param>
                         </action>
                     </actions>
+                    <sub-events>
+                        <event-block sid="836333269792874">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="893827357888144" type="StatFont">
+                                    <param id="0" name="Instance variable">Name</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;FpsDisplay&quot;</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="198664353077779" type="StatFont">
+                                    <param id="0" name="Instance variable">Name</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;DropFps&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="480850973107371" type="StatFont" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
                 <event-block sid="482940124256354">
                     <conditions>
@@ -4635,9 +4670,16 @@
                             <param id="0" name="Instance variable">NextSummonID</param>
                             <param id="1" name="Value">Function.Param(1)</param>
                         </action>
-                        <action id="0" name="Call function" sid="502415720181152" type="Function">
+                        <action id="0" name="Call function" sid="954076374818915" type="Function">
                             <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">ScreenFader.Opacity{###}100{###}0.2{###}&quot;Area_Goto&quot;</param>
+                            <param id="1" name="Parameter {n}">1{###}0.2{###}0{###}1</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="891678744297440" type="System">
+                            <param id="0" name="Seconds">0.2</param>
+                        </action>
+                        <action id="0" name="Call function" sid="324776361149604" type="Function">
+                            <param id="0" name="Name">&quot;Area_Goto&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
                         </action>
                     </actions>
                 </event-block>
@@ -4699,9 +4741,9 @@
                         <action id="-25" name="Go to layout (by name)" sid="953107085384074" type="System">
                             <param id="0" name="Layout">NextRoom</param>
                         </action>
-                        <action id="0" name="Call function" sid="122580328517835" type="Function">
-                            <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">100{###}0{###}0.2</param>
+                        <action id="-9" name="Set value" sid="981373905129548" type="System">
+                            <param id="0" name="Variable">FadeInNext</param>
+                            <param id="1" name="Value">0.2</param>
                         </action>
                     </actions>
                 </event-block>

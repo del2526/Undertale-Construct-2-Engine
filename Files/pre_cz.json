@@ -56,13 +56,13 @@
 
    "turn.6": {
         "func": "Dialogue",
-        "left": 132,
+        "left": 250,
         "top": 250,
-        "right": 507,
+        "right": 390,
         "bottom": 390,
         "heartx": 320,
-        "hearty": 377,
-        "heartmode": 1
+        "hearty": 320,
+        "heartmode": 0
     },
 
    "turn.7": {

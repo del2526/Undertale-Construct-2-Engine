@@ -216,23 +216,13 @@
                 <SaveMessage>* Determination.</SaveMessage>
             </instance-variables>
         </instance>
-        <instance type="ItemDB" uid="111" />
-        <instance type="ItemLoader" uid="114">
+        <instance type="BattleData" uid="111" />
+        <instance type="BattleData_Loading" uid="114">
             <properties>
                 <width>0</width>
                 <height>1</height>
                 <depth>1</depth>
             </properties>
-        </instance>
-        <instance type="FaderManager" uid="142">
-            <instance-variables>
-                <Speed>1</Speed>
-                <Start>0</Start>
-                <Target>1</Target>
-                <Process>1</Process>
-                <TargetUID>0</TargetUID>
-                <FuncCall></FuncCall>
-            </instance-variables>
         </instance>
         <instance type="Date" uid="143" />
         <instance type="Menu_Vars" uid="146">
@@ -280,6 +270,7 @@
             </instance-variables>
         </instance>
         <instance type="SaveDataDict" uid="163" />
+        <instance type="SettingsDict" uid="910" />
         <instance type="PlayerEXPTable" uid="147">
             <properties>
                 <width>0</width>

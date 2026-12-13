@@ -14,7 +14,7 @@
                     <actions>
                         <action id="0" name="Call function" sid="277812078936944" type="Function">
                             <param id="0" name="Name">&quot;EnemySpeech&quot;</param>
-                            <param id="1" name="Parameter {n}">&quot;&lt;font &quot;&amp;TW_FONT_SANS&amp;&quot;&gt;&lt;voice SansSpeak&gt;&quot;&amp;Function.Param(0){###}Function.Param(1){###}SansLegs.X + 72{###}SansLegs.Y - 90{###}33{###}Language = 0 ? -21 : -28{###}&quot;Default&quot;</param>
+                            <param id="1" name="Parameter {n}">&quot;&lt;font &quot;&amp;TW_FONT_SANS&amp;&quot;&gt;&lt;voice SansSpeak&gt;&quot;&amp;Function.Param(0){###}Function.Param(1){###}SansLegs.X + 72{###}SansLegs.Y - 90{###}Language = 0 ? 35 : 33{###}Language = 0 ? -21 : -24{###}&quot;Default&quot;</param>
                         </action>
                     </actions>
                 </event-block>
@@ -77,6 +77,9 @@
         <comment>TW_SUBANIM</comment>
         <variable constant="1" name="TW_SUBANIM_NONE" sid="941100804880411" static="0" type="number">0</variable>
         <variable constant="1" name="TW_SUBANIM_FLASH" sid="354201195536677" static="0" type="number">1</variable>
+        <variable constant="0" name="TW_NewFontUID" sid="400099408863007" static="0" type="number">0</variable>
+        <variable constant="0" name="TW_PrevX" sid="473463380775953" static="0" type="number">0</variable>
+        <variable constant="0" name="TW_Adv" sid="531043604925339" static="0" type="number">0</variable>
         <include>Util</include>
         <event-group description="by NatuMikqn" sid="633328406452546" title="TypeWriter">
             <sub-events>
@@ -183,6 +186,10 @@
                                     <param id="0" name="Instance variable">Voice</param>
                                     <param id="1" name="Value">&quot;BattleText&quot;</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="289298632803316" type="TypeWriter">
+                                    <param id="0" name="Instance variable">Speed</param>
+                                    <param id="1" name="Value">1/30</param>
+                                </action>
                                 <action id="-10" name="Set value" sid="508626506249792" type="TypeWriter">
                                     <param id="0" name="Instance variable">Text</param>
                                     <param id="1" name="Value">Function.Param(0)</param>
@@ -216,23 +223,6 @@
                                     <param id="1" name="Parameter {n}"></param>
                                 </action>
                             </actions>
-                            <sub-events>
-                                <event-block sid="277011654264080">
-                                    <conditions>
-                                        <condition id="-8" name="Compare two values" sid="177597385667869" type="System">
-                                            <param id="0" name="First value">int(Function.Param(1))</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Second value">&quot;&quot;</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-10" name="Set value" sid="385154177007064" type="TypeWriter">
-                                            <param id="0" name="Instance variable">Func</param>
-                                            <param id="1" name="Value">&quot;EndSansText&quot;</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -250,16 +240,28 @@
                             <param id="0" name="Instance variable">FontLang</param>
                             <param id="1" name="Value">Language</param>
                         </action>
+                        <action id="-13" name="Set boolean" sid="639446613246306" type="TypeWriter">
+                            <param id="0" name="Instance variable">LineStart</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
                     </actions>
                 </event-block>
                 <event-block sid="644137252922358">
                     <conditions>
                         <condition id="-19" name="On destroyed" sid="836001611669458" type="TypeWriter" />
                     </conditions>
-                    <actions>
-                        <action id="-9" name="Destroy" sid="367319005303061" type="DialogueBoxFaces" />
-                    </actions>
+                    <actions />
                     <sub-events>
+                        <event-block sid="736164760831815">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="527259339876381" type="TypeWriter">
+                                    <param id="0" name="Instance variable">ExistsFace</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="367319005303061" type="DialogueBoxFaces" />
+                            </actions>
+                        </event-block>
                         <event-block sid="467198582091316">
                             <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="257313997708372" type="Fonts">
@@ -355,6 +357,9 @@
                             <param id="0" name="Width">Self.CharacterWidth(Self.Text) * TypeWriter.Scale</param>
                             <param id="1" name="Height">Self.CharacterHeight * TypeWriter.Scale</param>
                         </action>
+                        <action id="-16" name="Set opacity" sid="729816699366539" type="Fonts">
+                            <param id="0" name="Opacity">TypeWriter.Opacity</param>
+                        </action>
                         <action id="-10" name="Set value" sid="173840068663874" type="Fonts">
                             <param id="0" name="Instance variable">CreateX</param>
                             <param id="1" name="Value">TypeWriter.CreateX + Self.FontOffsetX + (TypeWriter.ExistsFace ? 116 : 0)</param>
@@ -442,6 +447,10 @@
                             <param id="0" name="Instance variable">NewLineHeight</param>
                             <param id="1" name="Value">Fonts.CharacterHeight + Fonts.SpacingV</param>
                         </action>
+                        <action id="-9" name="Set value" sid="807975805074882" type="System">
+                            <param id="0" name="Variable">TW_NewFontUID</param>
+                            <param id="1" name="Value">Fonts.UID</param>
+                        </action>
                     </actions>
                     <sub-events>
                         <event-block sid="854870486102788">
@@ -466,6 +475,19 @@
                             <actions>
                                 <action id="-5" name="Set width" sid="534905770231275" type="Fonts">
                                     <param id="0" name="Width">540</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="766398091893732">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="555347715409638" type="RPGText">
+                                    <param id="0" name="Unique ID">Fonts.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-27" name="Set effect enabled" sid="208955233564897" type="RPGText">
+                                    <param id="0" name="Mode">0</param>
+                                    <param id="1" name="Effect">&quot;Tint2&quot;</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -539,6 +561,73 @@
                                 </event-block>
                             </sub-events>
                         </event-block>
+                        <event-block sid="852356534318344">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="819339402832506" type="Keyboard">
+                                    <param id="0" name="Key">67</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="191905542786287" type="System">
+                                    <param id="0" name="First value">LayoutName</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">&quot;BattleScreen&quot;</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="942687038292164" type="System">
+                                    <param id="0" name="Variable">GamePaused</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-8" name="Is boolean instance variable set" sid="575233922567647" type="TypeWriter">
+                                    <param id="0" name="Instance variable">Interactive</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="609861107747307">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="890759794072891" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Read</param>
+                                            <param id="1" name="Comparison">5</param>
+                                            <param id="2" name="Value">len(self.Text)</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="400153564888000" type="TypeWriter" />
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="125301977069547">
+                                            <conditions>
+                                                <condition id="-8" name="Is boolean instance variable set" sid="114542141520332" type="TypeWriter">
+                                                    <param id="0" name="Instance variable">SkipConfirm</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-10" name="Set value" sid="459353479775230" type="VPad">
+                                                    <param id="0" name="Instance variable">LastConfirm</param>
+                                                    <param id="1" name="Value">1</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                                <event-block sid="197335238442423">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="351220710436607" type="System" />
+                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="669516028888099" type="TypeWriter">
+                                            <param id="0" name="Instance variable">IsPlaying</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-13" name="Set boolean" sid="435515972925454" type="TypeWriter">
+                                            <param id="0" name="Instance variable">IsPlaying</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="3" name="Start" sid="703162082414200" type="DialogueBoxFaces">
+                                            <param id="0" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
                         <comment>システム</comment>
                         <event-block sid="853529162528218">
                             <conditions>
@@ -579,6 +668,52 @@
                                             <param id="0" name="Instance variable">SkipTiming</param>
                                             <param id="1" name="Value">Self.CreateTiming</param>
                                         </action>
+                                        <action id="-10" name="Set value" sid="441061891699719" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Timer</param>
+                                            <param id="1" name="Value">min(Self.Timer, 0)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="214201262033147">
+                                    <conditions>
+                                        <condition id="2" name="Key is down" sid="771699769828955" type="Keyboard">
+                                            <param id="0" name="Key">67</param>
+                                        </condition>
+                                        <condition id="-8" name="Compare two values" sid="428640885380544" type="System">
+                                            <param id="0" name="First value">LayoutName</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Second value">&quot;BattleScreen&quot;</param>
+                                        </condition>
+                                        <condition id="-14" name="Compare variable" sid="172681268988289" type="System">
+                                            <param id="0" name="Variable">GamePaused</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="178499561367484" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Skippable</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="354906050907704" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Read</param>
+                                            <param id="1" name="Comparison">5</param>
+                                            <param id="2" name="Value">1</param>
+                                        </condition>
+                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="131794811722441" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Skipping</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-13" name="Set boolean" sid="127371306887742" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Skipping</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="840606908306572" type="TypeWriter">
+                                            <param id="0" name="Instance variable">SkipTiming</param>
+                                            <param id="1" name="Value">Self.CreateTiming</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="819559195480017" type="TypeWriter">
+                                            <param id="0" name="Instance variable">Timer</param>
+                                            <param id="1" name="Value">min(Self.Timer, 0)</param>
+                                        </action>
                                     </actions>
                                 </event-block>
                                 <variable constant="0" name="NextChar" sid="567045158139692" static="0" type="text"></variable>
@@ -593,7 +728,7 @@
                                         <condition id="-7" name="Compare instance variable" sid="570755192831832" type="TypeWriter">
                                             <param id="0" name="Instance variable">Timer</param>
                                             <param id="1" name="Comparison">3</param>
-                                            <param id="2" name="Value">0</param>
+                                            <param id="2" name="Value">dt / 2</param>
                                         </condition>
                                     </conditions>
                                     <actions>
@@ -689,7 +824,6 @@
                                             <actions />
                                             <sub-events>
                                                 <variable constant="0" name="CMD_String" sid="920921369137104" static="0" type="text"></variable>
-                                                <variable constant="0" name="CMD_Pos" sid="259942585658605" static="0" type="number">0</variable>
                                                 <variable constant="0" name="CMD_Duplicates" sid="441587772111603" static="0" type="number">0</variable>
                                                 <comment>CMD無視</comment>
                                                 <event-block sid="953959926758789">
@@ -1359,6 +1493,10 @@
                                                                                     <param id="0" name="Instance variable">CreateY</param>
                                                                                     <param id="1" name="Value">0</param>
                                                                                 </action>
+                                                                                <action id="-13" name="Set boolean" sid="697551525418291" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">LineStart</param>
+                                                                                    <param id="1" name="Value">1</param>
+                                                                                </action>
                                                                             </actions>
                                                                             <sub-events>
                                                                                 <event-block sid="564151462234981">
@@ -1828,6 +1966,54 @@
                                                                                 <action id="-10" name="Set value" sid="760898674991212" type="TypeWriter">
                                                                                     <param id="0" name="Instance variable">TextSpacing</param>
                                                                                     <param id="1" name="Value">int(TW_CMD.At(1))</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <comment>&lt;align *start|center|end|数値*&gt;&#x0D;&#x0A;行の寄せ方を指定します。0=行頭 0.5=中央 1=行末。行頭に書くとその行から、行の途中に書くと次の行から有効</comment>
+                                                                        <event-block sid="411698654954911">
+                                                                            <conditions>
+                                                                                <condition id="0" name="Compare at X" sid="832430753668342" type="TW_CMD">
+                                                                                    <param id="0" name="X">0</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">&quot;align&quot;</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="503302155364278" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Align</param>
+                                                                                    <param id="1" name="Value">lowercase(TW_CMD.At(1)) = &quot;start&quot; ? 0 : lowercase(TW_CMD.At(1)) = &quot;center&quot; ? 0.5 : lowercase(TW_CMD.At(1)) = &quot;end&quot; ? 1 : float(TW_CMD.At(1))</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <comment>&lt;alignmode *fixed|slide*&gt;&#x0D;&#x0A;fixed=最初から最終位置に表示 slide=打つたびに行全体がずれる</comment>
+                                                                        <event-block sid="678483129188367">
+                                                                            <conditions>
+                                                                                <condition id="0" name="Compare at X" sid="481727140129212" type="TW_CMD">
+                                                                                    <param id="0" name="X">0</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">&quot;alignmode&quot;</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="251132613781694" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">AlignMode</param>
+                                                                                    <param id="1" name="Value">lowercase(TW_CMD.At(1)) = &quot;slide&quot; ? 1 : lowercase(TW_CMD.At(1)) = &quot;fixed&quot; ? 0 : int(TW_CMD.At(1))</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <comment>&lt;dir *ltr|rtl|ttb*&gt;&#x0D;&#x0A;文字の進む向き ltr=左→右 rtl=右→左 ttb=縦書き(改行で左の列へ)。行頭に書くとその行から、行の途中に書くと次の行から有効</comment>
+                                                                        <event-block sid="574237912645573">
+                                                                            <conditions>
+                                                                                <condition id="0" name="Compare at X" sid="647488365984051" type="TW_CMD">
+                                                                                    <param id="0" name="X">0</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">&quot;dir&quot;</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="269319690555872" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Direction</param>
+                                                                                    <param id="1" name="Value">lowercase(TW_CMD.At(1)) = &quot;rtl&quot; ? 1 : lowercase(TW_CMD.At(1)) = &quot;ttb&quot; ? 2 : lowercase(TW_CMD.At(1)) = &quot;ltr&quot; ? 0 : int(TW_CMD.At(1))</param>
                                                                                 </action>
                                                                             </actions>
                                                                         </event-block>
@@ -2353,13 +2539,36 @@
                                                             <actions>
                                                                 <action id="-10" name="Set value" sid="501358952462522" type="TypeWriter">
                                                                     <param id="0" name="Instance variable">CreateX</param>
-                                                                    <param id="1" name="Value">0</param>
+                                                                    <param id="1" name="Value">((Self.LineStart = 1 ? Self.Direction : Self.LineDir) = 2) ? Self.CreateX - Self.NewLineHeight * TypeWriter.Scale : 0</param>
                                                                 </action>
                                                                 <action id="-11" name="Add to" sid="148933904441154" type="TypeWriter">
                                                                     <param id="0" name="Instance variable">CreateY</param>
-                                                                    <param id="1" name="Value">Self.NewLineHeight * TypeWriter.Scale</param>
+                                                                    <param id="1" name="Value">((Self.LineStart = 1 ? Self.Direction : Self.LineDir) = 2) ? 0 - Self.CreateY : Self.NewLineHeight * TypeWriter.Scale</param>
+                                                                </action>
+                                                                <action id="-13" name="Set boolean" sid="411068295680349" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineStart</param>
+                                                                    <param id="1" name="Value">1</param>
+                                                                </action>
+                                                                <action id="-11" name="Add to" sid="421309021969986" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">CreateTiming</param>
+                                                                    <param id="1" name="Value">Self.Speed</param>
                                                                 </action>
                                                             </actions>
+                                                            <sub-events>
+                                                                <event-block sid="397990017892490">
+                                                                    <conditions>
+                                                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="930357322609204" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">Skipping</param>
+                                                                        </condition>
+                                                                    </conditions>
+                                                                    <actions>
+                                                                        <action id="-11" name="Add to" sid="854521633008362" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">Timer</param>
+                                                                            <param id="1" name="Value">Self.Speed</param>
+                                                                        </action>
+                                                                    </actions>
+                                                                </event-block>
+                                                            </sub-events>
                                                         </event-block>
                                                         <event-block sid="415808545145125">
                                                             <conditions>
@@ -2466,7 +2675,7 @@
                                                         <condition id="-7" name="Compare instance variable" sid="426437254594549" type="TypeWriter">
                                                             <param id="0" name="Instance variable">Timer</param>
                                                             <param id="1" name="Comparison">4</param>
-                                                            <param id="2" name="Value">0</param>
+                                                            <param id="2" name="Value">dt / 2</param>
                                                         </condition>
                                                     </conditions>
                                                     <actions>
@@ -2502,7 +2711,7 @@
                                                 <condition id="-7" name="Compare instance variable" sid="796301259525742" type="TypeWriter">
                                                     <param id="0" name="Instance variable">Timer</param>
                                                     <param id="1" name="Comparison">3</param>
-                                                    <param id="2" name="Value">0</param>
+                                                    <param id="2" name="Value">dt / 2</param>
                                                 </condition>
                                                 <condition id="-8" name="Is boolean instance variable set" sid="430548463981174" type="TypeWriter">
                                                     <param id="0" name="Instance variable">IsPlaying</param>
@@ -2550,6 +2759,83 @@
                                                                 <action id="-9" name="Set value" sid="910151552712217" type="System">
                                                                     <param id="0" name="Variable">NextChar</param>
                                                                     <param id="1" name="Value">InstanceText</param>
+                                                                </action>
+                                                            </actions>
+                                                        </event-block>
+                                                        <event-block sid="744001313580375">
+                                                            <conditions>
+                                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="530927526313620" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">Instance</param>
+                                                                </condition>
+                                                                <condition id="-8" name="Is boolean instance variable set" sid="913005322891865" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineStart</param>
+                                                                </condition>
+                                                            </conditions>
+                                                            <actions>
+                                                                <action id="-13" name="Set boolean" sid="778122963338843" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineStart</param>
+                                                                    <param id="1" name="Value">0</param>
+                                                                </action>
+                                                                <action id="-10" name="Set value" sid="360423442976205" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineAlign</param>
+                                                                    <param id="1" name="Value">Self.Align</param>
+                                                                </action>
+                                                                <action id="-10" name="Set value" sid="946776884785435" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineDir</param>
+                                                                    <param id="1" name="Value">Self.Direction</param>
+                                                                </action>
+                                                                <action id="-10" name="Set value" sid="681206509020456" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineID</param>
+                                                                    <param id="1" name="Value">Self.LineCount</param>
+                                                                </action>
+                                                                <action id="-11" name="Add to" sid="299838400595072" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineCount</param>
+                                                                    <param id="1" name="Value">1</param>
+                                                                </action>
+                                                                <action id="-10" name="Set value" sid="852711520486122" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LinePrefix</param>
+                                                                    <param id="1" name="Value">Self.LineShifts &amp; (Self.LineShifts = &quot;&quot; ? &quot;&quot; : &quot;,&quot;)</param>
+                                                                </action>
+                                                                <action id="-10" name="Set value" sid="572798237222653" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">LineShifts</param>
+                                                                    <param id="1" name="Value">Self.LinePrefix &amp; &quot;0&quot;</param>
+                                                                </action>
+                                                            </actions>
+                                                            <sub-events>
+                                                                <event-block sid="291176321994729">
+                                                                    <conditions>
+                                                                        <condition id="-7" name="Compare instance variable" sid="615414527564810" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">AlignMode</param>
+                                                                            <param id="1" name="Comparison">0</param>
+                                                                            <param id="2" name="Value">0</param>
+                                                                        </condition>
+                                                                        <condition id="-7" name="Compare instance variable" sid="653214428474601" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">LineAlign</param>
+                                                                            <param id="1" name="Comparison">1</param>
+                                                                            <param id="2" name="Value">0</param>
+                                                                        </condition>
+                                                                    </conditions>
+                                                                    <actions>
+                                                                        <action id="-10" name="Set value" sid="178868159947856" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">LineShifts</param>
+                                                                            <param id="1" name="Value">Self.LinePrefix &amp; (Function.Call(&quot;TW_MeasureLine&quot;, TypeWriter.UID) * Self.LineAlign)</param>
+                                                                        </action>
+                                                                    </actions>
+                                                                </event-block>
+                                                            </sub-events>
+                                                        </event-block>
+                                                        <event-block sid="816707044820108">
+                                                            <conditions>
+                                                                <condition id="-1" name="Every tick" sid="356550182686722" type="System" />
+                                                            </conditions>
+                                                            <actions>
+                                                                <action id="-9" name="Set value" sid="258624648134224" type="System">
+                                                                    <param id="0" name="Variable">TW_PrevX</param>
+                                                                    <param id="1" name="Value">TypeWriter.CreateX</param>
+                                                                </action>
+                                                                <action id="-9" name="Set value" sid="597271130113988" type="System">
+                                                                    <param id="0" name="Variable">TW_NewFontUID</param>
+                                                                    <param id="1" name="Value">-1</param>
                                                                 </action>
                                                             </actions>
                                                         </event-block>
@@ -2716,6 +3002,11 @@
                                                                                     <param id="1" name="Comparison">0</param>
                                                                                     <param id="2" name="Value">TW_FONT_SANS</param>
                                                                                 </condition>
+                                                                                <condition id="-7" name="Compare instance variable" sid="396708051403257" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Scale</param>
+                                                                                    <param id="1" name="Comparison">1</param>
+                                                                                    <param id="2" name="Value">2</param>
+                                                                                </condition>
                                                                             </conditions>
                                                                             <actions>
                                                                                 <action id="-3" name="Create object" sid="239833914790278" type="System">
@@ -2733,12 +3024,57 @@
                                                                                 </action>
                                                                             </actions>
                                                                         </event-block>
+                                                                        <event-block sid="802290310095636">
+                                                                            <conditions>
+                                                                                <condition id="-7" name="Compare instance variable" sid="838513307779359" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Font</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">TW_FONT_SANS</param>
+                                                                                </condition>
+                                                                                <condition id="-7" name="Compare instance variable" sid="833734646675604" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Scale</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">2</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-3" name="Create object" sid="391059394621793" type="System">
+                                                                                    <param id="0" name="Object to create">JP_SansFontBig</param>
+                                                                                    <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                                                                                    <param id="2" name="X">TypeWriter.UID</param>
+                                                                                    <param id="3" name="Y">0</param>
+                                                                                </action>
+                                                                                <action id="2" name="Set scale" sid="828970345127796" type="JP_SansFontBig">
+                                                                                    <param id="0" name="Scale">1</param>
+                                                                                </action>
+                                                                                <action id="-7" name="Set size" sid="346672928150579" type="JP_SansFontBig">
+                                                                                    <param id="0" name="Width">Self.CharacterWidth(Self.Text)</param>
+                                                                                    <param id="1" name="Height">Self.CharacterHeight</param>
+                                                                                </action>
+                                                                                <action id="0" name="Set text" sid="353749272679535" type="JP_SansFontBig">
+                                                                                    <param id="0" name="Text">NextChar</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="569274837385979" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">NewLineHeight</param>
+                                                                                    <param id="1" name="Value">(JP_SansFontBig.CharacterHeight + JP_SansFontBig.SpacingV) / Self.Scale</param>
+                                                                                </action>
+                                                                                <action id="-11" name="Add to" sid="541390525387672" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">CreateX</param>
+                                                                                    <param id="1" name="Value">JP_SansFontBig.CharacterWidth(NextChar) + JP_SansFontBig.SpacingH + Self.TextSpacing * Self.Scale</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
                                                                         <event-block sid="251425456641486">
                                                                             <conditions>
                                                                                 <condition id="-7" name="Compare instance variable" sid="291929993917270" type="TypeWriter">
                                                                                     <param id="0" name="Instance variable">Font</param>
                                                                                     <param id="1" name="Comparison">0</param>
                                                                                     <param id="2" name="Value">TW_FONT_PAPYRUS</param>
+                                                                                </condition>
+                                                                                <condition id="-7" name="Compare instance variable" sid="724777258203912" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Scale</param>
+                                                                                    <param id="1" name="Comparison">1</param>
+                                                                                    <param id="2" name="Value">2</param>
                                                                                 </condition>
                                                                             </conditions>
                                                                             <actions>
@@ -2754,6 +3090,46 @@
                                                                                 <action id="-9" name="Set value" sid="367614768468687" type="System">
                                                                                     <param id="0" name="Variable">CharWidth</param>
                                                                                     <param id="1" name="Value">JP_PapyrusFont.CharacterWidth(NextChar) + JP_PapyrusFont.SpacingH</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <event-block sid="704348664923404">
+                                                                            <conditions>
+                                                                                <condition id="-7" name="Compare instance variable" sid="642400513238637" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Font</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">TW_FONT_PAPYRUS</param>
+                                                                                </condition>
+                                                                                <condition id="-7" name="Compare instance variable" sid="503136630917268" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">Scale</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">2</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-3" name="Create object" sid="836805990175744" type="System">
+                                                                                    <param id="0" name="Object to create">JP_PapyrusFontBig</param>
+                                                                                    <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                                                                                    <param id="2" name="X">TypeWriter.UID</param>
+                                                                                    <param id="3" name="Y">0</param>
+                                                                                </action>
+                                                                                <action id="2" name="Set scale" sid="741206513873139" type="JP_PapyrusFontBig">
+                                                                                    <param id="0" name="Scale">1</param>
+                                                                                </action>
+                                                                                <action id="-7" name="Set size" sid="201852009672716" type="JP_PapyrusFontBig">
+                                                                                    <param id="0" name="Width">Self.CharacterWidth(Self.Text)</param>
+                                                                                    <param id="1" name="Height">Self.CharacterHeight</param>
+                                                                                </action>
+                                                                                <action id="0" name="Set text" sid="347572348336256" type="JP_PapyrusFontBig">
+                                                                                    <param id="0" name="Text">NextChar</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="224063730651575" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">NewLineHeight</param>
+                                                                                    <param id="1" name="Value">(JP_PapyrusFontBig.CharacterHeight + JP_PapyrusFontBig.SpacingV) / Self.Scale</param>
+                                                                                </action>
+                                                                                <action id="-11" name="Add to" sid="446140017696390" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">CreateX</param>
+                                                                                    <param id="1" name="Value">JP_PapyrusFontBig.CharacterWidth(NextChar) + JP_PapyrusFontBig.SpacingH + Self.TextSpacing * Self.Scale</param>
                                                                                 </action>
                                                                             </actions>
                                                                         </event-block>
@@ -2822,6 +3198,142 @@
                                                                 </event-block>
                                                             </sub-events>
                                                         </event-group>
+                                                        <event-block sid="847839725277091">
+                                                            <conditions>
+                                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="405778253907745" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">Instance</param>
+                                                                </condition>
+                                                                <condition id="-14" name="Compare variable" sid="585971978696491" type="System">
+                                                                    <param id="0" name="Variable">TW_NewFontUID</param>
+                                                                    <param id="1" name="Comparison">1</param>
+                                                                    <param id="2" name="Value">-1</param>
+                                                                </condition>
+                                                            </conditions>
+                                                            <actions />
+                                                            <sub-events>
+                                                                <event-block any="1" sid="408447183827869">
+                                                                    <conditions>
+                                                                        <condition id="-7" name="Compare instance variable" sid="960593821529985" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">LineDir</param>
+                                                                            <param id="1" name="Comparison">1</param>
+                                                                            <param id="2" name="Value">0</param>
+                                                                        </condition>
+                                                                        <condition id="-7" name="Compare instance variable" sid="560186003637888" type="TypeWriter">
+                                                                            <param id="0" name="Instance variable">LineAlign</param>
+                                                                            <param id="1" name="Comparison">1</param>
+                                                                            <param id="2" name="Value">0</param>
+                                                                        </condition>
+                                                                    </conditions>
+                                                                    <actions>
+                                                                        <action id="-9" name="Set value" sid="360622421633299" type="System">
+                                                                            <param id="0" name="Variable">TW_Adv</param>
+                                                                            <param id="1" name="Value">TypeWriter.CreateX - TW_PrevX</param>
+                                                                        </action>
+                                                                    </actions>
+                                                                    <sub-events>
+                                                                        <event-block sid="290577501820810">
+                                                                            <conditions>
+                                                                                <condition id="-7" name="Compare instance variable" sid="960475217199878" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">LineDir</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">1</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="936515764983733" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">CreateX</param>
+                                                                                    <param id="1" name="Value">TW_PrevX - TW_Adv</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <event-block sid="339435219538377">
+                                                                            <conditions>
+                                                                                <condition id="-7" name="Compare instance variable" sid="181686159377868" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">LineDir</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">2</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="304704588972854" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">CreateX</param>
+                                                                                    <param id="1" name="Value">TW_PrevX</param>
+                                                                                </action>
+                                                                                <action id="-11" name="Add to" sid="229584275743333" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">CreateY</param>
+                                                                                    <param id="1" name="Value">(Self.NewLineHeight + Self.TextSpacing) * Self.Scale</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <event-block sid="168866489031481">
+                                                                            <conditions>
+                                                                                <condition id="-7" name="Compare instance variable" sid="360434375934827" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">LineAlign</param>
+                                                                                    <param id="1" name="Comparison">1</param>
+                                                                                    <param id="2" name="Value">0</param>
+                                                                                </condition>
+                                                                                <condition id="-7" name="Compare instance variable" sid="390828833004107" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">AlignMode</param>
+                                                                                    <param id="1" name="Comparison">0</param>
+                                                                                    <param id="2" name="Value">1</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="189387518734822" type="TypeWriter">
+                                                                                    <param id="0" name="Instance variable">LineShifts</param>
+                                                                                    <param id="1" name="Value">Self.LinePrefix &amp; ((Self.LineDir = 0 ? Self.CreateX : Self.LineDir = 1 ? 0 - Self.CreateX : Self.CreateY) * Self.LineAlign)</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                        <event-block sid="862986041539164">
+                                                                            <conditions>
+                                                                                <condition id="-14" name="Pick by unique ID" sid="851450683351500" type="Fonts">
+                                                                                    <param id="0" name="Unique ID">TW_NewFontUID</param>
+                                                                                </condition>
+                                                                            </conditions>
+                                                                            <actions>
+                                                                                <action id="-10" name="Set value" sid="969407038232808" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">CreateX</param>
+                                                                                    <param id="1" name="Value">Self.CreateX - (TypeWriter.LineDir = 1 ? TW_Adv : TypeWriter.LineDir = 2 ? TW_Adv / 2 : 0)</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="571659444832387" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">LineID</param>
+                                                                                    <param id="1" name="Value">TypeWriter.LineID</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="333031877601971" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">ADX</param>
+                                                                                    <param id="1" name="Value">TypeWriter.LineAlign = 0 ? 0 : TypeWriter.LineDir = 0 ? -1 : TypeWriter.LineDir = 1 ? 1 : 0</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="106901840376401" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">ADY</param>
+                                                                                    <param id="1" name="Value">TypeWriter.LineAlign = 0 ? 0 : TypeWriter.LineDir = 2 ? -1 : 0</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="461853134706178" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">AlignX</param>
+                                                                                    <param id="1" name="Value">Self.ADX * float(tokenat(TypeWriter.LineShifts, Self.LineID, &quot;,&quot;))</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="491906250637805" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">AlignY</param>
+                                                                                    <param id="1" name="Value">Self.ADY * float(tokenat(TypeWriter.LineShifts, Self.LineID, &quot;,&quot;))</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="426179412871796" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">SetX</param>
+                                                                                    <param id="1" name="Value">TypeWriter.X + Self.CreateX + Self.OffsetX + Self.AlignX</param>
+                                                                                </action>
+                                                                                <action id="-10" name="Set value" sid="811904193188952" type="Fonts">
+                                                                                    <param id="0" name="Instance variable">SetY</param>
+                                                                                    <param id="1" name="Value">TypeWriter.Y + Self.CreateY + Self.OffsetY + Self.AlignY</param>
+                                                                                </action>
+                                                                                <action id="-3" name="Set position" sid="471099946338719" type="Fonts">
+                                                                                    <param id="0" name="X">Self.SetX</param>
+                                                                                    <param id="1" name="Y">Self.SetY</param>
+                                                                                </action>
+                                                                            </actions>
+                                                                        </event-block>
+                                                                    </sub-events>
+                                                                </event-block>
+                                                            </sub-events>
+                                                        </event-block>
                                                         <event-block sid="728375158192395">
                                                             <conditions>
                                                                 <condition id="-1" name="Every tick" sid="240648926594668" type="System" />
@@ -2868,6 +3380,11 @@
                                                                     <param id="1" name="Comparison">1</param>
                                                                     <param id="2" name="Value">&quot;　&quot;</param>
                                                                 </condition>
+                                                                <condition id="-7" name="Compare instance variable" sid="901178934859284" type="TypeWriter">
+                                                                    <param id="0" name="Instance variable">Voice</param>
+                                                                    <param id="1" name="Comparison">1</param>
+                                                                    <param id="2" name="Value">&quot;&quot;</param>
+                                                                </condition>
                                                             </conditions>
                                                             <actions>
                                                                 <action id="6" name="Stop" sid="513743573166474" type="Audio">
@@ -2875,7 +3392,7 @@
                                                                 </action>
                                                                 <action id="7" name="Play (by name)" sid="470671199601242" type="Audio">
                                                                     <param id="0" name="Folder">0</param>
-                                                                    <param id="1" name="Audio file name">TypeWriter.Voice</param>
+                                                                    <param id="1" name="Audio file name">TypeWriter.Voice &amp; (TypeWriter.Voice = &quot;&quot; ? &quot;&quot; : left(Browser.ExecJS(&quot;window.c2FadeNext=1&quot;), 0))</param>
                                                                     <param id="3" name="Loop">0</param>
                                                                     <param id="4" name="Volume">0</param>
                                                                     <param id="2" name="Tag (optional)">&quot;TypeWriter_Speaking&quot; &amp; TypeWriter.UID</param>
@@ -2911,7 +3428,7 @@
                                                 <condition id="-7" name="Compare instance variable" sid="954626255476934" type="TypeWriter">
                                                     <param id="0" name="Instance variable">Timer</param>
                                                     <param id="1" name="Comparison">4</param>
-                                                    <param id="2" name="Value">0</param>
+                                                    <param id="2" name="Value">dt / 2</param>
                                                 </condition>
                                                 <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="737912413591643" type="TypeWriter">
                                                     <param id="0" name="Instance variable">Instance</param>
@@ -2947,13 +3464,13 @@
                         <comment>文字同期</comment>
                         <event-block sid="964607751108968">
                             <conditions>
-                                <condition id="-11" name="For Each" sid="486758672094489" type="System">
-                                    <param id="0" name="Object">Fonts</param>
-                                </condition>
                                 <condition id="-7" name="Compare instance variable" sid="388025180384768" type="Fonts">
                                     <param id="0" name="Instance variable">ParentUID</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">TypeWriter.UID</param>
+                                </condition>
+                                <condition id="-11" name="For Each" sid="486758672094489" type="System">
+                                    <param id="0" name="Object">Fonts</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -2961,13 +3478,21 @@
                                     <param id="0" name="Instance variable">FrameTimer</param>
                                     <param id="1" name="Value">dt</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="972586701271451" type="Fonts">
+                                    <param id="0" name="Instance variable">AlignX</param>
+                                    <param id="1" name="Value">Self.ADX * float(tokenat(TypeWriter.LineShifts, Self.LineID, &quot;,&quot;))</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="939234884415581" type="Fonts">
+                                    <param id="0" name="Instance variable">AlignY</param>
+                                    <param id="1" name="Value">Self.ADY * float(tokenat(TypeWriter.LineShifts, Self.LineID, &quot;,&quot;))</param>
+                                </action>
                                 <action id="-10" name="Set value" sid="148948661695884" type="Fonts">
                                     <param id="0" name="Instance variable">SetX</param>
-                                    <param id="1" name="Value">TypeWriter.X + Self.CreateX + Self.OffsetX</param>
+                                    <param id="1" name="Value">TypeWriter.X + Self.CreateX + Self.OffsetX + Self.AlignX</param>
                                 </action>
                                 <action id="-10" name="Set value" sid="542940107368443" type="Fonts">
                                     <param id="0" name="Instance variable">SetY</param>
-                                    <param id="1" name="Value">TypeWriter.Y + Self.CreateY + Self.OffsetY</param>
+                                    <param id="1" name="Value">TypeWriter.Y + Self.CreateY + Self.OffsetY + Self.AlignY</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -3259,22 +3784,13 @@
                                                 </action>
                                             </actions>
                                             <sub-events>
-                                                <event-block sid="852425923797437">
+                                                <event-block any="1" sid="852425923797437">
                                                     <conditions>
                                                         <condition id="-7" name="Compare instance variable" sid="153918667883739" type="Fonts">
                                                             <param id="0" name="Instance variable">VDIR</param>
                                                             <param id="1" name="Comparison">0</param>
                                                             <param id="2" name="Value">1</param>
                                                         </condition>
-                                                    </conditions>
-                                                    <actions>
-                                                        <action id="-8" name="Set angle" sid="273007382066569" type="Fonts">
-                                                            <param id="0" name="Angle">self.Angle+0.75*dt*60</param>
-                                                        </action>
-                                                    </actions>
-                                                </event-block>
-                                                <event-block sid="789787933369510">
-                                                    <conditions>
                                                         <condition id="-7" name="Compare instance variable" sid="103140334668279" type="Fonts">
                                                             <param id="0" name="Instance variable">VDIR</param>
                                                             <param id="1" name="Comparison">0</param>
@@ -3282,145 +3798,14 @@
                                                         </condition>
                                                     </conditions>
                                                     <actions>
-                                                        <action id="-8" name="Set angle" sid="563505760236378" type="Fonts">
-                                                            <param id="0" name="Angle">self.Angle-0.75*dt*60</param>
+                                                        <action id="-8" name="Set angle" sid="273007382066569" type="Fonts">
+                                                            <param id="0" name="Angle">Self.VDIR = 1 ? (self.Angle+0.75*dt*60) : (self.Angle-0.75*dt*60)</param>
                                                         </action>
                                                     </actions>
                                                 </event-block>
                                             </sub-events>
                                         </event-block>
                                     </sub-events>
-                                </event-block>
-                                <event-group description="自由に追加可能" sid="501281846836429" title="Animations">
-                                    <sub-events>
-                                        <event-block any="1" sid="108653692692253">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="611742240450374" type="Fonts">
-                                                    <param id="0" name="Instance variable">AnimType</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">TW_ANIM_DEFAULT</param>
-                                                </condition>
-                                                <condition id="-7" name="Compare instance variable" sid="509358232149269" type="Fonts">
-                                                    <param id="0" name="Instance variable">AnimType</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">TW_ANIM_SHAKE</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions />
-                                            <sub-events>
-                                                <event-block sid="674743861977037">
-                                                    <conditions>
-                                                        <condition id="-8" name="Is boolean instance variable set" sid="613958468183816" type="Fonts">
-                                                            <param id="0" name="Instance variable">Frame30</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions />
-                                                    <sub-events>
-                                                        <event-block sid="858315882205638">
-                                                            <conditions>
-                                                                <condition id="-7" name="Compare instance variable" sid="525780045730696" type="Fonts">
-                                                                    <param id="0" name="Instance variable">AnimType</param>
-                                                                    <param id="1" name="Comparison">0</param>
-                                                                    <param id="2" name="Value">TW_ANIM_DEFAULT</param>
-                                                                </condition>
-                                                            </conditions>
-                                                            <actions />
-                                                            <sub-events>
-                                                                <event-block sid="766539942076903">
-                                                                    <conditions>
-                                                                        <condition id="-8" name="Compare two values" sid="684387099455193" type="System">
-                                                                            <param id="0" name="First value">random(1)</param>
-                                                                            <param id="1" name="Comparison">2</param>
-                                                                            <param id="2" name="Second value">0.01</param>
-                                                                        </condition>
-                                                                    </conditions>
-                                                                    <actions>
-                                                                        <action id="-10" name="Set value" sid="198004124244727" type="Fonts">
-                                                                            <param id="0" name="Instance variable">AnimX</param>
-                                                                            <param id="1" name="Value">round(random(-1, 1)) * Self.Scale / 2</param>
-                                                                        </action>
-                                                                        <action id="-10" name="Set value" sid="604095471156075" type="Fonts">
-                                                                            <param id="0" name="Instance variable">AnimY</param>
-                                                                            <param id="1" name="Value">round(random(-1, 1)) * Self.Scale / 2</param>
-                                                                        </action>
-                                                                    </actions>
-                                                                </event-block>
-                                                                <event-block sid="118989646020306">
-                                                                    <conditions>
-                                                                        <condition id="-22" name="Else" sid="342608083261609" type="System" />
-                                                                    </conditions>
-                                                                    <actions>
-                                                                        <action id="-10" name="Set value" sid="913547052021837" type="Fonts">
-                                                                            <param id="0" name="Instance variable">AnimX</param>
-                                                                            <param id="1" name="Value">0</param>
-                                                                        </action>
-                                                                        <action id="-10" name="Set value" sid="714247077801529" type="Fonts">
-                                                                            <param id="0" name="Instance variable">AnimY</param>
-                                                                            <param id="1" name="Value">0</param>
-                                                                        </action>
-                                                                    </actions>
-                                                                </event-block>
-                                                            </sub-events>
-                                                        </event-block>
-                                                        <event-block sid="870393757005992">
-                                                            <conditions>
-                                                                <condition id="-7" name="Compare instance variable" sid="185235401276999" type="Fonts">
-                                                                    <param id="0" name="Instance variable">AnimType</param>
-                                                                    <param id="1" name="Comparison">0</param>
-                                                                    <param id="2" name="Value">TW_ANIM_SHAKE</param>
-                                                                </condition>
-                                                            </conditions>
-                                                            <actions>
-                                                                <action id="-10" name="Set value" sid="945349655325775" type="Fonts">
-                                                                    <param id="0" name="Instance variable">AnimX</param>
-                                                                    <param id="1" name="Value">round(random(-1, 1)) * Self.Scale / 2</param>
-                                                                </action>
-                                                                <action id="-10" name="Set value" sid="497649584650989" type="Fonts">
-                                                                    <param id="0" name="Instance variable">AnimY</param>
-                                                                    <param id="1" name="Value">round(random(-1, 1)) * Self.Scale / 2</param>
-                                                                </action>
-                                                            </actions>
-                                                        </event-block>
-                                                    </sub-events>
-                                                </event-block>
-                                            </sub-events>
-                                        </event-block>
-                                        <event-block sid="833394272053808">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="944730883560020" type="Fonts">
-                                                    <param id="0" name="Instance variable">AnimType</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">TW_ANIM_CIRCLE</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="701812195225196" type="Fonts">
-                                                    <param id="0" name="Instance variable">AnimX</param>
-                                                    <param id="1" name="Value">- sin(Self.AnimTimer * 540 * Self.AnimSpd) * Self.Scale</param>
-                                                </action>
-                                                <action id="-10" name="Set value" sid="824881402703471" type="Fonts">
-                                                    <param id="0" name="Instance variable">AnimY</param>
-                                                    <param id="1" name="Value">- cos(Self.AnimTimer * 540 * Self.AnimSpd) * Self.Scale</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-group>
-                                <comment>Noneの場合</comment>
-                                <event-block sid="115113289304823">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="970999392615290" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-10" name="Set value" sid="442361514228856" type="Fonts">
-                                            <param id="0" name="Instance variable">AnimX</param>
-                                            <param id="1" name="Value">0</param>
-                                        </action>
-                                        <action id="-10" name="Set value" sid="923008338848067" type="Fonts">
-                                            <param id="0" name="Instance variable">AnimY</param>
-                                            <param id="1" name="Value">0</param>
-                                        </action>
-                                    </actions>
                                 </event-block>
                                 <event-block sid="951916820214125">
                                     <conditions>
@@ -3523,6 +3908,884 @@
                                 <action id="-11" name="Add to" sid="930504563376999" type="TypeWriter">
                                     <param id="0" name="Instance variable">Timer</param>
                                     <param id="1" name="Value">Function.Param(1)</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="921981359751622">
+                    <conditions>
+                        <condition id="0" name="On function" sid="384690618500663" type="Function">
+                            <param id="0" name="Name">&quot;TW_MeasureLine&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Pick by unique ID" sid="961528869902097" type="TypeWriter">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="439725209913560" type="System">
+                            <param id="0" name="Object to create">DefaultFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="920580042393252" type="System">
+                            <param id="0" name="Object to create">SansFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="326041241711194" type="System">
+                            <param id="0" name="Object to create">PapyrusFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="540058015017415" type="System">
+                            <param id="0" name="Object to create">EnemyFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="130240541499749" type="System">
+                            <param id="0" name="Object to create">JP_DefaultFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="998497509224087" type="System">
+                            <param id="0" name="Object to create">JP_SansFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="639241876052605" type="System">
+                            <param id="0" name="Object to create">JP_SansFontBig</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="598709476901179" type="System">
+                            <param id="0" name="Object to create">JP_PapyrusFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="993331317206272" type="System">
+                            <param id="0" name="Object to create">JP_PapyrusFontBig</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="300106742946519" type="System">
+                            <param id="0" name="Object to create">JP_EnemyFont</param>
+                            <param id="1" name="Layer">TypeWriter.LayerNumber</param>
+                            <param id="2" name="X">-100000</param>
+                            <param id="3" name="Y">-100000</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <variable constant="0" name="TWM_S" sid="381418465199268" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_T" sid="856522989054458" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_X" sid="207440726385729" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_C" sid="445860189932647" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_A" sid="597788846988423" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_Cmd" sid="843711842547110" static="0" type="text"></variable>
+                        <variable constant="0" name="TWM_I" sid="238330332354814" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_W" sid="138495607072192" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_F" sid="597129143772453" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_FL" sid="530762834805932" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_SC" sid="555342609532428" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_TS" sid="708544944519883" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_D" sid="947218046145252" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_Done" sid="212562099273201" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_Depth" sid="979806444087610" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_Start" sid="559624200627417" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_P" sid="369832448244928" static="0" type="number">0</variable>
+                        <variable constant="0" name="TWM_R" sid="169370553101542" static="0" type="number">0</variable>
+                        <event-block sid="798031494974420">
+                            <conditions>
+                                <condition id="-1" name="Every tick" sid="157845814392372" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="208301988624472" type="System">
+                                    <param id="0" name="Variable">TWM_S</param>
+                                    <param id="1" name="Value">right(TypeWriter.Text, len(TypeWriter.Text) - TypeWriter.Read)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="905804961054676" type="System">
+                                    <param id="0" name="Variable">TWM_F</param>
+                                    <param id="1" name="Value">TypeWriter.Font</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="588913226086581" type="System">
+                                    <param id="0" name="Variable">TWM_FL</param>
+                                    <param id="1" name="Value">TypeWriter.FontLang</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="479025756147835" type="System">
+                                    <param id="0" name="Variable">TWM_SC</param>
+                                    <param id="1" name="Value">TypeWriter.Scale</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="612046932334768" type="System">
+                                    <param id="0" name="Variable">TWM_TS</param>
+                                    <param id="1" name="Value">TypeWriter.TextSpacing</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="709877105860690" type="System">
+                                    <param id="0" name="Variable">TWM_D</param>
+                                    <param id="1" name="Value">TypeWriter.LineDir</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="395499773464976">
+                            <conditions>
+                                <condition id="-23" name="While" sid="477276334121038" type="System" />
+                                <condition id="-14" name="Compare variable" sid="340764319710419" type="System">
+                                    <param id="0" name="Variable">TWM_Done</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="331341697049260" type="System">
+                                    <param id="0" name="First value">TWM_I</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">len(TWM_S)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="443016873639517" type="System">
+                                    <param id="0" name="Variable">TWM_C</param>
+                                    <param id="1" name="Value">mid(TWM_S, TWM_I, 1)</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="907805120970411">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="742283214651127" type="System">
+                                            <param id="0" name="Variable">TWM_C</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;&amp;&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="456462152123301" type="System">
+                                            <param id="0" name="Variable">TWM_Done</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="614351625649288">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="708890829298691" type="System" />
+                                        <condition id="-14" name="Compare variable" sid="648592864107065" type="System">
+                                            <param id="0" name="Variable">TWM_C</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;\&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="723319441580037" type="System">
+                                            <param id="0" name="Variable">TWM_A</param>
+                                            <param id="1" name="Value">mid(TWM_S, TWM_I + 1, 1)</param>
+                                        </action>
+                                        <action id="-10" name="Add to" sid="606430706640366" type="System">
+                                            <param id="0" name="Variable">TWM_I</param>
+                                            <param id="1" name="Value">2</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="570811514836026">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="271620295484823" type="System" />
+                                        <condition id="-14" name="Compare variable" sid="884587758036490" type="System">
+                                            <param id="0" name="Variable">TWM_C</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;&lt;&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-10" name="Add to" sid="155816838253018" type="System">
+                                            <param id="0" name="Variable">TWM_I</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="184541834068150" type="System">
+                                            <param id="0" name="Variable">TWM_T</param>
+                                            <param id="1" name="Value">&quot;&quot;</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="489839728448562" type="System">
+                                            <param id="0" name="Variable">TWM_Depth</param>
+                                            <param id="1" name="Value">0</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="135649544205227">
+                                            <conditions>
+                                                <condition id="-23" name="While" sid="498977740249590" type="System" />
+                                                <condition id="-8" name="Compare two values" sid="683330610715776" type="System">
+                                                    <param id="0" name="First value">TWM_I</param>
+                                                    <param id="1" name="Comparison">2</param>
+                                                    <param id="2" name="Second value">len(TWM_S)</param>
+                                                </condition>
+                                                <condition id="-8" name="Compare two values" sid="786019964380019" type="System">
+                                                    <param id="0" name="First value">mid(TWM_S, TWM_I, 1) &lt;&gt; &quot;&gt;&quot; | TWM_Depth &gt; 0</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Second value">1</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="485230803889844">
+                                                    <conditions>
+                                                        <condition id="-1" name="Every tick" sid="290105556543892" type="System" />
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-9" name="Set value" sid="220201719170861" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Value">mid(TWM_S, TWM_I, 1)</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="145808856753208">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="467001209547097" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;&lt;&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="949998429540254" type="System">
+                                                            <param id="0" name="Variable">TWM_Depth</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="119018354542679">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="849721492871082" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;&gt;&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="625024483488832" type="System">
+                                                            <param id="0" name="Variable">TWM_Depth</param>
+                                                            <param id="1" name="Value">-1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="392170061450001">
+                                                    <conditions>
+                                                        <condition id="-1" name="Every tick" sid="468781446185007" type="System" />
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="678019795529022" type="System">
+                                                            <param id="0" name="Variable">TWM_T</param>
+                                                            <param id="1" name="Value">TWM_C</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="208972602300906" type="System">
+                                                            <param id="0" name="Variable">TWM_I</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="993703487006270">
+                                            <conditions>
+                                                <condition id="-1" name="Every tick" sid="657930111339582" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-10" name="Add to" sid="936111701652559" type="System">
+                                                    <param id="0" name="Variable">TWM_I</param>
+                                                    <param id="1" name="Value">1</param>
+                                                </action>
+                                                <action id="-9" name="Set value" sid="773910174825431" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Value">lowercase(tokenat(TWM_T, 0, &quot; &quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="695884231574467">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="971440011750002" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;font&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="359918918575951" type="System">
+                                                    <param id="0" name="Variable">TWM_F</param>
+                                                    <param id="1" name="Value">int(tokenat(TWM_T, 1, &quot; &quot;))</param>
+                                                </action>
+                                                <action id="-9" name="Set value" sid="725107782983170" type="System">
+                                                    <param id="0" name="Variable">TWM_FL</param>
+                                                    <param id="1" name="Value">tokencount(TWM_T, &quot; &quot;) &gt;= 3 ? int(tokenat(TWM_T, 2, &quot; &quot;)) : Language</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="418913180924463">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="364687869562255" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;lang&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="294719401653834" type="System">
+                                                    <param id="0" name="Variable">TWM_FL</param>
+                                                    <param id="1" name="Value">int(tokenat(TWM_T, 1, &quot; &quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="603383706693676">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="183420457773851" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;scale&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="238772503423138" type="System">
+                                                    <param id="0" name="Variable">TWM_SC</param>
+                                                    <param id="1" name="Value">float(tokenat(TWM_T, 1, &quot; &quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="556955272385166">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="780373387419752" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;textspacing&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="221108369293484" type="System">
+                                                    <param id="0" name="Variable">TWM_TS</param>
+                                                    <param id="1" name="Value">int(tokenat(TWM_T, 1, &quot; &quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="748179526062705">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="530658252285152" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;pos&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-10" name="Add to" sid="892249942457870" type="System">
+                                                    <param id="0" name="Variable">TWM_W</param>
+                                                    <param id="1" name="Value">TWM_D = 0 ? float(tokenat(TWM_T, 1, &quot; &quot;)) : TWM_D = 1 ? 0 - float(tokenat(TWM_T, 1, &quot; &quot;)) : float(tokenat(TWM_T, 2, &quot; &quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="786501136795013">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="523344598224246" type="System">
+                                                    <param id="0" name="Variable">TWM_Cmd</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;clear&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="727503071085813" type="System">
+                                                    <param id="0" name="Variable">TWM_Done</param>
+                                                    <param id="1" name="Value">1</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                                <event-block sid="892629319206037">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="389037551038483" type="System" />
+                                        <condition id="-14" name="Compare variable" sid="943917132767783" type="System">
+                                            <param id="0" name="Variable">TWM_C</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;^&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-10" name="Add to" sid="780163473927279" type="System">
+                                            <param id="0" name="Variable">TWM_I</param>
+                                            <param id="1" name="Value">2</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="164117735247026">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="144908001840873" type="System" />
+                                        <condition id="-14" name="Compare variable" sid="397655891983805" type="System">
+                                            <param id="0" name="Variable">TWM_C</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;{&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="920336888986748" type="System">
+                                            <param id="0" name="Variable">TWM_Start</param>
+                                            <param id="1" name="Value">TWM_I</param>
+                                        </action>
+                                        <action id="-10" name="Add to" sid="891517505893903" type="System">
+                                            <param id="0" name="Variable">TWM_I</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="983614980852132" type="System">
+                                            <param id="0" name="Variable">TWM_T</param>
+                                            <param id="1" name="Value">&quot;&quot;</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="213499430797020" type="System">
+                                            <param id="0" name="Variable">TWM_Depth</param>
+                                            <param id="1" name="Value">0</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="251288826714880">
+                                            <conditions>
+                                                <condition id="-23" name="While" sid="739005976300576" type="System" />
+                                                <condition id="-8" name="Compare two values" sid="599784080680392" type="System">
+                                                    <param id="0" name="First value">TWM_I</param>
+                                                    <param id="1" name="Comparison">2</param>
+                                                    <param id="2" name="Second value">len(TWM_S)</param>
+                                                </condition>
+                                                <condition id="-8" name="Compare two values" sid="293798256589505" type="System">
+                                                    <param id="0" name="First value">mid(TWM_S, TWM_I, 1) &lt;&gt; &quot;}&quot; | TWM_Depth &gt; 0</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Second value">1</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="341250948023350">
+                                                    <conditions>
+                                                        <condition id="-1" name="Every tick" sid="274236130476440" type="System" />
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-9" name="Set value" sid="346779781898953" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Value">mid(TWM_S, TWM_I, 1)</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="397107259188475">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="580899048209858" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;{&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="848293650775366" type="System">
+                                                            <param id="0" name="Variable">TWM_Depth</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="924590538272243">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="169323372123029" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;}&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="765289326674086" type="System">
+                                                            <param id="0" name="Variable">TWM_Depth</param>
+                                                            <param id="1" name="Value">-1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="664650266693272">
+                                                    <conditions>
+                                                        <condition id="-1" name="Every tick" sid="130428941373956" type="System" />
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="876299765392145" type="System">
+                                                            <param id="0" name="Variable">TWM_T</param>
+                                                            <param id="1" name="Value">TWM_C</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="196894676325106" type="System">
+                                                            <param id="0" name="Variable">TWM_I</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="770829766466103">
+                                            <conditions>
+                                                <condition id="-1" name="Every tick" sid="981203669141758" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="589473497834342" type="System">
+                                                    <param id="0" name="Variable">TWM_X</param>
+                                                    <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, tokenat(TWM_T, 0, &quot; &quot;), Language)</param>
+                                                </action>
+                                                <action id="-9" name="Set value" sid="193044894149445" type="System">
+                                                    <param id="0" name="Variable">TWM_P</param>
+                                                    <param id="1" name="Value">0</param>
+                                                </action>
+                                                <action id="-9" name="Set value" sid="503169511252710" type="System">
+                                                    <param id="0" name="Variable">TWM_R</param>
+                                                    <param id="1" name="Value">0</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="652982403113658">
+                                            <conditions>
+                                                <condition id="-8" name="Compare two values" sid="176163107005185" type="System">
+                                                    <param id="0" name="First value">tokencount(TWM_T, &quot; &quot;)</param>
+                                                    <param id="1" name="Comparison">4</param>
+                                                    <param id="2" name="Second value">1</param>
+                                                </condition>
+                                                <condition id="-23" name="While" sid="601293293290584" type="System" />
+                                                <condition id="-8" name="Compare two values" sid="717654248303625" type="System">
+                                                    <param id="0" name="First value">TWM_P</param>
+                                                    <param id="1" name="Comparison">2</param>
+                                                    <param id="2" name="Second value">len(TWM_X)</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="559766025962667" type="System">
+                                                    <param id="0" name="Variable">TWM_C</param>
+                                                    <param id="1" name="Value">mid(TWM_X, TWM_P, 1)</param>
+                                                </action>
+                                            </actions>
+                                            <sub-events>
+                                                <event-block any="1" sid="403748589226414">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="623824434296593" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;/&quot;</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="761295297221259" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;\&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-9" name="Set value" sid="325922081336856" type="System">
+                                                            <param id="0" name="Variable">TWM_X</param>
+                                                            <param id="1" name="Value">left(TWM_X, TWM_P) &amp; right(TWM_X, len(TWM_X) - TWM_P - 1)</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="277086878397500" type="System">
+                                                            <param id="0" name="Variable">TWM_P</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="997573667055338">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="376773858809145" type="System" />
+                                                        <condition id="-14" name="Compare variable" sid="188353105018316" type="System">
+                                                            <param id="0" name="Variable">TWM_C</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">&quot;%&quot;</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-9" name="Set value" sid="197004691674932" type="System">
+                                                            <param id="0" name="Variable">TWM_X</param>
+                                                            <param id="1" name="Value">left(TWM_X, TWM_P) &amp; tokenat(TWM_T, TWM_R + 1, &quot; &quot;) &amp; right(TWM_X, len(TWM_X) - TWM_P - 1)</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="729603819360216" type="System">
+                                                            <param id="0" name="Variable">TWM_P</param>
+                                                            <param id="1" name="Value">len(tokenat(TWM_T, TWM_R + 1, &quot; &quot;))</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="130167772784463" type="System">
+                                                            <param id="0" name="Variable">TWM_R</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="474693662590912">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="581509147899736" type="System" />
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="181684928131458" type="System">
+                                                            <param id="0" name="Variable">TWM_P</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="873824424942111">
+                                            <conditions>
+                                                <condition id="-1" name="Every tick" sid="609019680890546" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="626068641787156" type="System">
+                                                    <param id="0" name="Variable">TWM_S</param>
+                                                    <param id="1" name="Value">left(TWM_S, TWM_Start) &amp; TWM_X &amp; right(TWM_S, len(TWM_S) - TWM_I - 1)</param>
+                                                </action>
+                                                <action id="-9" name="Set value" sid="586417373607369" type="System">
+                                                    <param id="0" name="Variable">TWM_I</param>
+                                                    <param id="1" name="Value">TWM_Start</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                                <event-block sid="891633307676362">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="520628314213714" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="734192715381556" type="System">
+                                            <param id="0" name="Variable">TWM_A</param>
+                                            <param id="1" name="Value">TWM_C</param>
+                                        </action>
+                                        <action id="-10" name="Add to" sid="604616905009770" type="System">
+                                            <param id="0" name="Variable">TWM_I</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="195897096083884">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="398064053108961" type="System">
+                                            <param id="0" name="Variable">TWM_A</param>
+                                            <param id="1" name="Comparison">1</param>
+                                            <param id="2" name="Value">&quot;&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="953157730226991">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="410582307121443" type="System">
+                                                    <param id="0" name="Variable">TWM_FL</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">TW_FONTLANG_EN</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="808080454454879">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="466262992421683" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_DEFAULT</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="310575391506160" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (DefaultFont.CharacterHeight + DefaultFont.SpacingV + TWM_TS) * TWM_SC : (DefaultFont.CharacterWidth(TWM_A) + DefaultFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="168886305591752">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="533075219730818" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_SANS</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="872651346232896" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (SansFont.CharacterHeight + SansFont.SpacingV + TWM_TS) * TWM_SC : (SansFont.CharacterWidth(TWM_A) + SansFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="394440263152546">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="456689642238495" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_PAPYRUS</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="969951461026357" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (PapyrusFont.CharacterHeight + PapyrusFont.SpacingV + TWM_TS) * TWM_SC : (PapyrusFont.CharacterWidth(TWM_A) + PapyrusFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="465010192649046">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="922519256854372" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_ENEMY</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="607221629716510" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (EnemyFont.CharacterHeight + EnemyFont.SpacingV + TWM_TS) * TWM_SC : (EnemyFont.CharacterWidth(TWM_A) + EnemyFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="345711513997712">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="540246901233365" type="System">
+                                                    <param id="0" name="Variable">TWM_FL</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">TW_FONTLANG_JA</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="272841459307330">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="494673651146141" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_DEFAULT</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="537218196506582" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (JP_DefaultFont.CharacterHeight + JP_DefaultFont.SpacingV + TWM_TS) * TWM_SC : (JP_DefaultFont.CharacterWidth(TWM_A) + JP_DefaultFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="469121523804734">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="856650717245617" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_SANS</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="199771888435128" type="System">
+                                                            <param id="0" name="Variable">TWM_SC</param>
+                                                            <param id="1" name="Comparison">1</param>
+                                                            <param id="2" name="Value">2</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="429131924346525" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (JP_SansFont.CharacterHeight + JP_SansFont.SpacingV + TWM_TS) * TWM_SC : (JP_SansFont.CharacterWidth(TWM_A) + JP_SansFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="959973148799083">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="214900880995769" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_SANS</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="764810530678222" type="System">
+                                                            <param id="0" name="Variable">TWM_SC</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">2</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="441778222054534" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? JP_SansFontBig.CharacterHeight + JP_SansFontBig.SpacingV + TWM_TS * TWM_SC : JP_SansFontBig.CharacterWidth(TWM_A) + JP_SansFontBig.SpacingH + TWM_TS * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="602169290940165">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="406995558384413" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_PAPYRUS</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="408578146347815" type="System">
+                                                            <param id="0" name="Variable">TWM_SC</param>
+                                                            <param id="1" name="Comparison">1</param>
+                                                            <param id="2" name="Value">2</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="257687649573151" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (JP_PapyrusFont.CharacterHeight + JP_PapyrusFont.SpacingV + TWM_TS) * TWM_SC : (JP_PapyrusFont.CharacterWidth(TWM_A) + JP_PapyrusFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="182522864108493">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="806025368331113" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_PAPYRUS</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="501328906577585" type="System">
+                                                            <param id="0" name="Variable">TWM_SC</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">2</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="618986490970569" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? JP_PapyrusFontBig.CharacterHeight + JP_PapyrusFontBig.SpacingV + TWM_TS * TWM_SC : JP_PapyrusFontBig.CharacterWidth(TWM_A) + JP_PapyrusFontBig.SpacingH + TWM_TS * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="446777686605790">
+                                                    <conditions>
+                                                        <condition id="-14" name="Compare variable" sid="489848360841228" type="System">
+                                                            <param id="0" name="Variable">TWM_F</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">TW_FONT_ENEMY</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Add to" sid="795004653114695" type="System">
+                                                            <param id="0" name="Variable">TWM_W</param>
+                                                            <param id="1" name="Value">TWM_D = 2 ? (JP_EnemyFont.CharacterHeight + JP_EnemyFont.SpacingV + TWM_TS) * TWM_SC : (JP_EnemyFont.CharacterWidth(TWM_A) + JP_EnemyFont.SpacingH + TWM_TS) * TWM_SC</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="205850432243275">
+                                            <conditions>
+                                                <condition id="-1" name="Every tick" sid="850452905642364" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Set value" sid="437896799957292" type="System">
+                                                    <param id="0" name="Variable">TWM_A</param>
+                                                    <param id="1" name="Value">&quot;&quot;</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="118853312288711">
+                            <conditions>
+                                <condition id="-1" name="Every tick" sid="463658047514613" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="178640502472151" type="DefaultFont" />
+                                <action id="-9" name="Destroy" sid="843467503745715" type="SansFont" />
+                                <action id="-9" name="Destroy" sid="380795984543679" type="PapyrusFont" />
+                                <action id="-9" name="Destroy" sid="954763977467879" type="EnemyFont" />
+                                <action id="-9" name="Destroy" sid="815816274286472" type="JP_DefaultFont" />
+                                <action id="-9" name="Destroy" sid="506691543629044" type="JP_SansFont" />
+                                <action id="-9" name="Destroy" sid="674422040669804" type="JP_SansFontBig" />
+                                <action id="-9" name="Destroy" sid="673116162340142" type="JP_PapyrusFont" />
+                                <action id="-9" name="Destroy" sid="596901132192523" type="JP_PapyrusFontBig" />
+                                <action id="-9" name="Destroy" sid="485440679556685" type="JP_EnemyFont" />
+                                <action id="1" name="Set return value" sid="139508106517358" type="Function">
+                                    <param id="0" name="Value">TWM_W</param>
                                 </action>
                             </actions>
                         </event-block>

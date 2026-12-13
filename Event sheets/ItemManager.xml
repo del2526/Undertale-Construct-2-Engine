@@ -45,7 +45,118 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <comment>Param 0: ItemSlot&#x0D;&#x0A;Param 1: ItemUseTiming (&quot;Overworld&quot;, &quot;Battle&quot;, &quot;Boss&quot;)&#x0D;&#x0A;Param 2: NoSound&#x0D;&#x0A;Return: ItemUseText</comment>
+        <event-block sid="652376141824307">
+            <conditions>
+                <condition id="0" name="On function" sid="986640290422735" type="Function">
+                    <param id="0" name="Name">&quot;GetBattleValue&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set return value" sid="398117378042515" type="Function">
+                    <param id="0" name="Value">Function.Param(0)</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="169144046936016">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="603885766273871" type="System">
+                            <param id="0" name="First value">Function.ParamCount</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">2</param>
+                        </condition>
+                        <condition id="60" inverted="1" name="Is undefined" sid="356941446210664" type="BattleData">
+                            <param id="0" name="Reference point">0</param>
+                            <param id="1" name="Key {n}">Function.Param(1)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="1" name="Set return value" sid="125371611037554" type="Function">
+                            <param id="0" name="Value">BattleData.Value(0, Function.Param(1))</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="887086523636182">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="238708695517561" type="System">
+                            <param id="0" name="First value">Function.ParamCount</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">3</param>
+                        </condition>
+                        <condition id="60" inverted="1" name="Is undefined" sid="142313758775010" type="BattleData">
+                            <param id="0" name="Reference point">0</param>
+                            <param id="1" name="Key {n}">Function.Param(1){###}Function.Param(2)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="1" name="Set return value" sid="765898971185902" type="Function">
+                            <param id="0" name="Value">BattleData.Value(0, Function.Param(1), Function.Param(2))</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="569363422027681">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="410863749378940" type="System">
+                            <param id="0" name="First value">Function.ParamCount</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">4</param>
+                        </condition>
+                        <condition id="60" inverted="1" name="Is undefined" sid="244227835947623" type="BattleData">
+                            <param id="0" name="Reference point">0</param>
+                            <param id="1" name="Key {n}">Function.Param(1){###}Function.Param(2){###}Function.Param(3)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="1" name="Set return value" sid="392964787159535" type="Function">
+                            <param id="0" name="Value">BattleData.Value(0, Function.Param(1), Function.Param(2), Function.Param(3))</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="508833602663071">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="133052718689168" type="System">
+                            <param id="0" name="First value">Function.ParamCount</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">5</param>
+                        </condition>
+                        <condition id="60" inverted="1" name="Is undefined" sid="300040210102947" type="BattleData">
+                            <param id="0" name="Reference point">0</param>
+                            <param id="1" name="Key {n}">Function.Param(1){###}Function.Param(2){###}Function.Param(3){###}Function.Param(4)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="1" name="Set return value" sid="880593309721947" type="Function">
+                            <param id="0" name="Value">BattleData.Value(0, Function.Param(1), Function.Param(2), Function.Param(3), Function.Param(4))</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="469448270198149">
+            <conditions>
+                <condition id="0" name="On function" sid="315455313903378" type="Function">
+                    <param id="0" name="Name">&quot;GetWeaponType&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <variable constant="0" name="WeaponType" sid="273798355634785" static="0" type="text"></variable>
+                <event-block sid="212340165415947">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="399053865381843" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="142370026393338" type="System">
+                            <param id="0" name="Variable">WeaponType</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, &quot;item&quot; &amp; Function.Param(0), &quot;weapon&quot;)</param>
+                        </action>
+                        <action id="1" name="Set return value" sid="924429685699663" type="Function">
+                            <param id="0" name="Value">(WeaponType = &quot;Knife&quot;) | (WeaponType = &quot;Glove&quot;) | (WeaponType = &quot;BalletShoes&quot;) | (WeaponType = &quot;Notebook&quot;) | (WeaponType = &quot;Pan&quot;) | (WeaponType = &quot;Gun&quot;) ? WeaponType : &quot;Knife&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <comment>Param 0: ItemSlot&#x0D;&#x0A;Param 1: NoSound&#x0D;&#x0A;Return: ItemUseText</comment>
         <event-block sid="393883780063036">
             <conditions>
                 <condition id="0" name="On function" sid="541804502798278" type="Function">
@@ -56,13 +167,12 @@
             <sub-events>
                 <variable constant="0" name="ItemSlot" sid="315721302424888" static="0" type="number">0</variable>
                 <variable constant="0" name="ItemType" sid="832792993991992" static="0" type="text"></variable>
-                <variable comment="仮" constant="0" name="ItemUseTiming" sid="595971095288111" static="0" type="text">Boss</variable>
                 <variable constant="0" name="ItemTag" sid="545118518476962" static="0" type="text"></variable>
                 <variable constant="0" name="ItemGetText" sid="950270774050786" static="0" type="text"></variable>
                 <variable constant="0" name="ItemUseText" sid="907721663269931" static="0" type="text"></variable>
                 <variable constant="0" name="ItemUseName" sid="342443171839302" static="0" type="text"></variable>
                 <variable constant="0" name="HealPoint" sid="991977339735937" static="0" type="number">0</variable>
-                <variable constant="0" name="ItemSwapTemp" sid="669526515531666" static="0" type="text"></variable>
+                <variable constant="0" name="ItemNoHeal" sid="363886459162080" static="0" type="number">0</variable>
                 <event-block sid="883841408179427">
                     <conditions>
                         <condition id="-1" name="Every tick" sid="487870228576982" type="System" />
@@ -72,17 +182,13 @@
                             <param id="0" name="Variable">ItemSlot</param>
                             <param id="1" name="Value">Function.Param(0)</param>
                         </action>
-                        <action id="-9" name="Set value" sid="109282074470938" type="System">
-                            <param id="0" name="Variable">ItemUseTiming</param>
-                            <param id="1" name="Value">Function.Param(1)</param>
-                        </action>
                         <action id="-9" name="Set value" sid="961661897262234" type="System">
                             <param id="0" name="Variable">ItemTag</param>
-                            <param id="1" name="Value">PlayerItems.At(ItemSlot)</param>
+                            <param id="1" name="Value">&quot;item&quot; &amp; PlayerItems.At(ItemSlot)</param>
                         </action>
                         <action id="-9" name="Set value" sid="118511479305454" type="System">
                             <param id="0" name="Variable">ItemType</param>
-                            <param id="1" name="Value">ItemDB.Value(0, ItemTag, &quot;Type&quot;)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, ItemTag, &quot;weapon&quot;) = &quot;&quot; ? &quot;Heal&quot; : &quot;Weapon&quot;, &quot;Items&quot;, ItemTag, &quot;type&quot;)</param>
                         </action>
                         <action id="-9" name="Set value" sid="652625727626755" type="System">
                             <param id="0" name="Variable">ItemUseText</param>
@@ -90,11 +196,15 @@
                         </action>
                         <action id="-9" name="Set value" sid="411913371152434" type="System">
                             <param id="0" name="Variable">ItemUseName</param>
-                            <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, ItemTag, &quot;Name&quot;, ItemUseTiming), Language)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, &quot;item.&quot; &amp; ItemTag &amp; &quot;.lname&quot;, Language)</param>
                         </action>
                         <action id="-9" name="Set value" sid="340585894406924" type="System">
                             <param id="0" name="Variable">ItemGetText</param>
-                            <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, ItemDB.Value(0, ItemTag, &quot;Message&quot;, &quot;Use&quot;), Language, ItemUseName)</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, &quot;item.&quot; &amp; ItemTag &amp; &quot;.use&quot;, Language, ItemUseName)</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="997707923244433" type="System">
+                            <param id="0" name="Variable">ItemNoHeal</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetL10NText&quot;, &quot;item.&quot; &amp; ItemTag &amp; &quot;.noheal&quot;, Language) = &quot;1&quot;</param>
                         </action>
                     </actions>
                 </event-block>
@@ -108,32 +218,47 @@
                         </condition>
                     </conditions>
                     <actions>
+                        <action id="-9" name="Set value" sid="725473515587264" type="System">
+                            <param id="0" name="Variable">HealPoint</param>
+                            <param id="1" name="Value">str(Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, ItemTag, &quot;hp&quot;)) = &quot;max&quot; ? MaxHP : Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, ItemTag, &quot;hp&quot;) + (Function.Call(&quot;GetWeaponType&quot;, Weapon) = &quot;Pan&quot; ? 4 : 0)</param>
+                        </action>
                         <action id="-10" name="Add to" sid="719888158159571" type="System">
                             <param id="0" name="Variable">HP</param>
-                            <param id="1" name="Value">min(ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;Point&quot;), max(MaxHP - HP, 0))</param>
+                            <param id="1" name="Value">min(HealPoint, max(MaxHP - HP, 0))</param>
                         </action>
                         <action id="0" name="Call function" sid="140594362975193" type="Function">
                             <param id="0" name="Name">&quot;ItemRemove&quot;</param>
                             <param id="1" name="Parameter {n}">ItemSlot</param>
                         </action>
-                        <action id="0" name="Call function" sid="211021924680207" type="Function">
-                            <param id="0" name="Name">ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;Func&quot;)</param>
-                            <param id="1" name="Parameter {n}">ItemSlot</param>
+                        <action id="-10" name="Add to" sid="437583278219837" type="System">
+                            <param id="0" name="Variable">PlayerBattleATK</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetBattleValue&quot;, 0, &quot;Items&quot;, ItemTag, &quot;atk&quot;)</param>
                         </action>
                     </actions>
                     <sub-events>
+                        <event-block sid="322419317078601">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="422306130159977" type="System">
+                                    <param id="0" name="First value">Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, ItemTag, &quot;func&quot;)</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Second value">&quot;&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="814038365130805" type="Function">
+                                    <param id="0" name="Name">Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, ItemTag, &quot;func&quot;)</param>
+                                    <param id="1" name="Parameter {n}">ItemSlot</param>
+                                </action>
+                            </actions>
+                        </event-block>
                         <event-block sid="518685185649558">
                             <conditions>
                                 <condition id="-1" name="Every tick" sid="659518483736848" type="System" />
                             </conditions>
                             <actions>
-                                <action id="-9" name="Set value" sid="426006985865158" type="System">
-                                    <param id="0" name="Variable">HealPoint</param>
-                                    <param id="1" name="Value">ItemDB.Value(0, ItemTag, &quot;Point&quot;)</param>
-                                </action>
                                 <action id="-9" name="Set value" sid="969006340256530" type="System">
                                     <param id="0" name="Variable">ItemUseText</param>
-                                    <param id="1" name="Value">ItemGetText &amp; &quot;&amp;^1&quot;</param>
+                                    <param id="1" name="Value">ItemNoHeal = 1 ? ItemGetText : ItemGetText &amp; &quot;&amp;^1&quot;</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -148,7 +273,7 @@
                                     <actions>
                                         <action id="-10" name="Add to" sid="193721094644308" type="System">
                                             <param id="0" name="Variable">ItemUseText</param>
-                                            <param id="1" name="Value">&quot;{item.default.use.hpheal &quot; &amp; HealPoint &amp; &quot;}&quot;</param>
+                                            <param id="1" name="Value">ItemNoHeal = 1 ? &quot;&quot; : &quot;{item.default.use.hpheal &quot; &amp; HealPoint &amp; &quot;}&quot;</param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -163,7 +288,7 @@
                                     <actions>
                                         <action id="-10" name="Add to" sid="577673644303240" type="System">
                                             <param id="0" name="Variable">ItemUseText</param>
-                                            <param id="1" name="Value">&quot;{item.default.use.hpmax}&quot;</param>
+                                            <param id="1" name="Value">ItemNoHeal = 1 ? &quot;&quot; : &quot;{item.default.use.hpmax}&quot;</param>
                                         </action>
                                     </actions>
                                     <sub-events>
@@ -204,7 +329,7 @@
                         <event-block sid="455253058512342">
                             <conditions>
                                 <condition id="-8" name="Compare two values" sid="700772564175652" type="System">
-                                    <param id="0" name="First value">int(Function.Param(2))</param>
+                                    <param id="0" name="First value">int(Function.Param(1))</param>
                                     <param id="1" name="Comparison">1</param>
                                     <param id="2" name="Second value">1</param>
                                 </condition>
@@ -214,9 +339,9 @@
                                 <comment>音声再生</comment>
                                 <event-block sid="201424696660217">
                                     <conditions>
-                                        <condition id="10" name="Is array" sid="122172662016942" type="ItemDB">
+                                        <condition id="10" name="Is array" sid="122172662016942" type="BattleData">
                                             <param id="0" name="Reference point">0</param>
-                                            <param id="1" name="Key {n}">ItemTag{###}&quot;Action&quot;{###}&quot;HealSoundSchedule&quot;</param>
+                                            <param id="1" name="Key {n}">&quot;Items&quot;{###}ItemTag{###}&quot;sound&quot;</param>
                                         </condition>
                                     </conditions>
                                     <actions />
@@ -225,53 +350,53 @@
                                         <variable constant="0" name="AudioName" sid="762953396319405" static="0" type="text"></variable>
                                         <event-block sid="170239673626011">
                                             <conditions>
-                                                <condition id="100" name="For each property" sid="136193243169354" type="ItemDB">
+                                                <condition id="100" name="For each property" sid="136193243169354" type="BattleData">
                                                     <param id="0" name="Reference point">0</param>
-                                                    <param id="1" name="Key {n}">ItemTag{###}&quot;Action&quot;{###}&quot;HealSoundSchedule&quot;</param>
+                                                    <param id="1" name="Key {n}">&quot;Items&quot;{###}ItemTag{###}&quot;sound&quot;</param>
                                                 </condition>
                                             </conditions>
                                             <actions />
                                             <sub-events>
                                                 <event-block sid="682685317386898">
                                                     <conditions>
-                                                        <condition id="70" inverted="1" name="Is Empty" sid="853480395890458" type="ItemDB">
+                                                        <condition id="70" inverted="1" name="Is Empty" sid="853480395890458" type="BattleData">
                                                             <param id="0" name="Reference point">0</param>
-                                                            <param id="1" name="Key {n}">ItemTag{###}&quot;Action&quot;{###}&quot;HealSoundSchedule&quot;{###}ItemDB.CurrentKey{###}&quot;Audio&quot;</param>
+                                                            <param id="1" name="Key {n}">&quot;Items&quot;{###}ItemTag{###}&quot;sound&quot;{###}BattleData.CurrentKey{###}&quot;audio&quot;</param>
                                                         </condition>
                                                     </conditions>
                                                     <actions>
                                                         <action id="-9" name="Set value" sid="444378750773458" type="System">
                                                             <param id="0" name="Variable">AudioName</param>
-                                                            <param id="1" name="Value">ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;HealSoundSchedule&quot;, ItemDB.CurrentKey, &quot;Audio&quot;)</param>
+                                                            <param id="1" name="Value">BattleData.Value(0, &quot;Items&quot;, ItemTag, &quot;sound&quot;, BattleData.CurrentKey, &quot;audio&quot;)</param>
                                                         </action>
                                                     </actions>
                                                     <sub-events>
                                                         <event-block sid="768635561321870">
                                                             <conditions>
-                                                                <condition id="70" inverted="1" name="Is Empty" sid="118392309774577" type="ItemDB">
+                                                                <condition id="70" inverted="1" name="Is Empty" sid="118392309774577" type="BattleData">
                                                                     <param id="0" name="Reference point">0</param>
-                                                                    <param id="1" name="Key {n}">ItemTag{###}&quot;Action&quot;{###}&quot;HealSoundSchedule&quot;{###}ItemDB.CurrentKey{###}&quot;Delay&quot;</param>
+                                                                    <param id="1" name="Key {n}">&quot;Items&quot;{###}ItemTag{###}&quot;sound&quot;{###}BattleData.CurrentKey{###}&quot;delay&quot;</param>
                                                                 </condition>
                                                             </conditions>
                                                             <actions>
                                                                 <action id="-9" name="Set value" sid="772069013951554" type="System">
                                                                     <param id="0" name="Variable">DelayTime</param>
-                                                                    <param id="1" name="Value">ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;HealSoundSchedule&quot;, ItemDB.CurrentKey, &quot;Delay&quot;)</param>
+                                                                    <param id="1" name="Value">BattleData.Value(0, &quot;Items&quot;, ItemTag, &quot;sound&quot;, BattleData.CurrentKey, &quot;delay&quot;)</param>
                                                                 </action>
                                                             </actions>
                                                         </event-block>
                                                         <event-block sid="144877360790232">
                                                             <conditions>
                                                                 <condition id="-22" name="Else" sid="404851358698798" type="System" />
-                                                                <condition id="70" inverted="1" name="Is Empty" sid="225900498428728" type="ItemDB">
+                                                                <condition id="70" inverted="1" name="Is Empty" sid="225900498428728" type="BattleData">
                                                                     <param id="0" name="Reference point">0</param>
-                                                                    <param id="1" name="Key {n}">ItemTag{###}&quot;Action&quot;{###}&quot;HealSoundSchedule&quot;{###}ItemDB.CurrentKey{###}&quot;Delay60Frame&quot;</param>
+                                                                    <param id="1" name="Key {n}">&quot;Items&quot;{###}ItemTag{###}&quot;sound&quot;{###}BattleData.CurrentKey{###}&quot;delay60frame&quot;</param>
                                                                 </condition>
                                                             </conditions>
                                                             <actions>
                                                                 <action id="-9" name="Set value" sid="127529685441607" type="System">
                                                                     <param id="0" name="Variable">DelayTime</param>
-                                                                    <param id="1" name="Value">ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;HealSoundSchedule&quot;, ItemDB.CurrentKey, &quot;Delay60Frame&quot;) / 60</param>
+                                                                    <param id="1" name="Value">BattleData.Value(0, &quot;Items&quot;, ItemTag, &quot;sound&quot;, BattleData.CurrentKey, &quot;delay60frame&quot;) / 60</param>
                                                                 </action>
                                                             </actions>
                                                         </event-block>
@@ -312,7 +437,7 @@
                                                     <actions>
                                                         <action id="14" name="Log" sid="459404284726426" type="Browser">
                                                             <param id="0" name="Type">2</param>
-                                                            <param id="1" name="Message">&quot;[Item] &quot; &amp; ItemTag &amp; &quot;.&quot; &amp; ItemDB.CurrentKey &amp; &quot; : オーディオ指定がありません&quot;</param>
+                                                            <param id="1" name="Message">&quot;[Item] &quot; &amp; ItemTag &amp; &quot;.&quot; &amp; BattleData.CurrentKey &amp; &quot; : オーディオ指定がありません&quot;</param>
                                                         </action>
                                                     </actions>
                                                 </event-block>
@@ -414,7 +539,7 @@
                     <actions>
                         <action id="-9" name="Set value" sid="506318033402931" type="System">
                             <param id="0" name="Variable">ItemUseText</param>
-                            <param id="1" name="Value">Function.Call(ItemDB.Value(0, ItemTag, &quot;Action&quot;, &quot;Func&quot;), ItemSlot)</param>
+                            <param id="1" name="Value">Function.Call(Function.Call(&quot;GetBattleValue&quot;, &quot;&quot;, &quot;Items&quot;, ItemTag, &quot;func&quot;), ItemSlot)</param>
                         </action>
                     </actions>
                 </event-block>
@@ -445,7 +570,7 @@
                 </action>
             </actions>
         </event-block>
-        <comment>Param 0: ItemTag</comment>
+        <comment>Param 0: Item number</comment>
         <event-block sid="560669160503928">
             <conditions>
                 <condition id="0" name="On function" sid="459674626943483" type="Function">
@@ -460,7 +585,7 @@
                 </action>
             </actions>
         </event-block>
-        <comment>Param 0: ItemSlot&#x0D;&#x0A;Return: ItemTag</comment>
+        <comment>Param 0: ItemSlot&#x0D;&#x0A;Return: Item number</comment>
         <event-block sid="285735441965036">
             <conditions>
                 <condition id="0" name="On function" sid="415146146126988" type="Function">
@@ -473,7 +598,7 @@
                 </action>
             </actions>
         </event-block>
-        <comment>Param 0: ItemTag&#x0D;&#x0A;Return: ItemName</comment>
+        <comment>Param 0: Item number&#x0D;&#x0A;Return: L10N key</comment>
         <event-block sid="783166055091728">
             <conditions>
                 <condition id="0" name="On function" sid="901338823388536" type="Function">
@@ -482,7 +607,7 @@
             </conditions>
             <actions>
                 <action id="1" name="Set return value" sid="390659335098531" type="Function">
-                    <param id="0" name="Value">ItemDB.Value(0, Function.Param(0), &quot;Name&quot;, Function.Param(1))</param>
+                    <param id="0" name="Value">&quot;item.item&quot; &amp; Function.Param(0) &amp; (Function.Param(1) = &quot;OverWorld&quot; ? &quot;.lname&quot; : &quot;.sname&quot;)</param>
                 </action>
             </actions>
         </event-block>
@@ -509,7 +634,7 @@
             </conditions>
             <actions />
             <sub-events>
-                <variable constant="0" name="ItemSwapTemp" sid="527468223123262" static="0" type="text"></variable>
+                <variable constant="0" name="ItemSwapTemp" sid="527468223123262" static="0" type="number">0</variable>
                 <variable constant="0" name="ItemSlot" sid="469703536120784" static="0" type="number">0</variable>
                 <event-block sid="746248610767793">
                     <conditions>
@@ -537,6 +662,10 @@
                             <param id="0" name="Variable">Weapon</param>
                             <param id="1" name="Value">ItemSwapTemp</param>
                         </action>
+                        <action id="-9" name="Set value" sid="218119759487970" type="System">
+                            <param id="0" name="Variable">SetWeapon</param>
+                            <param id="1" name="Value">Function.Call(&quot;GetWeaponType&quot;, Weapon)</param>
+                        </action>
                     </actions>
                 </event-block>
             </sub-events>
@@ -550,7 +679,7 @@
             </conditions>
             <actions />
             <sub-events>
-                <variable constant="0" name="ItemSwapTemp" sid="197724377478180" static="0" type="text"></variable>
+                <variable constant="0" name="ItemSwapTemp" sid="197724377478180" static="0" type="number">0</variable>
                 <variable constant="0" name="ItemSlot" sid="680473675411983" static="0" type="number">0</variable>
                 <event-block sid="142904011841339">
                     <conditions>
@@ -582,7 +711,7 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <comment>Param 0: DimensionalBox ID&#x0D;&#x0A;Param 1: ItemTag</comment>
+        <comment>Param 0: DimensionalBox ID&#x0D;&#x0A;Param 1: Item number</comment>
         <event-block sid="575285609981423">
             <conditions>
                 <condition id="0" name="On function" sid="492970453971120" type="Function">

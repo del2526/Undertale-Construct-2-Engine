@@ -268,9 +268,9 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Call function" sid="357422265772848" type="Function">
-                            <param id="0" name="Name">&quot;FadeScreen&quot;</param>
-                            <param id="1" name="Parameter {n}">100{###}0{###}1 / 3</param>
+                        <action id="-9" name="Set value" sid="587945874696654" type="System">
+                            <param id="0" name="Variable">FadeInNext</param>
+                            <param id="1" name="Value">1 / 3</param>
                         </action>
                     </actions>
                     <sub-events>
@@ -302,8 +302,8 @@
                                     <param id="0" name="Name">&quot;PlayerInitStatus&quot;</param>
                                     <param id="1" name="Parameter {n}"></param>
                                 </action>
-                                <action id="-25" name="Go to layout (by name)" sid="944890385730957" type="System">
-                                    <param id="0" name="Layout">Area_SystemVars.ReturnAreaName</param>
+                                <action id="-2" name="Go to layout" sid="368223046051803" type="System">
+                                    <param id="0" name="Layout">MainMenu</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -313,7 +313,7 @@
                             </conditions>
                             <actions>
                                 <action id="-25" name="Go to layout (by name)" sid="178717187520960" type="System">
-                                    <param id="0" name="Layout">Area_SystemVars.ReturnAreaName</param>
+                                    <param id="0" name="Layout">Area_SystemVars.NextRoomName</param>
                                 </action>
                             </actions>
                         </event-block>

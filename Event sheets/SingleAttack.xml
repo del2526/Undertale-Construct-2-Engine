@@ -4,6 +4,9 @@
     <name>SingleAttack</name>
     <events>
         <include>Engine Prev</include>
+        <variable constant="1" name="SA_ROWS" sid="486683246231764" static="0" type="number">11</variable>
+        <variable constant="1" name="SA_COLW" sid="929239818357555" static="0" type="number">256</variable>
+        <variable constant="0" name="SAScrollX" sid="625167620201047" static="0" type="number">0</variable>
         <event-block any="1" sid="231831143698103">
             <conditions>
                 <condition id="-2" name="On start of layout" sid="381286266606896" type="System" />
@@ -20,9 +23,7 @@
                     <param id="0" name="Instance variable">CurrentLayout</param>
                     <param id="1" name="Value">&quot;Other&quot;</param>
                 </action>
-                <action id="-16" name="Set opacity" sid="876200211047195" type="ScreenFader">
-                    <param id="0" name="Opacity">0</param>
-                </action>
+                <action id="-9" name="Destroy" sid="424265257016256" type="ScreenFade" />
             </actions>
             <sub-events>
                 <event-block sid="303278253417076">
@@ -79,6 +80,14 @@
                     <param id="0" name="Variable">SimulatorMode</param>
                     <param id="1" name="Value">MODE_SINGLE</param>
                 </action>
+                <action id="0" name="Call function" sid="911473439926317" type="Function">
+                    <param id="0" name="Name">&quot;MenuBackAction&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;SingleAttackBack&quot;</param>
+                </action>
+                <action id="-9" name="Set value" sid="709598948432011" type="System">
+                    <param id="0" name="Variable">SAScrollX</param>
+                    <param id="1" name="Value">CenterX</param>
+                </action>
             </actions>
             <sub-events>
                 <event-block sid="201972637405962">
@@ -92,7 +101,7 @@
                     <actions>
                         <action id="0" name="Call function" sid="836308769099711" type="Function">
                             <param id="0" name="Name">&quot;CreateMenuItem&quot;</param>
-                            <param id="1" name="Parameter {n}">0{###}192{###}96 + loopindex*32{###}loopindex{###}AttackLoader.At(loopindex){###}&quot;MenuSingleAttack&quot;</param>
+                            <param id="1" name="Parameter {n}">0{###}32 + floor(loopindex / SA_ROWS) * SA_COLW{###}64 + (loopindex % SA_ROWS) * 32{###}loopindex{###}AttackLoader.At(loopindex){###}&quot;MenuSingleAttack&quot;</param>
                         </action>
                     </actions>
                 </event-block>
@@ -115,6 +124,25 @@
                 </action>
                 <action id="-2" name="Go to layout" sid="350533798185003" type="System">
                     <param id="0" name="Layout">BattleScreen</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="108883432784993">
+            <conditions>
+                <condition id="0" name="On function" sid="858282122556700" type="Function">
+                    <param id="0" name="Name">&quot;SingleAttackBack&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-15" name="Set visible" sid="795507702133485" type="PlayerHeart">
+                    <param id="0" name="Visibility">0</param>
+                </action>
+                <action id="-12" name="Set group active" sid="794890295480804" type="System">
+                    <param id="0" name="Group name">&quot;Detect&quot;</param>
+                    <param id="1" name="State">0</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="166133291900618" type="System">
+                    <param id="0" name="Layout">MainMenu</param>
                 </action>
             </actions>
         </event-block>
@@ -144,8 +172,13 @@
                         <action id="-2" name="Set Y" sid="594702085118149" type="PlayerHeart">
                             <param id="0" name="Y">MenuItem.Y + 12</param>
                         </action>
-                        <action id="-6" name="Scroll to Y" sid="874165771222294" type="System">
-                            <param id="0" name="Y">MenuItem.Y - 16</param>
+                        <action id="-9" name="Set value" sid="580230407114873" type="System">
+                            <param id="0" name="Variable">SAScrollX</param>
+                            <param id="1" name="Value">max(CenterX, clamp(SAScrollX, MenuItem.X + SA_COLW - 320, MenuItem.X + 320))</param>
+                        </action>
+                        <action id="-7" name="Scroll to position" sid="874165771222294" type="System">
+                            <param id="0" name="X">SAScrollX</param>
+                            <param id="1" name="Y">CenterY</param>
                         </action>
                     </actions>
                 </event-block>

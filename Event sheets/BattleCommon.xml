@@ -3,6 +3,17 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>BattleCommon</name>
     <events>
+        <event-block sid="858443666638908">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="909969697467666" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="415871446117628" type="Function">
+                    <param id="0" name="Name">&quot;SyncToLocal&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
         <event-group description="" sid="406415352934765" title="EveryTicks">
             <sub-events>
                 <comment>The system always applies the position coordinates of the bones&#x0A;below the function that makes the bone appear.&#x0A;↓</comment>
@@ -43,10 +54,58 @@
                         <action id="-26" name="Move to layer" sid="232757491167563" type="PlatformR">
                             <param id="0" name="Layer">Platform.LayerName</param>
                         </action>
-                        <action id="-25" name="Move to bottom" sid="304889593212329" type="PlatformL" />
-                        <action id="-25" name="Move to bottom" sid="831644733645339" type="PlatformR" />
                     </actions>
                     <sub-events>
+                        <variable constant="0" name="PlatformZOK" sid="922473902597788" static="0" type="number">1</variable>
+                        <event-block sid="289759535028867">
+                            <conditions>
+                                <condition id="-11" name="For Each" sid="194550048107215" type="System">
+                                    <param id="0" name="Object">PlatformR</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="262707068555933" type="System">
+                                    <param id="0" name="First value">PlatformR.ZIndex</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Second value">PlatformR.Count - 1 - loopindex</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="676096254156719" type="System">
+                                    <param id="0" name="Variable">PlatformZOK</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="323137069215338">
+                            <conditions>
+                                <condition id="-11" name="For Each" sid="133556032537911" type="System">
+                                    <param id="0" name="Object">PlatformL</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="765259739782210" type="System">
+                                    <param id="0" name="First value">PlatformL.ZIndex</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Second value">PlatformR.Count + PlatformL.Count - 1 - loopindex</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="806858481334511" type="System">
+                                    <param id="0" name="Variable">PlatformZOK</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="257104506680504">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="336455488970584" type="System">
+                                    <param id="0" name="Variable">PlatformZOK</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-25" name="Move to bottom" sid="304889593212329" type="PlatformL" />
+                                <action id="-25" name="Move to bottom" sid="831644733645339" type="PlatformR" />
+                            </actions>
+                        </event-block>
                         <event-block sid="536049884778543">
                             <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="486366111188537" type="Platform">
@@ -111,6 +170,11 @@
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">0</param>
                                 </condition>
+                                <condition id="-7" name="Compare instance variable" sid="816316575841501" type="Board">
+                                    <param id="0" name="Instance variable">BoxID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
                             </conditions>
                             <actions>
                                 <action id="-9" name="Set value" sid="430484165098590" type="System">
@@ -130,6 +194,11 @@
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">1</param>
                                 </condition>
+                                <condition id="-7" name="Compare instance variable" sid="214603832443084" type="Board">
+                                    <param id="0" name="Instance variable">BoxID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
                             </conditions>
                             <actions>
                                 <action id="-9" name="Set value" sid="455730646876038" type="System">
@@ -144,6 +213,11 @@
                                     <param id="0" name="Instance variable">ID</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">2</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="151907355154496" type="Board">
+                                    <param id="0" name="Instance variable">BoxID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -171,6 +245,11 @@
                                     <param id="0" name="Instance variable">ID</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">3</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="241813886846323" type="Board">
+                                    <param id="0" name="Instance variable">BoxID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -266,25 +345,45 @@
                             <param id="0" name="Layer">&quot;CombatZoneClipped&quot;</param>
                         </condition>
                     </conditions>
-                    <actions>
-                        <action id="-29" name="Move to object" sid="346122045264399" type="PlayerHeart">
-                            <param id="0" name="Where">0</param>
-                            <param id="1" name="Object">Platform</param>
-                        </action>
-                    </actions>
+                    <actions />
                     <sub-events>
-                        <event-block sid="821677847611267">
+                        <event-block sid="206371837633563">
                             <conditions>
-                                <condition id="-16" name="Is on layer" sid="428427420950792" type="BoneF">
+                                <condition id="-16" name="Is on layer" sid="476637701423046" type="Platform">
                                     <param id="0" name="Layer">&quot;CombatZoneClipped&quot;</param>
+                                </condition>
+                                <condition id="-11" name="For Each" sid="724912011718526" type="System">
+                                    <param id="0" name="Object">Platform</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="975684773107397" type="System">
+                                    <param id="0" name="First value">Platform.ZIndex</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">PlayerHeart.ZIndex</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-29" name="Move to object" sid="794114486098854" type="PlayerHeart">
+                                <action id="-29" name="Move to object" sid="631531475205783" type="Platform">
                                     <param id="0" name="Where">1</param>
-                                    <param id="1" name="Object">BoneF</param>
+                                    <param id="1" name="Object">PlayerHeart</param>
                                 </action>
-                                <action id="-29" name="Move to object" sid="766534247280393" type="BoneF">
+                            </actions>
+                        </event-block>
+                        <event-block sid="737867136022050">
+                            <conditions>
+                                <condition id="-16" name="Is on layer" sid="544040384290371" type="BoneF">
+                                    <param id="0" name="Layer">&quot;CombatZoneClipped&quot;</param>
+                                </condition>
+                                <condition id="-11" name="For Each" sid="480306341758680" type="System">
+                                    <param id="0" name="Object">BoneF</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="951584112239736" type="System">
+                                    <param id="0" name="First value">BoneF.ZIndex</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">PlayerHeart.ZIndex</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-29" name="Move to object" sid="133899482745970" type="BoneF">
                                     <param id="0" name="Where">0</param>
                                     <param id="1" name="Object">PlayerHeart</param>
                                 </action>
@@ -298,26 +397,125 @@
                     </conditions>
                     <actions>
                         <action id="-3" name="Set position" sid="229724594956729" type="BlueSpear">
-                            <param id="0" name="X">self.X+cos(self.Angle)*dt*Self.Speed</param>
-                            <param id="1" name="Y">self.Y+sin(self.Angle)*dt*Self.Speed</param>
+                            <param id="0" name="X">Self.X + cos(Self.Direction) * dt * Self.Speed * (Self.Phase &lt;&gt; 1)</param>
+                            <param id="1" name="Y">Self.Y + sin(Self.Direction) * dt * Self.Speed * (Self.Phase &lt;&gt; 1)</param>
                         </action>
-                    </actions>
-                </event-block>
-                <event-block sid="977041019721064">
-                    <conditions>
-                        <condition id="-1" name="Every tick" sid="156470229908359" type="System" />
-                    </conditions>
-                    <actions>
                         <action id="-4" name="Set position to another object" sid="525465346260899" type="PlayerHitbox">
                             <param id="0" name="Object">PlayerHeart</param>
                             <param id="1" name="Image point (optional)">0</param>
                         </action>
                     </actions>
                 </event-block>
+                <event-block sid="153577040676441">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="967721063678225" type="System" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <variable constant="0" name="CZ_Fix" sid="633768559025876" static="0" type="number">0</variable>
+                        <event-block sid="893333703667488">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="365596639066990" type="Board">
+                                    <param id="0" name="Instance variable">ID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">5</param>
+                                </condition>
+                                <condition id="-33" name="Pick by comparison" sid="147867057647306" type="System">
+                                    <param id="0" name="Object">Board</param>
+                                    <param id="1" name="Expression">Board.ZIndex</param>
+                                    <param id="2" name="Comparison">5</param>
+                                    <param id="3" name="Value">Board.PickedCount</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="956160604692791" type="System">
+                                    <param id="0" name="Variable">CZ_Fix</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="239743714148592">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="287231549478654" type="System">
+                                    <param id="0" name="Variable">CZ_Fix</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-25" name="Move to bottom" sid="347869392105954" type="Line" />
+                                <action id="-25" name="Move to bottom" sid="969455825326713" type="BordersGreenSoul" />
+                            </actions>
+                            <sub-events>
+                                <event-block sid="787968146833370">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="675645747777055" type="Board">
+                                            <param id="0" name="Instance variable">ID</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">5</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-25" name="Move to bottom" sid="485108939848263" type="Board" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="966447563387728">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="522328498382707" type="Board">
+                                    <param id="0" name="Instance variable">ID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">6</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-24" name="Move to top" sid="248407707049504" type="Board" />
+                            </actions>
+                            <sub-events>
+                                <event-block sid="934186878243840">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="624712314026928" type="BoardClipper">
+                                            <param id="0" name="Instance variable">ID</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">1</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-24" name="Move to top" sid="280212609565435" type="BoardClipper" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
             </sub-events>
         </event-group>
+        <event-block sid="841706766162488">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="261502796042930" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="732071884259930" type="Function">
+                    <param id="0" name="Name">&quot;SyncToWorld&quot;</param>
+                    <param id="1" name="Parameter {n}">0</param>
+                </action>
+            </actions>
+        </event-block>
         <event-group description="" sid="591005917485836" title="Object Coloring System">
             <sub-events>
+                <variable constant="0" name="MainTintKey" sid="118853492153498" static="1" type="text"></variable>
+                <event-block sid="454086726083172">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="408032401224372" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="278388441685576" type="System">
+                            <param id="0" name="Variable">MainTintKey</param>
+                            <param id="1" name="Value">(MainColor_R/2.55)&amp;&quot;,&quot;&amp;(MainColor_G/2.55)&amp;&quot;,&quot;&amp;(MainColor_B/2.55)</param>
+                        </action>
+                    </actions>
+                </event-block>
                 <event-block sid="789387424131918">
                     <conditions>
                         <condition id="-3" name="Is on-screen" sid="182389708032729" type="AttackSprite" />
@@ -332,30 +530,77 @@
                                     <param id="2" name="Value">0</param>
                                 </condition>
                             </conditions>
-                            <actions>
-                                <action id="-28" name="Set effect parameter" sid="142932605426705" type="AttackSprite">
-                                    <param id="0" name="Effect">&quot;Tint&quot;</param>
-                                    <param id="1" name="Parameter index">0</param>
-                                    <param id="2" name="Value">MainColor_R/2.55</param>
-                                </action>
-                                <action id="-28" name="Set effect parameter" sid="444885265726417" type="AttackSprite">
-                                    <param id="0" name="Effect">&quot;Tint&quot;</param>
-                                    <param id="1" name="Parameter index">1</param>
-                                    <param id="2" name="Value">MainColor_G/2.55</param>
-                                </action>
-                                <action id="-28" name="Set effect parameter" sid="699882064420229" type="AttackSprite">
-                                    <param id="0" name="Effect">&quot;Tint&quot;</param>
-                                    <param id="1" name="Parameter index">2</param>
-                                    <param id="2" name="Value">MainColor_B/2.55</param>
-                                </action>
-                            </actions>
+                            <actions />
                             <sub-events>
+                                <event-block sid="458385228726887">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="107286377967454" type="AttackSprite">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Comparison">1</param>
+                                            <param id="2" name="Value">MainTintKey</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-28" name="Set effect parameter" sid="142932605426705" type="AttackSprite">
+                                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                                            <param id="1" name="Parameter index">0</param>
+                                            <param id="2" name="Value">MainColor_R/2.55</param>
+                                        </action>
+                                        <action id="-28" name="Set effect parameter" sid="444885265726417" type="AttackSprite">
+                                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                                            <param id="1" name="Parameter index">1</param>
+                                            <param id="2" name="Value">MainColor_G/2.55</param>
+                                        </action>
+                                        <action id="-28" name="Set effect parameter" sid="699882064420229" type="AttackSprite">
+                                            <param id="0" name="Effect">&quot;Tint&quot;</param>
+                                            <param id="1" name="Parameter index">2</param>
+                                            <param id="2" name="Value">MainColor_B/2.55</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="557347413299056" type="AttackSprite">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Value">MainTintKey</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="312251581952682">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="560462458873862" type="System">
+                                                    <param id="0" name="Variable">MainTintKey</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">&quot;100,100,100&quot;</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-27" name="Set effect enabled" sid="248035063068758" type="AttackSprite">
+                                                    <param id="0" name="Mode">0</param>
+                                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="121201928821752">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="865673994622648" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-27" name="Set effect enabled" sid="602863686320026" type="AttackSprite">
+                                                    <param id="0" name="Mode">1</param>
+                                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
                                 <event-block sid="609890884105825">
                                     <conditions>
                                         <condition id="-7" name="Compare instance variable" sid="458277902659158" type="SlashWarn">
                                             <param id="0" name="Instance variable">Color</param>
                                             <param id="1" name="Comparison">0</param>
                                             <param id="2" name="Value">0</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="237896323544582" type="SlashWarn">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Comparison">1</param>
+                                            <param id="2" name="Value">&quot;100,0,100&quot;</param>
                                         </condition>
                                     </conditions>
                                     <actions>
@@ -374,6 +619,14 @@
                                             <param id="1" name="Parameter index">2</param>
                                             <param id="2" name="Value">100</param>
                                         </action>
+                                        <action id="-10" name="Set value" sid="957661685332299" type="SlashWarn">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Value">&quot;100,0,100&quot;</param>
+                                        </action>
+                                        <action id="-27" name="Set effect enabled" sid="491741828910277" type="SlashWarn">
+                                            <param id="0" name="Mode">1</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
                                     </actions>
                                 </event-block>
                                 <event-block sid="530760598013898">
@@ -382,6 +635,11 @@
                                             <param id="0" name="Instance variable">Color</param>
                                             <param id="1" name="Comparison">0</param>
                                             <param id="2" name="Value">0</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="912662913333138" type="Slash">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Comparison">1</param>
+                                            <param id="2" name="Value">&quot;100,0,100&quot;</param>
                                         </condition>
                                     </conditions>
                                     <actions>
@@ -400,6 +658,14 @@
                                             <param id="1" name="Parameter index">2</param>
                                             <param id="2" name="Value">100</param>
                                         </action>
+                                        <action id="-10" name="Set value" sid="815527868654987" type="Slash">
+                                            <param id="0" name="Instance variable">TintKey</param>
+                                            <param id="1" name="Value">&quot;100,0,100&quot;</param>
+                                        </action>
+                                        <action id="-27" name="Set effect enabled" sid="161883129473699" type="Slash">
+                                            <param id="0" name="Mode">1</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
                                     </actions>
                                 </event-block>
                             </sub-events>
@@ -410,6 +676,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="714223088846953" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;7.84,66.27,100&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -428,6 +699,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">100</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="182516637419469" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;7.84,66.27,100&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="730110618119063" type="AttackSprite">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="715825571133307">
@@ -436,6 +715,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">2</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="341767813919026" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,62.74,25.09&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -454,6 +738,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">25.09</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="212085090240510" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,62.74,25.09&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="743992332048117" type="AttackSprite">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="168710965229882">
@@ -462,6 +754,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">3</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="846193507349279" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,0,0&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -480,6 +777,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">0</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="438850444065126" type="AttackSprite">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,0,0&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="230762661117683" type="AttackSprite">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="597291078128046">
@@ -488,6 +793,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="702549305901643" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">MainTintKey</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -506,7 +816,39 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">MainColor_B/2.55</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="464309556702000" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">MainTintKey</param>
+                                </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="708639978192451">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="611582740824147" type="System">
+                                            <param id="0" name="Variable">MainTintKey</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;100,100,100&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-27" name="Set effect enabled" sid="693770309857091" type="GasterBlaster">
+                                            <param id="0" name="Mode">0</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="878557116813612">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="632648658554172" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-27" name="Set effect enabled" sid="205551004751287" type="GasterBlaster">
+                                            <param id="0" name="Mode">1</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                         <event-block sid="645230215616075">
                             <conditions>
@@ -514,6 +856,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="415350136394859" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;7.84,66.27,100&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -532,6 +879,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">100</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="301697283151337" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;7.84,66.27,100&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="209373681048081" type="GasterBlaster">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="240267599330016">
@@ -540,6 +895,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">2</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="452752287336061" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,62.74,25.09&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -558,6 +918,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">25.09</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="504226543623918" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,62.74,25.09&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="614537170720612" type="GasterBlaster">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="890279200939395">
@@ -566,6 +934,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">3</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="353055649427297" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,0,0&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -584,6 +957,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">0</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="301848313854810" type="GasterBlaster">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,0,0&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="310703338540034" type="GasterBlaster">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                     </sub-events>
@@ -600,6 +981,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="273599490972072" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">MainTintKey</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -618,7 +1004,39 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">MainColor_B/2.55</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="414120134263501" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">MainTintKey</param>
+                                </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="612274370867760">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="284680501027538" type="System">
+                                            <param id="0" name="Variable">MainTintKey</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;100,100,100&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-27" name="Set effect enabled" sid="990589653702098" type="Bones">
+                                            <param id="0" name="Mode">0</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="418443969288381">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="681008606657293" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-27" name="Set effect enabled" sid="458475461558802" type="Bones">
+                                            <param id="0" name="Mode">1</param>
+                                            <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                         <event-block sid="591320946738310">
                             <conditions>
@@ -626,6 +1044,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="588179755810772" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;7.84,66.27,100&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -644,6 +1067,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">100</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="140392785487101" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;7.84,66.27,100&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="947142689310721" type="Bones">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="929835953836017">
@@ -652,6 +1083,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">2</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="975482407429093" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,62.74,25.09&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -670,6 +1106,14 @@
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">25.09</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="659039359517789" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,62.74,25.09&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="778761635401619" type="Bones">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="731583057444110">
@@ -678,6 +1122,11 @@
                                     <param id="0" name="Instance variable">Color</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">3</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="564216462743873" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">&quot;100,0,0&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
@@ -695,6 +1144,14 @@
                                     <param id="0" name="Effect">&quot;Tint&quot;</param>
                                     <param id="1" name="Parameter index">2</param>
                                     <param id="2" name="Value">0</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="994387637025624" type="Bones">
+                                    <param id="0" name="Instance variable">TintKey</param>
+                                    <param id="1" name="Value">&quot;100,0,0&quot;</param>
+                                </action>
+                                <action id="-27" name="Set effect enabled" sid="695623914388834" type="Bones">
+                                    <param id="0" name="Mode">1</param>
+                                    <param id="1" name="Effect">&quot;Tint&quot;</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -755,38 +1212,18 @@
                         </action>
                     </actions>
                     <sub-events>
-                        <event-block sid="410239324890615">
+                        <event-block any="1" sid="410239324890615">
                             <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="401297617177607" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">&quot;PlayerName&quot;</param>
                                 </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="842841922961583" type="BattleFont">
-                                    <param id="0" name="Mode">0</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="959244303794294">
-                            <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="944967837846210" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">&quot;PlayerLV&quot;</param>
                                 </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="982119952493509" type="BattleFont">
-                                    <param id="0" name="Mode">0</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="728189989486471">
-                            <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="624384269586316" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
@@ -794,22 +1231,7 @@
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-27" name="Set effect enabled" sid="553322968790316" type="BattleFont">
-                                    <param id="0" name="Mode">0</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="470174007962441">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="721223072973556" type="Board">
-                                    <param id="0" name="Instance variable">ID</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">4</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="918538169971165" type="Board">
+                                <action id="-27" name="Set effect enabled" sid="842841922961583" type="BattleFont">
                                     <param id="0" name="Mode">0</param>
                                     <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
                                 </action>
@@ -852,38 +1274,18 @@
                         </action>
                     </actions>
                     <sub-events>
-                        <event-block sid="174801720866280">
+                        <event-block any="1" sid="174801720866280">
                             <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="450340945333068" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">&quot;PlayerName&quot;</param>
                                 </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="293001569345631" type="BattleFont">
-                                    <param id="0" name="Mode">1</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="591797128824024">
-                            <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="486091997128366" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">&quot;PlayerLV&quot;</param>
                                 </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="493700965288096" type="BattleFont">
-                                    <param id="0" name="Mode">1</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="122470596751867">
-                            <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="593038015917527" type="BattleFont">
                                     <param id="0" name="Instance variable">Name</param>
                                     <param id="1" name="Comparison">0</param>
@@ -891,22 +1293,7 @@
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-27" name="Set effect enabled" sid="788488661665929" type="BattleFont">
-                                    <param id="0" name="Mode">1</param>
-                                    <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block sid="908319107636248">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="968863429608221" type="Board">
-                                    <param id="0" name="Instance variable">ID</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">4</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-27" name="Set effect enabled" sid="134880944761999" type="Board">
+                                <action id="-27" name="Set effect enabled" sid="293001569345631" type="BattleFont">
                                     <param id="0" name="Mode">1</param>
                                     <param id="1" name="Effect">&quot;BetterOutline&quot;</param>
                                 </action>

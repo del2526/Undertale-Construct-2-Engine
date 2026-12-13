@@ -4,12 +4,6 @@
     <name>LastCorridorEvent</name>
     <events>
         <include>AreaEvent</include>
-        <event-block sid="578905338231708">
-            <conditions>
-                <condition id="-2" name="On start of layout" sid="198000974292437" type="System" />
-            </conditions>
-            <actions />
-        </event-block>
         <comment>================&#x0D;&#x0A;Warp&#x0D;&#x0A;================</comment>
         <event-block sid="225468858539471">
             <conditions>
@@ -338,16 +332,5 @@
             </sub-events>
         </event-block>
         <include>AreaAfterEvent</include>
-        <event-block sid="436091522325231">
-            <conditions>
-                <condition id="-2" name="On start of layout" sid="452497311110363" type="System" />
-            </conditions>
-            <actions>
-                <action id="0" name="Call function" sid="741351195560169" type="Function">
-                    <param id="0" name="Name">&quot;PlayerInitStatus&quot;</param>
-                    <param id="1" name="Parameter {n}"></param>
-                </action>
-            </actions>
-        </event-block>
     </events>
 </c2eventsheet>

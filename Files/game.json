@@ -1,0 +1,212 @@
+// Game settings
+{
+    // Key in "Enemies"
+    "Enemy": "Enemy1",
+
+    // Battle settings for the player
+    "Player": {
+        // Damage taken
+        "Damage": 1,
+        "Karma": 6,
+        // Invincibility frames (Value/30)
+        "DamageRate": 1
+    },
+
+    // New game status (Weapon / Armor / Items / Boxes are item numbers)
+    "NewGame": {
+        "Name": "Player",
+        "EXP": 50000,
+        "Gold": 0,
+        "Weapon": 12,
+        "Armor": 13,
+        "Items": [1, 11, 2, 3, 5, 6, 14, 15],
+        "Phones": ["toriel", "test1", "box1", "box2"],
+        "Boxes": [[7], []]
+    },
+
+    "Enemies": {
+        "Enemy1": {
+            "Name": {
+                "en": "Sans",
+                "ja": "サンズ"
+            },
+            "HP": 800,
+            "DEF": 1
+        }
+    },
+
+    // Names and texts are in en_us / ja_jp (item.itemN.*)
+    // hp: heal amount ("max" = full heal) / atk: ATK increase (weapon: weapon attack) / weapon: equip this weapon
+    // Knife / Glove / BalletShoes / Notebook / Pan / Gun
+    // type: "Armor" / "Function" (default: "Weapon" if weapon is set, otherwise "Heal")
+    // def: armor defense / func: function to call / sell: sell price / sound: heal sounds
+    "Items": {
+        // Butterscotch Pie
+        "item1": {
+            "hp": "max",
+            "sell": 180
+        },
+        // Instant Noodles
+        "item2": {
+            "hp": 90,
+            "sell": 180
+        },
+        // Face Steak
+        "item3": {
+            "hp": 60,
+            "sell": 180
+        },
+        // Snowman Piece
+        "item4": {
+            "hp": 45,
+            "sell": 180
+        },
+        // Legendary Hero
+        "item5": {
+            "hp": 40,
+            "atk": 4,
+            "sell": 180,
+            "sound": [
+                {
+                    "audio": "Swallow",
+                    "delay": 0
+                },
+                {
+                    "audio": "LegendHero",
+                    "delay60frame": 20
+                }
+            ]
+        },
+        // Real Knife
+        "item6": {
+            "weapon": "Knife",
+            "atk": 99,
+            "sell": 180
+        },
+        // Tough Glove
+        "item7": {
+            "weapon": "Glove",
+            "atk": 5,
+            "sell": 99999
+        },
+        // Ballet Shoes
+        "item8": {
+            "weapon": "BalletShoes",
+            "atk": 7
+        },
+        // Torn Notebook
+        "item9": {
+            "weapon": "Notebook",
+            "atk": 2
+        },
+        // Burnt Pan
+        "item10": {
+            "weapon": "Pan",
+            "atk": 10
+        },
+        // Empty Gun
+        "item11": {
+            "weapon": "Gun",
+            "atk": 12
+        },
+        // Stick
+        "item12": {
+            "type": "Function",
+            "func": "ItemStickThrow",
+            "weapon": "Knife",
+            "atk": 0,
+            "sell": 150
+        },
+        // Bandage
+        "item13": {
+            "hp": 10,
+            "def": 0,
+            "sell": 150,
+            "sound": [
+                {
+                    "audio": "PlayerHeal"
+                }
+            ]
+        },
+        // The Locket
+        "item14": {
+            "type": "Armor",
+            "def": 99,
+            "sell": 180
+        },
+        // Punch Card
+        "item15": {
+            "type": "Function",
+            "func": "ItemPunchcardUse",
+            "sell": 15
+        },
+        // Monster Candy
+        "item16": {
+            "hp": 10
+        },
+        // Spider Donut
+        "item17": {
+            "hp": 12
+        },
+        // Spider Cider
+        "item18": {
+            "hp": 24
+        },
+        // Nice Cream
+        "item19": {
+            "hp": 15
+        },
+        // Unisicle
+        "item20": {
+            "hp": 11
+        },
+        // Cinnamon Bun
+        "item21": {
+            "hp": 22
+        },
+        // Temmie Flakes
+        "item22": {
+            "hp": 2
+        },
+        // Abandoned Quiche
+        "item23": {
+            "hp": 34
+        },
+        // Astronaut Food
+        "item24": {
+            "hp": 21
+        },
+        // Crab Apple
+        "item25": {
+            "hp": 18
+        },
+        // Hot Dog...?
+        "item26": {
+            "hp": 20
+        },
+        // Hot Cat
+        "item27": {
+            "hp": 21
+        },
+        // Glamburger
+        "item28": {
+            "hp": 27
+        },
+        // Starfait
+        "item29": {
+            "hp": 14
+        },
+        // Popato Chisps
+        "item30": {
+            "hp": 13
+        },
+        // Junk Food
+        "item31": {
+            "hp": 17
+        },
+        // Hush Puppy
+        "item32": {
+            "hp": 65
+        }
+    }
+}

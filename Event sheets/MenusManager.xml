@@ -71,6 +71,7 @@
                         <variable constant="0" name="Y" sid="462297825592562" static="0" type="number">0</variable>
                         <variable constant="0" name="TargetID" sid="614801273365394" static="0" type="number">0</variable>
                         <variable constant="0" name="TargetDist" sid="823857776646070" static="0" type="number">0</variable>
+                        <variable constant="0" name="NoWrap" sid="450160599230841" static="0" type="number">0</variable>
                         <event-block sid="907586660301475">
                             <conditions>
                                 <condition id="-1" name="Every tick" sid="862682202941771" type="System" />
@@ -95,6 +96,10 @@
                                 <action id="-9" name="Set value" sid="765670489664686" type="System">
                                     <param id="0" name="Variable">TargetDist</param>
                                     <param id="1" name="Value">Infinity</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="687042116005066" type="System">
+                                    <param id="0" name="Variable">NoWrap</param>
+                                    <param id="1" name="Value">MenuItem.NoWrap</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -182,6 +187,11 @@
                             <sub-events>
                                 <event-block sid="934506899261401">
                                     <conditions>
+                                        <condition id="-14" name="Compare variable" sid="694064805187335" type="System">
+                                            <param id="0" name="Variable">NoWrap</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
                                         <condition id="-19" name="Pick all" sid="960711385806700" type="System">
                                             <param id="0" name="Object">MenuItem</param>
                                         </condition>
@@ -330,10 +340,6 @@
                                         </condition>
                                     </conditions>
                                     <actions>
-                                        <action id="14" name="Log" sid="650634143550462" type="Browser">
-                                            <param id="0" name="Type">0</param>
-                                            <param id="1" name="Message">&quot;MenuConfirm on tick &quot; &amp; tickcount</param>
-                                        </action>
                                         <action id="5" name="Push" sid="480437661277988" type="MenuStack">
                                             <param id="0" name="Where">0</param>
                                             <param id="1" name="Value">0</param>
@@ -408,76 +414,6 @@
                                     </sub-events>
                                 </event-block>
                                 <comment>BackActionの場合</comment>
-                                <event-block sid="364745240134686">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="216561105887314" type="System" />
-                                        <condition id="-7" name="Compare instance variable" sid="247465986124857" type="MenuItem">
-                                            <param id="0" name="Instance variable">Action</param>
-                                            <param id="1" name="Comparison">0</param>
-                                            <param id="2" name="Value">&quot;SystemBackAction&quot;</param>
-                                        </condition>
-                                        <condition id="1" name="Compare at XY" sid="974392759831454" type="MenuStack">
-                                            <param id="0" name="X">MenuStack.Width-1</param>
-                                            <param id="1" name="Y">1</param>
-                                            <param id="2" name="Comparison">1</param>
-                                            <param id="3" name="Value">&quot;&quot;</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="14" name="Log" sid="427432887423028" type="Browser">
-                                            <param id="0" name="Type">0</param>
-                                            <param id="1" name="Message">&quot;MenuBack on tick &quot; &amp; tickcount</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <variable constant="0" name="FuncName" sid="416589038261506" static="0" type="text"></variable>
-                                        <event-block sid="782769713197076">
-                                            <conditions>
-                                                <condition id="-1" name="Every tick" sid="262741208805937" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-9" name="Set value" sid="429438712637252" type="System">
-                                                    <param id="0" name="Variable">FuncName</param>
-                                                    <param id="1" name="Value">MenuStack.At(MenuStack.Width-1, 1)</param>
-                                                </action>
-                                                <action id="6" name="Pop" sid="129671145305797" type="MenuStack">
-                                                    <param id="0" name="Where">0</param>
-                                                    <param id="1" name="Axis">0</param>
-                                                </action>
-                                                <action id="0" name="Call function" sid="708542890122605" type="Function">
-                                                    <param id="0" name="Name">FuncName</param>
-                                                    <param id="1" name="Parameter {n}"></param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="239091982168203">
-                                            <conditions>
-                                                <condition id="-8" name="Is boolean instance variable set" sid="110928734714617" type="Menu_Vars">
-                                                    <param id="0" name="Instance variable">NextConfirmSound</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="0" name="Play" sid="597336217905867" type="Audio">
-                                                    <param id="0" name="Audio file">MenuSelect</param>
-                                                    <param id="2" name="Loop">0</param>
-                                                    <param id="3" name="Volume">0</param>
-                                                    <param id="1" name="Tag (optional)">&quot;MMM&quot;</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="866760702057646">
-                                            <conditions>
-                                                <condition id="-22" name="Else" sid="168313393004488" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-13" name="Set boolean" sid="301867478663135" type="Menu_Vars">
-                                                    <param id="0" name="Instance variable">NextConfirmSound</param>
-                                                    <param id="1" name="Value">1</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
                             </sub-events>
                         </event-block>
                         <event-block sid="940180335137625">
@@ -495,12 +431,7 @@
                                     <param id="3" name="Value">&quot;&quot;</param>
                                 </condition>
                             </conditions>
-                            <actions>
-                                <action id="14" name="Log" sid="248442820521413" type="Browser">
-                                    <param id="0" name="Type">0</param>
-                                    <param id="1" name="Message">&quot;MenuBack on tick &quot; &amp; tickcount</param>
-                                </action>
-                            </actions>
+                            <actions />
                             <sub-events>
                                 <variable constant="0" name="FuncName" sid="319495097795170" static="0" type="text"></variable>
                                 <event-block sid="993931681449338">
@@ -724,6 +655,10 @@
                             <param id="0" name="Instance variable">Sparing</param>
                             <param id="1" name="Value">Function.Param(6)</param>
                         </action>
+                        <action id="-10" name="Set value" sid="177978001144930" type="MenuItem">
+                            <param id="0" name="Instance variable">NoWrap</param>
+                            <param id="1" name="Value">int(Function.Param(9))</param>
+                        </action>
                         <action id="1" name="Set return value" sid="860769176518301" type="Function">
                             <param id="0" name="Value">MenuItem.UID</param>
                         </action>
@@ -870,7 +805,7 @@
                         </action>
                         <action id="-10" name="Set value" sid="678733291223090" type="TypeWriter">
                             <param id="0" name="Instance variable">Speed</param>
-                            <param id="1" name="Value">0.035</param>
+                            <param id="1" name="Value">1/30</param>
                         </action>
                         <action id="-10" name="Set value" sid="864604536553084" type="TypeWriter">
                             <param id="0" name="Instance variable">Font</param>
@@ -1285,253 +1220,30 @@
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block sid="336548468482449">
+                        <event-block sid="574765569142027">
                             <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="250882487519564" type="MenuSelector">
-                                    <param id="0" name="Instance variable">Direction</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">&quot;Ver&quot;</param>
+                                <condition id="-8" name="Compare two values" sid="482035774534138" type="System">
+                                    <param id="0" name="First value">(MenuSelector.Direction = &quot;Ver&quot;) * ((VPad.Down &gt; VPad.LastDown) + (VPad.Up &gt; VPad.LastUp)) + (MenuSelector.Direction = &quot;Hor&quot;) * ((VPad.Right &gt; VPad.LastRight) + (VPad.Left &gt; VPad.LastLeft))</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">0</param>
                                 </condition>
                             </conditions>
-                            <actions />
-                            <sub-events>
-                                <event-block sid="781983853667622">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="618237207982521" type="VPad">
-                                            <param id="0" name="Instance variable">Down</param>
-                                            <param id="1" name="Comparison">4</param>
-                                            <param id="2" name="Value">VPad.LastDown</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Play" sid="547293631278803" type="Audio">
-                                            <param id="0" name="Audio file">MenuCursor</param>
-                                            <param id="2" name="Loop">0</param>
-                                            <param id="3" name="Volume">0</param>
-                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <event-block sid="200317038452604">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="465305747581916" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">self.MaxSelectID</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="559480297416459" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">0</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="663005099740260">
-                                            <conditions>
-                                                <condition id="-22" name="Else" sid="831485338038502" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-11" name="Add to" sid="102802805704388" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">1</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="224861366751327">
-                                            <conditions>
-                                                <condition id="-1" name="Every tick" sid="290772657583117" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="356285575340035" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">NowSelecting</param>
-                                                    <param id="1" name="Value">self.SelectingID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
-                                <event-block sid="347999728905182">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="224742479798226" type="VPad">
-                                            <param id="0" name="Instance variable">Up</param>
-                                            <param id="1" name="Comparison">4</param>
-                                            <param id="2" name="Value">VPad.LastUp</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Play" sid="798616260655029" type="Audio">
-                                            <param id="0" name="Audio file">MenuCursor</param>
-                                            <param id="2" name="Loop">0</param>
-                                            <param id="3" name="Volume">0</param>
-                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <event-block sid="266700255278210">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="794556065468308" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">0</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="724515378205105" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">self.MaxSelectID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="158656712444469">
-                                            <conditions>
-                                                <condition id="-22" name="Else" sid="457553745907789" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-12" name="Subtract from" sid="932703169641301" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">1</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="962959397137923">
-                                            <conditions>
-                                                <condition id="-1" name="Every tick" sid="834988160596186" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="329233937792829" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">NowSelecting</param>
-                                                    <param id="1" name="Value">self.SelectingID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
-                            </sub-events>
-                        </event-block>
-                        <event-block sid="134833095655293">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="511426300143247" type="MenuSelector">
-                                    <param id="0" name="Instance variable">Direction</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">&quot;Hor&quot;</param>
-                                </condition>
-                            </conditions>
-                            <actions />
-                            <sub-events>
-                                <event-block sid="741065723078174">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="868792141149820" type="VPad">
-                                            <param id="0" name="Instance variable">Right</param>
-                                            <param id="1" name="Comparison">4</param>
-                                            <param id="2" name="Value">VPad.LastRight</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Play" sid="338950370959416" type="Audio">
-                                            <param id="0" name="Audio file">MenuCursor</param>
-                                            <param id="2" name="Loop">0</param>
-                                            <param id="3" name="Volume">0</param>
-                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <event-block sid="585688627431477">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="924804742274169" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">self.MaxSelectID</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="685913322252069" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">0</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="619042787809310">
-                                            <conditions>
-                                                <condition id="-22" name="Else" sid="127314764773490" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-11" name="Add to" sid="327330000252410" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">1</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="959681548808606">
-                                            <conditions>
-                                                <condition id="-1" name="Every tick" sid="575217243517619" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="542099825652589" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">NowSelecting</param>
-                                                    <param id="1" name="Value">self.SelectingID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
-                                <event-block sid="151894307432025">
-                                    <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="541058439845975" type="VPad">
-                                            <param id="0" name="Instance variable">Left</param>
-                                            <param id="1" name="Comparison">4</param>
-                                            <param id="2" name="Value">VPad.LastLeft</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="0" name="Play" sid="253538749089180" type="Audio">
-                                            <param id="0" name="Audio file">MenuCursor</param>
-                                            <param id="2" name="Loop">0</param>
-                                            <param id="3" name="Volume">0</param>
-                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                                        </action>
-                                    </actions>
-                                    <sub-events>
-                                        <event-block sid="291581367627998">
-                                            <conditions>
-                                                <condition id="-7" name="Compare instance variable" sid="339033215872821" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Comparison">0</param>
-                                                    <param id="2" name="Value">0</param>
-                                                </condition>
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="590029850927170" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">self.MaxSelectID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="835218945283471">
-                                            <conditions>
-                                                <condition id="-22" name="Else" sid="504337430228825" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-12" name="Subtract from" sid="856735339793750" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">SelectingID</param>
-                                                    <param id="1" name="Value">1</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                        <event-block sid="936545305785560">
-                                            <conditions>
-                                                <condition id="-1" name="Every tick" sid="903330935866107" type="System" />
-                                            </conditions>
-                                            <actions>
-                                                <action id="-10" name="Set value" sid="858600653161157" type="MenuSelector">
-                                                    <param id="0" name="Instance variable">NowSelecting</param>
-                                                    <param id="1" name="Value">self.SelectingID</param>
-                                                </action>
-                                            </actions>
-                                        </event-block>
-                                    </sub-events>
-                                </event-block>
-                            </sub-events>
+                            <actions>
+                                <action id="0" name="Play" sid="344267290007706" type="Audio">
+                                    <param id="0" name="Audio file">MenuCursor</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="556579475389148" type="MenuSelector">
+                                    <param id="0" name="Instance variable">SelectingID</param>
+                                    <param id="1" name="Value">(Self.SelectingID + (Self.Direction = &quot;Ver&quot;) * ((VPad.Down &gt; VPad.LastDown) - (VPad.Up &gt; VPad.LastUp)) + (Self.Direction = &quot;Hor&quot;) * ((VPad.Right &gt; VPad.LastRight) - (VPad.Left &gt; VPad.LastLeft)) + Self.MaxSelectID + 1) % (Self.MaxSelectID + 1)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="786659862511216" type="MenuSelector">
+                                    <param id="0" name="Instance variable">NowSelecting</param>
+                                    <param id="1" name="Value">Self.SelectingID</param>
+                                </action>
+                            </actions>
                         </event-block>
                         <event-block sid="947456971325224">
                             <conditions>
