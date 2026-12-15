@@ -1,8 +1,8 @@
-# UT_C2 Engine (Overworld)
+# UT_C2 Engine
 
 A framework for making Undertale fangames in Construct 2.
 
-It started as a template for recreating the Sans battle and now also includes an overworld. Battle features are kept up to date with UT_C2 Engine Ver 10.0.
+It started as a template for recreating the Sans battle and now also includes an overworld.
 
 ## Features
 
