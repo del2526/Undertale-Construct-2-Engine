@@ -3983,6 +3983,19 @@
                         </action>
                     </actions>
                 </event-block>
+                <event-block sid="306036388817606">
+                    <conditions>
+                        <condition id="0" name="On function" sid="727853993547548" type="Function">
+                            <param id="0" name="Name">&quot;Sans IntroEnd&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="205838457593189" type="Function">
+                            <param id="0" name="Name">&quot;EndAttack&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
             </sub-events>
         </event-group>
         <event-group description="" sid="162847178929633" title="Enemy&apos;s Animation">
