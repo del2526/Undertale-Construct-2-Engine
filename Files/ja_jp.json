@@ -62,11 +62,11 @@
     "area.player.save.text.determination" : "＊ ケツイ。",
 
 
-    "area.player.item.drop.default" : "* The % was&  thrown away.",
-    "area.player.item.drop.special.0" : "* You bid a quiet farewell&  to the %.",
-    "area.player.item.drop.special.1" : "* You put the %&  on the ground and gave it a&  little pat.",
-    "area.player.item.drop.special.2" : "* You threw the %&  on the ground like the piece&  of trash it is.",
-    "area.player.item.drop.special.3" : "* You abandoned the &  %.",
+    "area.player.item.drop.default" : "＊ %を　すてた。",
+    "area.player.item.drop.special.0" : "＊ %に　そっと&　 わかれを　つげた。",
+    "area.player.item.drop.special.1" : "＊ %を　じめんに&　 おいて　「おつかれさま」と&　 なでてあげた。",
+    "area.player.item.drop.special.2" : "＊ %を　ゴミのように&　 なげすてた。",
+    "area.player.item.drop.special.3" : "＊ %を　みすてた。",
 
     "area.player.phone.toriel.name" : "トリエルのでんわ",
     "area.player.phone.toriel.message" : "<voice>＊ プルルルル…<pause><clear><voice BattleText2>＊ …<pause><clear>＊ だれも　でない。",
