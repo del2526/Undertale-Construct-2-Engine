@@ -118,7 +118,7 @@
                     <actions>
                         <action id="-10" name="Set value" sid="364628456214234" type="JP_DefaultFont">
                             <param id="0" name="Instance variable">SpacingH</param>
-                            <param id="1" name="Value">-0.75</param>
+                            <param id="1" name="Value">-0.9</param>
                         </action>
                     </actions>
                 </event-block>
