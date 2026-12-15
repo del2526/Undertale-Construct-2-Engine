@@ -209,7 +209,7 @@
                                     <param id="0" name="Text">PlayerName</param>
                                 </action>
                                 <action id="3" name="Set character spacing" sid="479860215607104" type="JP_BattleFont">
-                                    <param id="0" name="Character spacing">2</param>
+                                    <param id="0" name="Character spacing">0</param>
                                 </action>
                                 <action id="-10" name="Set value" sid="155090045455500" type="JP_BattleFont">
                                     <param id="0" name="Instance variable">Name</param>

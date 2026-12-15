@@ -1690,6 +1690,10 @@
                                     <param id="0" name="Instance variable">Scale</param>
                                     <param id="1" name="Value">2</param>
                                 </action>
+                                <action id="-10" name="Set value" sid="524416949315702" type="TypeWriter">
+                                    <param id="0" name="Instance variable">LineSpacing</param>
+                                    <param id="1" name="Value">Language = 0 ? 4 : 2</param>
+                                </action>
                                 <action id="-10" name="Set value" sid="970523067745594" type="TypeWriter">
                                     <param id="0" name="Instance variable">FixedWidth</param>
                                     <param id="1" name="Value">Language = 0 ? 8 : 0</param>

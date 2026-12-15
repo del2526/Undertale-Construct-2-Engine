@@ -1789,6 +1789,7 @@
                     <instance-variable name="LinePrefix" sid="538028107081986" type="string" />
                     <instance-variable name="DialogueBoxUID" sid="122639986835058" type="number" />
                     <instance-variable comment="テキスト終了時、Confirmの押下判定をスキップする" name="SkipConfirm" sid="285934395663165" type="boolean" />
+                    <instance-variable name="LineSpacing" sid="885586657835811" type="number" />
                 </instance-variables>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="791947043940794" speed="5">

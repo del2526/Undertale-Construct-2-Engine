@@ -14,7 +14,7 @@
                     <actions>
                         <action id="0" name="Call function" sid="277812078936944" type="Function">
                             <param id="0" name="Name">&quot;EnemySpeech&quot;</param>
-                            <param id="1" name="Parameter {n}">&quot;&lt;font &quot;&amp;TW_FONT_SANS&amp;&quot;&gt;&lt;voice SansSpeak&gt;&quot;&amp;Function.Param(0){###}Function.Param(1){###}SansLegs.X + 72{###}SansLegs.Y - 90{###}Language = 0 ? 35 : 33{###}Language = 0 ? -21 : -24{###}&quot;Default&quot;</param>
+                            <param id="1" name="Parameter {n}">&quot;&lt;font &quot;&amp;TW_FONT_SANS&amp;&quot;&gt;&lt;voice SansSpeak&gt;&quot;&amp;Function.Param(0){###}Function.Param(1){###}SansLegs.X + 72{###}SansLegs.Y - 90{###}33{###}Language = 0 ? -21 : -24{###}&quot;Default&quot;</param>
                         </action>
                     </actions>
                 </event-block>
@@ -2543,7 +2543,7 @@
                                                                 </action>
                                                                 <action id="-11" name="Add to" sid="148933904441154" type="TypeWriter">
                                                                     <param id="0" name="Instance variable">CreateY</param>
-                                                                    <param id="1" name="Value">((Self.LineStart = 1 ? Self.Direction : Self.LineDir) = 2) ? 0 - Self.CreateY : Self.NewLineHeight * TypeWriter.Scale</param>
+                                                                    <param id="1" name="Value">((Self.LineStart = 1 ? Self.Direction : Self.LineDir) = 2) ? 0 - Self.CreateY : Self.NewLineHeight * TypeWriter.Scale + Self.LineSpacing</param>
                                                                 </action>
                                                                 <action id="-13" name="Set boolean" sid="411068295680349" type="TypeWriter">
                                                                     <param id="0" name="Instance variable">LineStart</param>

@@ -2031,6 +2031,7 @@
                         <LinePrefix></LinePrefix>
                         <DialogueBoxUID>0</DialogueBoxUID>
                         <SkipConfirm>false</SkipConfirm>
+                        <LineSpacing>0</LineSpacing>
                     </instance-variables>
                     <blend-mode>9</blend-mode>
                     <effect-fallback>0</effect-fallback>
